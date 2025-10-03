@@ -19,13 +19,11 @@ public class GameManager : MonoBehaviour
 
     //データの受け渡し用（カプセル化）
     public GameState gameState {  get; private set; }
-    public bool isMove {  get; private set; }
     public Vector3 move {  get; private set; }
 
     public Vector3 uiMove { get; private set; }
 
     private Vector3 moveInput;
-    
 
     private void Awake()
     {
@@ -43,24 +41,24 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
-        
+       
     }
 
-    public async void OnEastButton(InputAction.CallbackContext context)
+    public void OnEastButton(InputAction.CallbackContext context)
     {
         if(context.started)
         {
-            await playerManager.PlayerJump();
+            playerManager.Jump();
         }
     }
 
     public void OnMove(InputAction.CallbackContext context)
-    {
-        moveInput.x = context.ReadValue<Vector2>().x;
-        moveInput.z = context.ReadValue<Vector2>().y;
-       
+    { 
         if(context.performed)
         {
+            moveInput.x = context.ReadValue<Vector2>().x;
+            moveInput.z = context.ReadValue<Vector2>().y;
+
             //プレイ中の処理
             if (gameState == GameState.Play)
             {
@@ -71,6 +69,10 @@ public class GameManager : MonoBehaviour
             {
                 uiMove = moveInput;
             }
+        }
+        else if (context.canceled)
+        {
+            move = Vector3.zero;
         }
         
     }

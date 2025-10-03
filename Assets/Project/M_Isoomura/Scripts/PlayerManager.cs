@@ -3,87 +3,71 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
-    [SerializeField] private Animator animator;
-    [SerializeField] private RuntimeAnimatorController[] runtimeAnimatorControllers;
-    [SerializeField] private GameObject playerObj;
     [SerializeField] private float moveSpeed = 5.0f;
-    [SerializeField] private float jumpHeight = 10.0f;
-    [SerializeField] private float jumpDuration = 1.0f;
+    [SerializeField] private float jumpPower = 10.0f;
+    [SerializeField] private GameObject playerModel;
+    [SerializeField] private RuntimeAnimatorController[] runtimeAnimatorController;
+    [SerializeField] private Animator animator;
 
-    private Transform playerModelTransform;
+    private Rigidbody rb;
+    private Vector3 moveVelocity;
+    private Vector3 moveDirection;
     private Transform playerTransform;
-    private Vector3 lookVec;
-    private Vector3 move;
-    private Vector3 jumpOffset;
-    private Vector3 nowPos;
-    private float jumpTime;
-    private float height;
-    private float deltaTime;
-    private bool isJumping;
-
-    void Start()
+    private GameManager gameManager;
+    private bool isJump = false;
+    private void Start()
     {
-        playerModelTransform = playerObj.transform;
-        playerTransform = transform;
+        rb = GetComponent<Rigidbody>();
+        playerTransform = playerModel.transform;
+        gameManager = GameManager.Instance;
     }
 
-    void Update()
+    private void FixedUpdate()
     {
-        deltaTime = Time.deltaTime;
-        PlayerMove();
-        playerTransform.Translate(move + jumpOffset);
+        Move();
     }
 
-    private void PlayerMove()
+    private void Move()
     {
-        move.x = GameManager.Instance.move.x * moveSpeed * deltaTime;
-        move.z = GameManager.Instance.move.z * moveSpeed * deltaTime;
+        //入力値の取得
+        moveDirection.x = gameManager.move.x;
+        moveDirection.z = gameManager.move.z;
 
-        //ジャンプしても上を向かないようにするため
-        lookVec = move;
-        lookVec.y = 0;
+        //移動
+        moveDirection.Normalize();
+        moveVelocity = moveDirection * moveSpeed;
+        rb.linearVelocity = new Vector3(moveVelocity.x,rb.linearVelocity.y,moveVelocity.z);
 
-        if (move.magnitude > 0.01f)
+        if (gameManager.move.magnitude != 0)
         {
-            playerModelTransform.rotation = Quaternion.LookRotation(lookVec);
-            animator.runtimeAnimatorController = runtimeAnimatorControllers[1];
+            //走ってる
+            animator.runtimeAnimatorController = runtimeAnimatorController[1];
+            //向きの変更
+            playerTransform.rotation = Quaternion.LookRotation(moveDirection);
         }
         else
         {
-            animator.runtimeAnimatorController = runtimeAnimatorControllers[0];
-        }     
-        move = Vector3.zero;
+            //アイドル状態
+            animator.runtimeAnimatorController = runtimeAnimatorController[0];
+        }
     }
 
-    public async UniTask PlayerJump()
+    public void Jump()
     {
-        if (isJumping) return;
-        else isJumping = true;
-
-        //上昇
-        jumpTime = 0;
-        while(jumpTime < 1.0f)
+        if (isJump) return;
+        else
         {
-            jumpTime += deltaTime / (jumpDuration * 0.5f);
-            height = Mathf.Sin(jumpTime * 3.14f) * jumpHeight;
-            jumpOffset.y = height;
-            await UniTask.Yield();
+            rb.AddForce(playerTransform.up * jumpPower, ForceMode.Impulse);
+            isJump = true;
         }
+            
+    }
 
-        //下降
-        jumpTime = 0;
-        while (jumpTime < 1.0f)
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(isJump && collision.gameObject.CompareTag("Ground"))
         {
-            jumpTime += deltaTime / (jumpDuration * 0.5f);
-            height = Mathf.Sin(jumpTime * 3.14f) * -jumpHeight;
-            jumpOffset.y = height;
-            await UniTask.Yield();
+            isJump = false;
         }
-        nowPos = playerTransform.position;
-        nowPos.y = 0;
-        playerTransform.position = nowPos;
-
-        jumpOffset = Vector3.zero;
-        isJumping = false;
     }
 }
