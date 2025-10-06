@@ -1,8 +1,4 @@
-using Cysharp.Threading.Tasks;
-using System.Runtime.InteropServices;
 using UnityEngine;
-using UnityEngine.UIElements;
-using UnityEngine.Windows;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -55,8 +51,8 @@ public class PlayerManager : MonoBehaviour
             //ëñÇ¡ÇƒÇÈ
             animator.runtimeAnimatorController = runtimeAnimatorController[1];
             //å¸Ç´ÇÃïœçX
-            //playerTransform.rotation = Quaternion.LookRotation(moveDirection);
-            playerTransform.rotation = Quaternion.Euler(0, cameraController._parameter.angles.y, 0);
+            playerTransform.rotation = Quaternion.LookRotation(moveDirection);
+            //playerTransform.rotation = Quaternion.Euler(0, cameraController._parameter.angles.y, 0);
         }
         else
         {
