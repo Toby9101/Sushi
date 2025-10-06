@@ -44,7 +44,10 @@ public class PlayerManager : MonoBehaviour
         //移動
         moveDirection.Normalize();
         moveDirection = (camForward * gameManager.move.z + camRight * gameManager.move.x).normalized * moveSpeed;
-        rb.linearVelocity = new Vector3(moveDirection.x,rb.linearVelocity.y,moveDirection.z);
+        rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
+
+        //アニメーションによる位置ずれの修正
+        playerTransform.position = rb.position;
 
         if (gameManager.move.magnitude != 0)
         {
