@@ -15,15 +15,17 @@ public class GameManager : MonoBehaviour
     //インスタンス化
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] PlayerManager playerManager;
+    [SerializeField] private PlayerManager playerManager;
 
     //データの受け渡し用（カプセル化）
     public GameState gameState {  get; private set; }
     public Vector3 move {  get; private set; }
-
+    public Vector3 cameraAngle { get; private set; }
     public Vector3 uiMove { get; private set; }
+    public bool isCameraMove { get; private set; }
 
-    private Vector3 moveInput;
+    private Vector3 moveInput = Vector3.zero;
+    private Vector3 cameraAngleInput = Vector3.zero;
 
     private void Awake()
     {
@@ -79,6 +81,16 @@ public class GameManager : MonoBehaviour
     
     public void OnCameraMove(InputAction.CallbackContext context)
     {
-
+        cameraAngleInput.x = context.ReadValue<Vector2>().x;
+        cameraAngleInput.y = context.ReadValue<Vector2>().y;
+        cameraAngle = cameraAngleInput;
+        if (context.performed)
+        {
+            isCameraMove = true;
+        }
+        else
+        {
+            isCameraMove = false;
+        }
     }
 }
