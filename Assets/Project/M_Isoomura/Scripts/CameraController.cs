@@ -1,5 +1,8 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 // シーンを実行しなくてもカメラワークが反映されるよう、ExecuteInEditModeを付与
 [ExecuteInEditMode]
@@ -29,6 +32,7 @@ public class CameraController : MonoBehaviour
         [Header("カメラのアングルのスピード")]
         public float angleSpeedWidth = 40.0f;
         public float angleSpeedHeight = 5.0f;
+        public float angleSpeedZoom = 10.0f;
 
         [Header("自動で動くカメラのX軸の範囲")]
         public float autoCameraMoveRange = 0.5f;
@@ -58,12 +62,17 @@ public class CameraController : MonoBehaviour
     public Vector3 camForward {private set; get; }
     public Vector3 camRight {private set; get; }
     #region 変数
+    private RaycastHit hit;
+    private int Mask;
     private Vector3 childPos = Vector3.zero;
     private Vector3 defOffsetPos;
     private Transform cameraTransform;
     private float defDistance;
+    private float originDistance;
     private float ratio;
     private float angleSpeedHeightRatio = 0.2f;
+    private float errorRange = 0.1f;
+    private float cameraRadius = 0.3f;
     private float _deltaTime;
     private bool isCameraMove;
     private CameraState cameraState = CameraState.CanMove;
@@ -73,8 +82,11 @@ public class CameraController : MonoBehaviour
     void Start()
     {
         defDistance = _parameter.distance;
+        originDistance = defDistance;
         cameraTransform = _camera.transform;
         defOffsetPos = _parameter.offsetPosition;
+        //player以外のレイヤーを取得
+        Mask = LayerMask.GetMask("Wall");
         if (GameManager.Instance != null)
         {
             gameManager = GameManager.Instance;
@@ -85,6 +97,13 @@ public class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         _deltaTime = Time.deltaTime;
+        
+        if(Application.isPlaying)
+        {
+            //カメラが障害物に阻まれていないかどうか
+            ObstacleCheck();
+        }
+      
         if (_parameter.trackTarget != null)
         {
             // 被写体がTransformで指定されている場合、positionパラメータに座標を上書き
@@ -102,6 +121,36 @@ public class CameraController : MonoBehaviour
         }
 
         ParameterSet();
+    }
+
+    private void ObstacleCheck()
+    {
+        //カメラが障害物にめり込んでいないかどうかチェック
+        if (Physics.CheckSphere(cameraTransform.position, cameraRadius, Mask))
+        {
+            _parameter.distance -= _deltaTime * _parameter.angleSpeedZoom;
+            //cameraTransform.position = Vector3.Lerp(cameraTransform.position, _parameter.trackTarget.position, 1);
+        }
+        //カメラのがくがく防止
+        else if (Physics.CheckSphere(cameraTransform.position, cameraRadius * 1.5f, Mask))
+        {
+            defDistance = _parameter.distance;
+            //cameraTransform.position = Vector3.Lerp(cameraTransform.position, _parameter.trackTarget.position, 1);
+        }
+        //障害物などで阻まれていなければ
+        else
+        {
+            defDistance = originDistance;
+            if (_parameter.distance > defDistance + errorRange)
+            {
+                _parameter.distance -= _deltaTime * _parameter.angleSpeedZoom;
+            }
+            else if (_parameter.distance < defDistance - errorRange)
+            {
+                _parameter.distance += _deltaTime * _parameter.angleSpeedZoom;
+            }
+            //cameraTransform.localPosition = Vector3.Lerp(cameraTransform.localPosition, defOffsetPos, 1);
+        }
     }
 
     private void ParameterSet()

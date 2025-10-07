@@ -33,7 +33,6 @@ public class PlayerManager : MonoBehaviour
     private void Move()
     {
         //“ü—Í’l‚Ìæ“¾
-        //moveDirection = playerTransform.forward * gameManager.move.z + playerTransform.right * gameManager.move.x;
         camForward = cameraTransform.forward;
         camRight = cameraTransform.right;
         camForward.y = 0;
@@ -55,7 +54,6 @@ public class PlayerManager : MonoBehaviour
             animator.runtimeAnimatorController = runtimeAnimatorController[1];
             //Œü‚«‚Ì•ÏX
             playerTransform.rotation = Quaternion.LookRotation(moveDirection);
-            //playerTransform.rotation = Quaternion.Euler(0, cameraController._parameter.angles.y, 0);
         }
         else
         {
