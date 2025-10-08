@@ -1,8 +1,4 @@
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 // シーンを実行しなくてもカメラワークが反映されるよう、ExecuteInEditModeを付与
 [ExecuteInEditMode]
@@ -86,7 +82,7 @@ public class CameraController : MonoBehaviour
         cameraTransform = _camera.transform;
         defOffsetPos = _parameter.offsetPosition;
         //player以外のレイヤーを取得
-        Mask = LayerMask.GetMask("Wall");
+        Mask = LayerMask.GetMask("Stage");
         if (GameManager.Instance != null)
         {
             gameManager = GameManager.Instance;

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
@@ -10,16 +11,22 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private CameraController cameraController;
 
+    private int Mask;
     private Rigidbody rb;
     private Vector3 moveDirection;
     private Vector3 camForward;
     private Vector3 camRight;
+    private Vector3 downVec;
+    private RaycastHit hit;
+    private float downLength = 5.0f;
     private Transform playerTransform;  
     private GameManager gameManager;
     private bool isJump = false;
     
     private void Start()
     {
+        Mask = LayerMask.GetMask("Stage");
+        downVec = new Vector3(0,-1,0);
         rb = GetComponent<Rigidbody>();
         playerTransform = playerModel.transform;
         gameManager = GameManager.Instance;
@@ -28,6 +35,14 @@ public class PlayerManager : MonoBehaviour
     private void FixedUpdate()
     {
         Move();
+        GroundCheck();
+    }
+
+    private void GroundCheck()
+    {
+        if (Physics.Raycast(playerTransform.up, downVec, downLength, Mask)){
+            isJump = false;
+        }
     }
 
     private void Move()
@@ -75,9 +90,13 @@ public class PlayerManager : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if(isJump && collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Sushi"))
         {
-            isJump = false;
+            gameManager.SushiCountUp();
+        }
+        else if (collision.gameObject.CompareTag("Wasabi"))
+        {
+            gameManager.Damage();
         }
     }
 }
