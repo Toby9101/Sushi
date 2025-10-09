@@ -1,5 +1,4 @@
 using Cysharp.Threading.Tasks;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,15 +14,22 @@ public class GameManager : MonoBehaviour
     //インスタンス化
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] PlayerManager playerManager;
-
+    [SerializeField] private PlayerManager playerManager;
+    [Header("ゲーム内の各種設定")]
+    [SerializeField] private float maxHp = 10.0f;
+    [SerializeField] private float healValue = 1.0f;
+    [SerializeField] private float damageValue = 1.0f;
+    [SerializeField] private float damageSpeed = 2.0f;
     //データの受け渡し用（カプセル化）
     public GameState gameState {  get; private set; }
     public Vector3 move {  get; private set; }
-
+    public Vector3 cameraAngle { get; private set; }
     public Vector3 uiMove { get; private set; }
+    public bool isCameraMove { get; private set; }
+    public int sushiCount { get; private set; }
 
-    private Vector3 moveInput;
+    private Vector3 moveInput = Vector3.zero;
+    private Vector3 cameraAngleInput = Vector3.zero;
 
     private void Awake()
     {
@@ -35,20 +41,22 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
         }
-        gameState = GameState.Play;
 
+        gameState = GameState.Play;
+        //カーソルの非表示
+        Cursor.visible = false;
         playerManager = FindFirstObjectByType<PlayerManager>();
     }
     void Update()
     {
-       
+       maxHp -= Time.deltaTime * damageSpeed;
     }
 
-    public void OnEastButton(InputAction.CallbackContext context)
+    public async void OnEastButton(InputAction.CallbackContext context)
     {
         if(context.started)
         {
-            playerManager.Jump();
+            await playerManager.Jump();
         }
     }
 
@@ -79,6 +87,27 @@ public class GameManager : MonoBehaviour
     
     public void OnCameraMove(InputAction.CallbackContext context)
     {
+        cameraAngleInput.x = context.ReadValue<Vector2>().x;
+        cameraAngleInput.y = context.ReadValue<Vector2>().y;
+        cameraAngle = cameraAngleInput;
+        if (context.performed)
+        {
+            isCameraMove = true;
+        }
+        else
+        {
+            isCameraMove = false;
+        }
+    }
 
+    public void SushiCountUp()
+    {
+        sushiCount++;
+        maxHp += healValue;
+    }
+
+    public void Damage()
+    {
+        maxHp -= damageValue;
     }
 }
