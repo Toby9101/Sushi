@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -51,11 +52,11 @@ public class GameManager : MonoBehaviour
        maxHp -= Time.deltaTime * damageSpeed;
     }
 
-    public void OnEastButton(InputAction.CallbackContext context)
+    public async void OnEastButton(InputAction.CallbackContext context)
     {
         if(context.started)
         {
-            playerManager.Jump();
+            await playerManager.Jump();
         }
     }
 
