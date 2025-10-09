@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
@@ -10,6 +11,7 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private RuntimeAnimatorController[] runtimeAnimatorController;
     [SerializeField] private Animator animator;
     [SerializeField] private CameraController cameraController;
+    [SerializeField] private float downLength = 1.0f;
 
     private int Mask;
     private Rigidbody rb;
@@ -18,10 +20,11 @@ public class PlayerManager : MonoBehaviour
     private Vector3 camRight;
     private Vector3 downVec;
     private RaycastHit hit;
-    private float downLength = 5.0f;
+    
     private Transform playerTransform;  
     private GameManager gameManager;
     private bool isJump = false;
+    private bool isStartJump = false;
     
     private void Start()
     {
@@ -32,16 +35,27 @@ public class PlayerManager : MonoBehaviour
         gameManager = GameManager.Instance;
     }
 
-    private void FixedUpdate()
+    private async void FixedUpdate()
     {
         Move();
-        GroundCheck();
+        if (!isJump)
+        {
+            await GroundCheck();
+        }    
     }
 
-    private void GroundCheck()
+    private async UniTask GroundCheck()
     {
-        if (Physics.Raycast(playerTransform.up, downVec, downLength, Mask)){
+        if (Physics.Raycast(playerTransform.position, downVec, downLength, Mask)){
             isJump = false;
+            if (isStartJump)
+            {
+                animator.runtimeAnimatorController = runtimeAnimatorController[3];
+                //アニメーションの再生が終わるまで待機
+                await UniTask.Delay(TimeSpan.FromSeconds(0.15f));
+                isStartJump = false;
+            }            
+            Debug.DrawRay(playerTransform.position, downVec, Color.red, downLength);
         }
     }
 
@@ -63,27 +77,35 @@ public class PlayerManager : MonoBehaviour
         //アニメーションによる位置ずれの修正
         playerTransform.position = rb.position;
 
-        if (gameManager.move.magnitude != 0)
+        if (!isStartJump)
         {
-            //走ってる
-            animator.runtimeAnimatorController = runtimeAnimatorController[1];
-            //向きの変更
-            playerTransform.rotation = Quaternion.LookRotation(moveDirection);
-        }
-        else
-        {
-            //アイドル状態
-            animator.runtimeAnimatorController = runtimeAnimatorController[0];
-        }
+            if (gameManager.move.magnitude != 0)
+            {
+                //走ってる
+                animator.runtimeAnimatorController = runtimeAnimatorController[1];
+                //向きの変更
+                playerTransform.rotation = Quaternion.LookRotation(moveDirection);
+            }
+            else
+            {
+                //アイドル状態
+                animator.runtimeAnimatorController = runtimeAnimatorController[0];
+            }
+        }     
     }
 
-    public void Jump()
+    public async UniTask Jump()
     {
         if (isJump) return;
         else
         {
             rb.AddForce(playerTransform.up * jumpPower, ForceMode.Impulse);
+            animator.SetBool("isJump",false);
+            isStartJump = true;
             isJump = true;
+            animator.runtimeAnimatorController = runtimeAnimatorController[2];
+            await UniTask.Delay(TimeSpan.FromSeconds(1));
+            isJump = false;
         }
             
     }
