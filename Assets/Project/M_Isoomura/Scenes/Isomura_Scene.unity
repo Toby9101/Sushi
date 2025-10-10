@@ -810,8 +810,11 @@ MonoBehaviour:
   runtimeAnimatorController:
   - {fileID: 9100000, guid: 73efa02e237d4034ca9cbaa32dcf0eae, type: 2}
   - {fileID: 9100000, guid: 3976f446ed49ed74d9cf2777b04fc8ae, type: 2}
+  - {fileID: 9100000, guid: 0e829df2803d25349b2efdd7f1209c4e, type: 2}
+  - {fileID: 9100000, guid: f405d34b518cec54c96d0f52f658fa57, type: 2}
   animator: {fileID: 369663649}
   cameraController: {fileID: 1966178737}
+  downLength: 1
 --- !u!136 &1216786419
 CapsuleCollider:
   m_ObjectHideFlags: 0
