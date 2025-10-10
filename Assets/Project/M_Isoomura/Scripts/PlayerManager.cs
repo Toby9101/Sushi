@@ -77,21 +77,25 @@ public class PlayerManager : MonoBehaviour
         //アニメーションによる位置ずれの修正
         playerTransform.position = rb.position;
 
-        if (!isStartJump)
+        if (gameManager.move.magnitude != 0)
         {
-            if (gameManager.move.magnitude != 0)
+            if (!isStartJump)
             {
                 //走ってる
                 animator.runtimeAnimatorController = runtimeAnimatorController[1];
-                //向きの変更
-                playerTransform.rotation = Quaternion.LookRotation(moveDirection);
             }
-            else
+
+            //向きの変更
+            playerTransform.rotation = Quaternion.LookRotation(moveDirection);
+        }
+        else
+        {
+            if (!isStartJump)
             {
                 //アイドル状態
                 animator.runtimeAnimatorController = runtimeAnimatorController[0];
             }
-        }     
+        }
     }
 
     public async UniTask Jump()
