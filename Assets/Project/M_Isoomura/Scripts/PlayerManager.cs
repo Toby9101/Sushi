@@ -51,7 +51,7 @@ public class PlayerManager : MonoBehaviour
             if (isStartJump)
             {
                 animator.runtimeAnimatorController = runtimeAnimatorController[3];
-                //ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÄ¶‚ªI‚í‚é‚Ü‚Å‘Ò‹@
+                //ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å†ç”ŸãŒçµ‚ã‚ã‚‹ã¾ã§å¾…æ©Ÿ
                 await UniTask.Delay(TimeSpan.FromSeconds(0.15f));
                 isStartJump = false;
             }            
@@ -61,7 +61,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Move()
     {
-        //“ü—Í’l‚Ìæ“¾
+        //å…¥åŠ›å€¤ã®å–å¾—
         camForward = cameraTransform.forward;
         camRight = cameraTransform.right;
         camForward.y = 0;
@@ -69,32 +69,33 @@ public class PlayerManager : MonoBehaviour
         camForward.Normalize();
         camRight.Normalize();
 
-        //ˆÚ“®
+        //ç§»å‹•
         moveDirection.Normalize();
         moveDirection = (camForward * gameManager.move.z + camRight * gameManager.move.x).normalized * moveSpeed;
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
 
-        //ƒAƒjƒ[ƒVƒ‡ƒ“‚É‚æ‚éˆÊ’u‚¸‚ê‚ÌC³
+        //ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã«ã‚ˆã‚‹ä½ç½®ãšã‚Œã®ä¿®æ­£
         playerTransform.position = rb.position;
+
         if (gameManager.move.magnitude != 0)
         {
             if (!isStartJump)
             {
-                //‘–‚Á‚Ä‚é
+                //èµ°ã£ã¦ã‚‹
                 animator.runtimeAnimatorController = runtimeAnimatorController[1];
             }
-            //Œü‚«‚Ì•ÏX
+
+            //å‘ãã®å¤‰æ›´
             playerTransform.rotation = Quaternion.LookRotation(moveDirection);
         }
         else
         {
             if (!isStartJump)
             {
-                //ƒAƒCƒhƒ‹ó‘Ô
+                //ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹
                 animator.runtimeAnimatorController = runtimeAnimatorController[0];
             }
         }
-
     }
 
     public async UniTask Jump()
