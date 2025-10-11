@@ -108,7 +108,7 @@ public class PlayerManager : MonoBehaviour
             isStartJump = true;
             isJump = true;
             animator.runtimeAnimatorController = runtimeAnimatorController[2];
-            await UniTask.Delay(TimeSpan.FromSeconds(1));
+            await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
             isJump = false;
         }
             
