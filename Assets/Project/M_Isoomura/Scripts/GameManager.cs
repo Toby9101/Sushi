@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
 
     private Vector3 moveInput = Vector3.zero;
     private Vector3 cameraAngleInput = Vector3.zero;
+    private float hp = 0;
 
     private void Awake()
     {
@@ -46,10 +47,13 @@ public class GameManager : MonoBehaviour
         //カーソルの非表示
         Cursor.visible = false;
         playerManager = FindFirstObjectByType<PlayerManager>();
+
+        //hpは始めに最大にしておく
+        hp = maxHp;
     }
     void Update()
     {
-       maxHp -= Time.deltaTime * damageSpeed;
+       hp -= Time.deltaTime * damageSpeed;
     }
 
     public async void OnEastButton(InputAction.CallbackContext context)
@@ -103,11 +107,13 @@ public class GameManager : MonoBehaviour
     public void SushiCountUp()
     {
         sushiCount++;
-        maxHp += healValue;
+        hp += healValue;
+        if(hp > maxHp) hp = maxHp;
     }
 
     public void Damage()
     {
-        maxHp -= damageValue;
+        hp -= damageValue;
+        if (hp < 0) hp = 0;
     }
 }

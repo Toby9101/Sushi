@@ -100,7 +100,7 @@ public class PlayerManager : MonoBehaviour
 
     public async UniTask Jump()
     {
-        if (isJump) return;
+        if (isStartJump) return;
         else
         {
             rb.AddForce(playerTransform.up * jumpPower, ForceMode.Impulse);
@@ -114,15 +114,17 @@ public class PlayerManager : MonoBehaviour
             
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.CompareTag("Sushi"))
         {
             gameManager.SushiCountUp();
+            Destroy(collision.gameObject);
         }
         else if (collision.gameObject.CompareTag("Wasabi"))
         {
             gameManager.Damage();
+            Destroy(collision.gameObject);
         }
     }
 }

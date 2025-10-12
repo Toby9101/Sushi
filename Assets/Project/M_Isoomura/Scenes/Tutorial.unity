@@ -119,6 +119,49 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &305951290
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 305951291}
+  m_Layer: 0
+  m_Name: Sushi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &305951291
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305951290}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 957888201}
+  - {fileID: 492349415}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &492349415 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+  m_PrefabInstance: {fileID: 1884383508}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &957888201 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+  m_PrefabInstance: {fileID: 1606834102}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1066458835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -176,6 +219,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d70f840402091314e915ae533e6cd552, type: 3}
+--- !u!1001 &1606834102
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 305951291}
+    m_Modifications:
+    - target: {fileID: 6106423151191907446, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_Name
+      value: Nigiri_Salmon_002
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 183.32991
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 60.30766
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6914590222805337804, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8f170119e27c304dab4075cd52f86e9, type: 3}
 --- !u!1 &1660781571
 GameObject:
   m_ObjectHideFlags: 0
@@ -297,6 +397,63 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1001 &1884383508
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 305951291}
+    m_Modifications:
+    - target: {fileID: 5967650674080512037, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_Name
+      value: Nigiri_Tuna_001
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.18613565
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.5475504
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
 --- !u!1001 &2675403124712861591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -305,6 +462,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: downLength
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4536264530416261776, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -349,6 +510,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameSet
       objectReference: {fileID: 0}
+    - target: {fileID: 8127952990912915551, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: rotationSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8127952990912915551, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: sushiTransform.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8127952990912915551, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: 'sushiTransform.Array.data[0]'
+      value: 
+      objectReference: {fileID: 957888201}
+    - target: {fileID: 8127952990912915551, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: 'sushiTransform.Array.data[1]'
+      value: 
+      objectReference: {fileID: 492349415}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -361,3 +538,4 @@ SceneRoots:
   - {fileID: 1660781573}
   - {fileID: 1066458835}
   - {fileID: 2675403124712861591}
+  - {fileID: 305951291}
