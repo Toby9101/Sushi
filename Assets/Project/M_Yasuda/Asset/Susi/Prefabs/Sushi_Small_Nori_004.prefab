@@ -5,6 +5,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 18676cbbba279944e8df94b2183c8a64, type: 3}
@@ -52,7 +53,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 18676cbbba279944e8df94b2183c8a64, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b32bb24c42a23174199b1b2c7f6b8287, type: 2}
     - target: {fileID: 919132149155446097, guid: 18676cbbba279944e8df94b2183c8a64, type: 3}
@@ -60,4 +61,7 @@ PrefabInstance:
       value: Sushi_Small_Nori_004
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18676cbbba279944e8df94b2183c8a64, type: 3}
