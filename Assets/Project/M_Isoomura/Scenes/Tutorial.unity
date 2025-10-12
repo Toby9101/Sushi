@@ -511,6 +511,10 @@ PrefabInstance:
       value: GameSet
       objectReference: {fileID: 0}
     - target: {fileID: 8127952990912915551, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: sushiParent
+      value: 
+      objectReference: {fileID: 305951291}
+    - target: {fileID: 8127952990912915551, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: rotationSpeed
       value: 10
       objectReference: {fileID: 0}
