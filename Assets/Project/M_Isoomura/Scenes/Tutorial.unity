@@ -2464,48 +2464,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6456624778835927711, guid: 9015a9b44ab06544b8117492998d7412, type: 3}
   m_PrefabInstance: {fileID: 1150836141}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1249643308 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1748202931204958997, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
-  m_PrefabInstance: {fileID: 2675403124712861591}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1249643312
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1249643308}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1249643313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1249643308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Events:
-    m_Signals: []
-    m_Events: []
 --- !u!1 &1263317897
 GameObject:
   m_ObjectHideFlags: 0
@@ -5063,13 +5021,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1748202931204958997, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1249643313}
-    - targetCorrespondingSourceObject: {fileID: 1748202931204958997, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1249643312}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

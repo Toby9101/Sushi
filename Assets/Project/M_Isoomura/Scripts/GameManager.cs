@@ -64,9 +64,9 @@ public class GameManager : MonoBehaviour
         maxHp = setMaxHp;
         maxSushiCount = setMaxSushiCount;
 
-        uiManager = UIManager.Instance;
         mainCameraObj.SetActive(false);
         await StartTimeLine();
+        uiManager = UIManager.Instance;
         await uiManager.StartCountDown();
         gameState = GameState.Play;
     }
