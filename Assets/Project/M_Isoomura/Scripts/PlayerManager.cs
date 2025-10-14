@@ -43,10 +43,10 @@ public partial class PlayerManager : MonoBehaviour
         currentState.OnEnter(this, null);
     }
 
-    private async void FixedUpdate()
+    private void FixedUpdate()
     {
         currentState.OnUpDate(this);
-        await GroundCheck();
+        GroundCheck();
         Move();        
     }
 
@@ -74,20 +74,21 @@ public partial class PlayerManager : MonoBehaviour
         }
     }
 
-    private async UniTask GroundCheck()
+    private void GroundCheck()
     {
         playerRay.origin = playerTransform.position + upPosition;
         //地面についているかどうか
         if (Physics.Raycast(playerRay, out hit,downLength, Mask))
         {
-            if (currentState == stateFall)
-            {
-                animator.runtimeAnimatorController = runtimeAnimatorController[3];
-                //アニメーションの再生が終わるまで待機
-                await UniTask.Delay(TimeSpan.FromSeconds(0.15f));
-                ChangeState(stateNormal);
-                isGround = true;
-            }            
+            //if (currentState == stateFall)
+            //{
+            //    animator.runtimeAnimatorController = runtimeAnimatorController[3];
+            //    //アニメーションの再生が終わるまで待機
+            //    await UniTask.Delay(TimeSpan.FromSeconds(0.15f));               
+                
+            //}
+            ChangeState(stateNormal);
+            isGround = true;
             Debug.DrawRay(playerTransform.position, playerRay.direction, Color.red, downLength);
         }
         else
