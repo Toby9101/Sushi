@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2300000}
   - component: {fileID: 6246247682123553840}
   - component: {fileID: -5751626392442749627}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Building Sky_small_color02
   m_TagString: Untagged
   m_Icon: {fileID: 0}

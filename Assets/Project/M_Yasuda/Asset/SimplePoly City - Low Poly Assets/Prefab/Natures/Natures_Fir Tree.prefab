@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3300000}
   - component: {fileID: 2300000}
   - component: {fileID: 6388601514446122460}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Natures_Fir Tree
   m_TagString: Untagged
   m_Icon: {fileID: 0}

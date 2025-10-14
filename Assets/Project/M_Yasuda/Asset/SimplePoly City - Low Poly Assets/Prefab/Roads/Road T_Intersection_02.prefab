@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 400000}
   - component: {fileID: 3300000}
   - component: {fileID: 2300000}
-  - component: {fileID: 3441895779859960647}
   - component: {fileID: 1427625862976347782}
   - component: {fileID: 2211125305298697913}
-  m_Layer: 0
+  - component: {fileID: -3390934458916217357}
+  m_Layer: 7
   m_Name: Road T_Intersection_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89,27 +89,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3441895779859960647
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100000}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 20.000002, y: 0.20000087, z: 3.067151}
-  m_Center: {x: -0.0000009536743, y: 0.1, z: -8.466425}
 --- !u!65 &1427625862976347782
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -152,3 +131,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.154086, y: 0.20000087, z: 3.1332016}
   m_Center: {x: -8.422958, y: 0.1, z: 8.433399}
+--- !u!65 &-3390934458916217357
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 20.000002, y: 0.20000087, z: 20}
+  m_Center: {x: -0.0000009536743, y: 0.1, z: 0}

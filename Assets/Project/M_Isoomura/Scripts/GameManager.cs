@@ -1,6 +1,6 @@
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public enum GameState 
 {
@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerManager playerManager;
     [Header("ƒQ[ƒ€“à‚ÌŠeíİ’è")]
     [SerializeField] private float maxHp = 10.0f;
+    [SerializeField] private int maxSushiCount = 20;
     [SerializeField] private float healValue = 1.0f;
     [SerializeField] private float damageValue = 1.0f;
     [SerializeField] private float damageSpeed = 2.0f;
@@ -115,5 +116,10 @@ public class GameManager : MonoBehaviour
     {
         hp -= damageValue;
         if (hp < 0) hp = 0;
+    }
+
+    public void StageChange()
+    {
+
     }
 }

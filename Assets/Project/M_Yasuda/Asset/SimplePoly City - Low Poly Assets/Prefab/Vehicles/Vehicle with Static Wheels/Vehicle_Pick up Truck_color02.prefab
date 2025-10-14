@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3300000}
   - component: {fileID: 2300000}
   - component: {fileID: -8359324842592572821}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Vehicle_Pick up Truck_color02
   m_TagString: Untagged
   m_Icon: {fileID: 0}

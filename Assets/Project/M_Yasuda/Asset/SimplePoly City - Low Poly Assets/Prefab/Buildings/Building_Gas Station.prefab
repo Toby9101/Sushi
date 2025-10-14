@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4554668639897019911}
   - component: {fileID: 6889281781998665013}
   - component: {fileID: 8503492413243046700}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Building_Gas Station
   m_TagString: Untagged
   m_Icon: {fileID: 0}
