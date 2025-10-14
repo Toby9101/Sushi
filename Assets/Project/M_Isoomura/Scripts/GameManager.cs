@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -23,6 +25,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float healValue = 1.0f;
     [SerializeField] private float damageValue = 1.0f;
     [SerializeField] private float damageSpeed = 2.0f;
+    [SerializeField] private GameObject startTimeLine;
+    [SerializeField] private GameObject mainCameraObj;
     //データの受け渡し用（カプセル化）
     public GameState gameState {  get; private set; }
     public Vector3 move {  get; private set; }
@@ -61,8 +65,19 @@ public class GameManager : MonoBehaviour
         maxSushiCount = setMaxSushiCount;
 
         uiManager = UIManager.Instance;
+        mainCameraObj.SetActive(false);
+        await StartTimeLine();
         await uiManager.StartCountDown();
         gameState = GameState.Play;
+    }
+
+    private async UniTask StartTimeLine()
+    {
+        startTimeLine.SetActive(true);
+        await UniTask.Delay(TimeSpan.FromSeconds(4));
+        mainCameraObj.SetActive(true);
+        startTimeLine.SetActive(false);
+
     }
     void Update()
     {
