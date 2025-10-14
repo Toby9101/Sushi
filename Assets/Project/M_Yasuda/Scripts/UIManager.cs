@@ -1,9 +1,11 @@
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[ExecuteInEditMode]
 public class UIManager : MonoBehaviour
 {
     #region 共有
@@ -30,6 +32,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject gameStartPanel;
     [SerializeField] private GameObject playPanel;
     [SerializeField] private GameObject gameClearPanel;
+    [SerializeField] private GameObject gameOverPanel;
 
 
     [Header("スタート")]
@@ -82,9 +85,9 @@ public class UIManager : MonoBehaviour
 
 
     #region デバック用
-    private int hp;         //ライフゲージ用
-    private int hpMax;      //ライフの最大値
-    private float time;     //クリアタイム
+    //private int hp;         //ライフゲージ用
+    //private int hpMax;      //ライフの最大値
+    //private float time;     //クリアタイム
     #endregion
 
     private void Awake()
@@ -97,8 +100,6 @@ public class UIManager : MonoBehaviour
         {
             Instance = this;
         }
-
-        gameManager = GameManager.Instance;
     }
 
     #region デバック用関数
@@ -123,24 +124,27 @@ public class UIManager : MonoBehaviour
     #region playPanel用関数
 
     //ゲームスタート時のカウントダウン
-    public async void StartCountDown()
+    public async UniTask StartCountDown()
     {
+        gameManager = GameManager.Instance;         //ゲームマネージャーのインスタンス取得
+
         gameStartPanel.SetActive(true);
         startCountText.text = "3";
-        await Task.Delay(500);
+        await UniTask.Delay(500);
 
         startCountText.text = "2";
-        await Task.Delay(500);
+        await UniTask.Delay(500);
 
         startCountText.text = "1";
-        await Task.Delay(500);
+        await UniTask.Delay(500);
 
         startCountText.text = "GO";
         gameStartPanel.SetActive(false);
+        GamePlayUIStart();
         isGameStart = true;
     }
 
-    public void GamePlayUIStart()
+    private void GamePlayUIStart()
     {
         /*
         maxSusi = gameManager.                              //寿司の必要数を代入
@@ -161,7 +165,7 @@ public class UIManager : MonoBehaviour
     //ステージで発生するUI
     public void GamePlayUIUpdate()
     {
-        playerHp = hp/hpMax;                
+        playerHp = gameManager.hp/gameManager.maxHp;                
         hpSlider.value = playerHp;          //HP残量を表示
 
         if (playerHp > 0.5f)
@@ -172,19 +176,28 @@ public class UIManager : MonoBehaviour
         {
             hpColor.color = playerHp_Y;     //HPが10％以上なら黄色
         }
-        else
+        else if(playerHp <= 0.1f)
         {
             hpColor.color = playerHp_R;     //HPが10％以下なら赤色
         }
+        else if(playerHp <= 0)              //HPが0になったら
+        {
 
-        hubSusi = gameManager.sushiCount;                            //
-        susiCount = $"{hubSusi.ToString()}貫/{maxSusi.ToString()}";  //クリアのための必要数が受け取れていない
+        }
+
+            hubSusi = gameManager.sushiCount;                            //
+        susiCount = $"{hubSusi.ToString()}貫/{gameManager.maxSushiCount.ToString()}";  //クリアのための必要数が受け取れていない
         susiCountText.text = susiCount;                              //寿司のカウント表示
 
-        timeScore.text = $"Time:{time.ToString("00.00")}";           //現在進行形のタイムスコア
+        if(gameManager.maxSushiCount <= gameManager.sushiCount)
+        {
+            gameManager.SetGameStateWait();
+            GameClearUI();
+        }
+        timeScore.text = $"Time:{gameManager.time.ToString("00.00")}";           //現在進行形のタイムスコア
     }
 
-    public async void GameClearUI()
+    private async void GameClearUI()
     {
         playPanel.SetActive(false);
 /*
@@ -197,7 +210,7 @@ public class UIManager : MonoBehaviour
             highScore.SetActive(false);
         }
 */
-            clearTime.text = $"Time:{time.ToString("00.00")}";
+            clearTime.text = $"Time:{gameManager.time.ToString("00.00")}";
         //gariCount.text = $"+{gameManager..ToString()}";   //ステージで獲得したガリを表示
 
         gameClearPanel.SetActive(true);
