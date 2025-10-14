@@ -8,7 +8,14 @@ public enum BGM
 
 public enum SE
 {
-
+    CountDown1,
+    CountDown2,
+    Explosion,
+    Dead,
+    JumpPad,
+    Eat,
+    SusiSoul,
+    Goal,
 }
 
 public enum VOICE
