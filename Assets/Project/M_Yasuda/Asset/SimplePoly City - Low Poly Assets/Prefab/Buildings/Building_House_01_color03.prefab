@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2300000}
   - component: {fileID: -6439163253696032510}
   - component: {fileID: 476305795988651902}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Building_House_01_color03
   m_TagString: Untagged
   m_Icon: {fileID: 0}

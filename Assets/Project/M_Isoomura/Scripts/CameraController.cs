@@ -65,8 +65,6 @@ public class CameraController : MonoBehaviour
     private Transform cameraTransform;
     private float defDistance;
     private float originDistance;
-    private float ratio;
-    private float angleSpeedHeightRatio = 0.2f;
     private float errorRange = 0.1f;
     private float cameraRadius = 0.3f;
     private float _deltaTime;

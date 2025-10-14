@@ -2,7 +2,7 @@ using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-public class PlayerManager : MonoBehaviour
+public partial class PlayerManager : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5.0f;
     [SerializeField] private float jumpPower = 10.0f;
@@ -12,51 +12,90 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private CameraController cameraController;
     [SerializeField] private float downLength = 1.0f;
+    [SerializeField] private LayerMask Mask;
 
-    private int Mask;
+    private static StateNormal stateNormal = new StateNormal();
+    private static StateJump stateJump = new StateJump();
+    private static StateFall stateFall = new StateFall();
+    private PlayerStateBase currentState;
+    private Ray playerRay;
     private Rigidbody rb;
     private Vector3 moveDirection;
     private Vector3 camForward;
     private Vector3 camRight;
-    private Vector3 downVec;
+    private Vector3 upPosition = new Vector3(0,1,0);
     private RaycastHit hit;
     
     private Transform playerTransform;  
     private GameManager gameManager;
-    private bool isJump = false;
-    private bool isStartJump = false;
+    private bool isGround = true;
     
     private void Start()
     {
         Mask = LayerMask.GetMask("Stage");
-        downVec = new Vector3(0,-1,0);
+        playerRay.direction = Vector3.down;
         rb = GetComponent<Rigidbody>();
         playerTransform = playerModel.transform;
         gameManager = GameManager.Instance;
+
+        //初期ステート設定
+        currentState = stateNormal;
+        currentState.OnEnter(this, null);
     }
 
     private async void FixedUpdate()
     {
-        Move();
-        if (!isJump)
+        currentState.OnUpDate(this);
+        await GroundCheck();
+        Move();        
+    }
+
+    private void ChangeState(PlayerStateBase nextState)
+    {
+        currentState.OnExit(this, nextState);
+        nextState.OnEnter(this, currentState);
+        currentState = nextState;
+    }
+
+    private void Normal()
+    {
+        //もし地面についていないんだったら
+        if (!isGround)
         {
-            await GroundCheck();
-        }    
+            ChangeState(stateFall);
+        }
+    }
+
+    private void Fall()
+    {
+        if(isGround)
+        {
+            ChangeState(stateNormal);
+        }
     }
 
     private async UniTask GroundCheck()
     {
-        if (Physics.Raycast(playerTransform.position, downVec, downLength, Mask)){
-            isJump = false;
-            if (isStartJump)
+        playerRay.origin = playerTransform.position + upPosition;
+        //地面についているかどうか
+        if (Physics.Raycast(playerRay, out hit,downLength, Mask))
+        {
+            if (currentState == stateFall)
             {
                 animator.runtimeAnimatorController = runtimeAnimatorController[3];
                 //アニメーションの再生が終わるまで待機
                 await UniTask.Delay(TimeSpan.FromSeconds(0.15f));
-                isStartJump = false;
+                ChangeState(stateNormal);
+                isGround = true;
             }            
-            Debug.DrawRay(playerTransform.position, downVec, Color.red, downLength);
+            Debug.DrawRay(playerTransform.position, playerRay.direction, Color.red, downLength);
         }
+        else
+        {
+            animator.runtimeAnimatorController = runtimeAnimatorController[2];
+            isGround = false;
+        }
+
     }
 
     private void Move()
@@ -79,7 +118,7 @@ public class PlayerManager : MonoBehaviour
 
         if (gameManager.move.magnitude != 0)
         {
-            if (!isStartJump)
+            if (currentState == stateNormal)
             {
                 //走ってる
                 animator.runtimeAnimatorController = runtimeAnimatorController[1];
@@ -90,7 +129,7 @@ public class PlayerManager : MonoBehaviour
         }
         else
         {
-            if (!isStartJump)
+            if (currentState == stateNormal)
             {
                 //アイドル状態
                 animator.runtimeAnimatorController = runtimeAnimatorController[0];
@@ -100,31 +139,37 @@ public class PlayerManager : MonoBehaviour
 
     public async UniTask Jump()
     {
-        if (isStartJump) return;
-        else
+        if (currentState == stateJump) return;
+        ChangeState(stateJump);
+        if(isGround)
         {
+            //瞬間的に上に力を与えてジャンプ
             rb.AddForce(playerTransform.up * jumpPower, ForceMode.Impulse);
-            animator.SetBool("isJump",false);
-            isStartJump = true;
-            isJump = true;
             animator.runtimeAnimatorController = runtimeAnimatorController[2];
-            await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
-            isJump = false;
+            await UniTask.Delay(TimeSpan.FromSeconds(1.0f));
+            ChangeState(stateFall);
         }
             
     }
 
     private void OnTriggerEnter(Collider collision)
     {
+        //寿司ゲット
         if (collision.gameObject.CompareTag("Sushi"))
         {
             gameManager.SushiCountUp();
             Destroy(collision.gameObject);
         }
+        //ダメージを受ける
         else if (collision.gameObject.CompareTag("Wasabi"))
         {
             gameManager.Damage();
             Destroy(collision.gameObject);
+        }
+        //ステージ切り替え
+        else if (collision.gameObject.CompareTag("Gate"))
+        {
+            gameManager.StageChange();
         }
     }
 }
