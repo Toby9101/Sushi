@@ -168,9 +168,9 @@ public partial class PlayerManager : MonoBehaviour
             Destroy(collision.gameObject);
         }
         //ステージ切り替え
-        else if (collision.gameObject.CompareTag("Gate"))
+        else if (collision.gameObject.CompareTag("Gate1"))
         {
-            gameManager.StageChange();
+            gameManager.StageChange(2);
         }
     }
 }
