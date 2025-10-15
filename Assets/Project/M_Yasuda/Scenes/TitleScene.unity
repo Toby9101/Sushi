@@ -1403,7 +1403,7 @@ GameObject:
   - component: {fileID: 1579855790}
   m_Layer: 0
   m_Name: Susi
-  m_TagString: Untagged
+  m_TagString: TitleSushi
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

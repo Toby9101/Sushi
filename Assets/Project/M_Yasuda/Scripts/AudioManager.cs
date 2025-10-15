@@ -176,9 +176,9 @@ public class AudioManager : MonoBehaviour
         {
             nowPlayingIndex = voiceIndex;
 
-            if (nowPlayingIndex == 4)
+            if (voiceIndex == 4)
             {
-                voiceNo = Random.Range(5, voiceList.Length);
+                voiceNo = Random.Range(4, voiceList.Length - 1);
                 clip = voiceList[voiceNo];
             }
             else

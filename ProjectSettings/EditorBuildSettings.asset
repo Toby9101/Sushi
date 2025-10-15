@@ -11,6 +11,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Project/M_Yasuda/Scenes/TitleScene.unity
     guid: c16c803bd0d2ff74a8b2d57b0750fdea
+  - enabled: 1
+    path: Assets/Project/M_Isoomura/Scenes/Stage1.unity
+    guid: 5a0a731939c070943ab56a4f75812d05
+  - enabled: 1
+    path: Assets/Project/M_Isoomura/Scenes/Stage2.unity
+    guid: 3d226a619f0c02046b7ff17dac743f2a
+  - enabled: 1
+    path: Assets/Project/M_Isoomura/Scenes/Stage3.unity
+    guid: c66b9def92ec687499c3e4afa0f04e63
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
