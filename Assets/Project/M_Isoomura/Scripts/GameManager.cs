@@ -66,8 +66,6 @@ public class GameManager : MonoBehaviour
         }
 
         StageChange(1);
-        //カーソルの非表示
-        Cursor.visible = false;
         playerManager = FindFirstObjectByType<PlayerManager>();
 
         uiManager = UIManager.Instance;
@@ -204,6 +202,9 @@ public class GameManager : MonoBehaviour
 
     public void SelectStageActive()
     {
+        //カーソルの非表示
+        Cursor.visible = false;
+
         isStageSelect = true;
         selctStageObj.SetActive(true);
         SceneManager.UnloadSceneAsync(nowStageNo);
