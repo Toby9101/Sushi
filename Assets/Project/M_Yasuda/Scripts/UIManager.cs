@@ -150,7 +150,7 @@ public class UIManager : MonoBehaviour
     #region titlePanel用関数
     public async void StartOnClick()
     {
-        rb = GameObject.FindGameObjectWithTag("").GetComponent<Rigidbody>();
+        rb = GameObject.FindGameObjectWithTag("TitleSushi").GetComponent<Rigidbody>();
         rb.useGravity = true;
         audioManager.PlaySE(SE.SusiSoul);
 
@@ -211,11 +211,12 @@ public class UIManager : MonoBehaviour
         startCountText.text = "GO";
         audioManager.PlaySE(SE.CountDown2);
         gameStartPanel.SetActive(false);
-        GamePlayUIStart();
+        playPanel.SetActive(true);
     }
 
-    private void GamePlayUIStart()
+    public void GamePlayUIStart()
     {
+        stageSelectPanel.SetActive(false);
         /*
         if(gameManager. != null)                            //ハイスコアが記録されているなら
         {                                                   //ハイスコアを代入して表示
@@ -227,7 +228,8 @@ public class UIManager : MonoBehaviour
             highScorePanelSetActive(false);
         }
         */
-        playPanel.SetActive(true);
+
+
     }
 
     //ステージで発生するUI
@@ -236,7 +238,11 @@ public class UIManager : MonoBehaviour
         playerHp = gameManager.hp/gameManager.maxHp;                
         hpSlider.value = playerHp;          //HP残量を表示
 
-        if (playerHp > 0.5f)
+        if (playerHp <= 0 && !gameManager.isDead)              //HPが0になったら
+        {
+            GameOverUI();
+        }
+        else if (playerHp > 0.5f)
         {
             hpColor.color = playerHp_G;     //HPが50％以上なら緑色
         }
@@ -244,15 +250,11 @@ public class UIManager : MonoBehaviour
         {
             hpColor.color = playerHp_Y;     //HPが10％以上なら黄色
         }
-        else if(playerHp <= 0.1f)
+        else if (playerHp <= 0.1f)
         {
             hpColor.color = playerHp_R;     //HPが10％以下なら赤色
         }
-        else if(playerHp <= 0)              //HPが0になったら
-        {
-            GameOverUI();
-        }
-
+        
         hubSusi = gameManager.sushiCount;                            //
         susiCount = $"{hubSusi.ToString()}貫/{gameManager.maxSushiCount.ToString()}";  //クリアのための必要数が受け取れていない
         susiCountText.text = susiCount;                              //寿司のカウント表示
@@ -310,6 +312,12 @@ public class UIManager : MonoBehaviour
         susiSoulText.text = gameManager.susiSoulCount.ToString();      //寿司ソウルを獲得した数値で上書き
         await UniTask.Delay(1000);
 
+        //UIのリセット
+        ExitStageName();
+        OutVoiceText();
+        gamePlayPanel.SetActive(false);
+        gameClearPanel.SetActive(false);
+        susiSoulPanel.SetActive(false);
         gameManager.SelectStageActive();
     }
 
@@ -336,6 +344,11 @@ public class UIManager : MonoBehaviour
 
     #region stageSelectPanel
 
+    public void Title_StageSelect_Change()
+    {
+        titlePanel.SetActive(false);
+        stageSelectPanel.SetActive(true);
+    }
     public void OnStageName(string stage,string no,string clear)
     {
         stageNameText.text = stage;

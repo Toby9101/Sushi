@@ -111,8 +111,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8888458369823553115}
-  - {fileID: 6054537021094498309}
   - {fileID: 2080344871832073306}
+  - {fileID: 6054537021094498309}
   - {fileID: 5335302502588879106}
   - {fileID: 785882432494132784}
   - {fileID: 7298928437568555415}
@@ -206,11 +206,9 @@ MonoBehaviour:
   textPanel: {fileID: 7738624110380052433}
   startButton: {fileID: 8210126756416036950}
   quitButton: {fileID: 828142021593859497}
-  titleManager: {fileID: 0}
   gameStartPanel: {fileID: 6212583767667539299}
   playPanel: {fileID: 7222820083173508140}
   gameClearPanel: {fileID: 2185331885141770310}
-  gameOverPanel: {fileID: 0}
   startCountText: {fileID: 5798093083578447778}
   susiCountText: {fileID: 9162670053250798293}
   timeScore: {fileID: 3241057215534372752}
@@ -1637,7 +1635,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6054537021094498309
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1645,7 +1643,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828229987336813566}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

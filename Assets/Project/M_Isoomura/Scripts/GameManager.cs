@@ -14,6 +14,15 @@ public enum GameState
     Pause
 }
 
+[System.Serializable]
+public class StageNum
+{
+    public string stageName;
+    public string stageNo;
+    public string stageClearConditions;
+    public int setMaxSushiCount = 20;
+
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -25,13 +34,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerManager playerManager;
     [Header("ゲーム内の各種設定")]
     [SerializeField] private float setMaxHp = 10.0f;
-    [SerializeField] private int setMaxSushiCount = 20;
     [SerializeField] private float healValue = 1.0f;
     [SerializeField] private float damageValue = 1.0f;
     [SerializeField] private float damageSpeed = 2.0f;
     [SerializeField] private GameObject startTimeLine;
     [SerializeField] private GameObject mainCameraObj;
     [SerializeField] private GameObject selctStageObj;
+    [SerializeField] private GameObject playerObj;
+    [SerializeField] private GameObject playerModel;
+    public StageNum[] stageNum;
     //データの受け渡し用（カプセル化）
     public GameState gameState {  get; private set; }
     public Vector3 move {  get; private set; }
@@ -43,6 +54,7 @@ public class GameManager : MonoBehaviour
     public float time { get; private set; }
     public int sushiCount { get; private set; }
     public int maxSushiCount { get; private set; }
+    public bool isDead { get; private set; }
 
     public int stageGariCount;                          //★安田追加
     public int gariCount;                               //★
@@ -51,6 +63,7 @@ public class GameManager : MonoBehaviour
 
     private Vector3 moveInput = Vector3.zero;
     private Vector3 cameraAngleInput = Vector3.zero;
+    private Vector3 SelectDefPos = new Vector3(0, 0, -15);
     private float deltaTime;
     private int nowStageNo;
 
@@ -64,9 +77,9 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
         }
-
-        StageChange(1);
         playerManager = FindFirstObjectByType<PlayerManager>();
+        StageChange(1);
+        
 
         uiManager = UIManager.Instance;
         uiManager.UIManagerSetUp();
@@ -75,17 +88,25 @@ public class GameManager : MonoBehaviour
         audioManager.AudioManagerSetUp();
     }
 
-    private async void GameStageStart()
+    private async void GameStageStart(int sushiNum)
     {
+        sushiNum -= 2;
+        isDead = false;
         gameState = GameState.Wait;
+        playerObj.transform.position = Vector3.zero;
+        playerModel.transform.rotation = Quaternion.Euler(0,0,0);
+        move = Vector3.zero;
+        uiManager.OutVoiceText();
 
         //hpは始めに最大にしておく
         hp = setMaxHp;
         maxHp = setMaxHp;
-        maxSushiCount = setMaxSushiCount;
+        maxSushiCount = stageNum[sushiNum].setMaxSushiCount;
+        sushiCount = 0;
         time = 0;
 
         mainCameraObj.SetActive(false);
+        uiManager.GamePlayUIStart();
         await StartTimeLine();
         await uiManager.StartCountDown();
         gameState = GameState.Play;
@@ -108,6 +129,17 @@ public class GameManager : MonoBehaviour
             hp -= deltaTime * damageSpeed;
             time += deltaTime;
             uiManager.GamePlayUIUpdate();
+            //死亡
+            if (hp <= 0)
+            {
+                isDead = true;
+                gameState = GameState.Wait;
+                move = Vector3.zero;
+            }        
+        }
+        else if(gameState == GameState.StageSelect)
+        {
+
         }
     }
 
@@ -142,7 +174,7 @@ public class GameManager : MonoBehaviour
             moveInput.z = context.ReadValue<Vector2>().y;
 
             //プレイ中の処理
-            if (gameState == GameState.Play)
+            if (gameState == GameState.Play || gameState == GameState.StageSelect)
             {
                 move = moveInput;
             }
@@ -194,19 +226,38 @@ public class GameManager : MonoBehaviour
 
     public void StageChange(int sceneNo)
     {
-        isStageSelect = false;
         selctStageObj.SetActive(false);
+
         nowStageNo = sceneNo;
         SceneManager.LoadScene(nowStageNo, LoadSceneMode.Additive);
+
+        if(nowStageNo >= 2)
+        {
+
+            //uiManager.GamePlayUIStart();
+            GameStageStart(sceneNo);          
+        }
+        else
+        {
+            isStageSelect = false;            
+            playerObj.SetActive(false);
+            mainCameraObj.SetActive(false);
+        }
     }
 
     public void SelectStageActive()
     {
         //カーソルの非表示
         Cursor.visible = false;
+        playerObj.transform.position = SelectDefPos;
+        playerModel.transform.rotation = Quaternion.Euler(0, 0, 0);
 
         isStageSelect = true;
         selctStageObj.SetActive(true);
+        playerObj.SetActive(true);
+        mainCameraObj.SetActive(true);
+        uiManager.Title_StageSelect_Change();
+
         SceneManager.UnloadSceneAsync(nowStageNo);
         gameState = GameState.StageSelect;
     }
@@ -215,6 +266,6 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.UnloadSceneAsync(nowStageNo);
         SceneManager.LoadScene(nowStageNo, LoadSceneMode.Additive);
-        GameStageStart();
+        GameStageStart(nowStageNo);
     }
 }

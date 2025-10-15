@@ -2,6 +2,7 @@ using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
+
 public partial class PlayerManager : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5.0f;
@@ -14,6 +15,7 @@ public partial class PlayerManager : MonoBehaviour
     [SerializeField] private float downLength = 1.0f;
     [SerializeField] private LayerMask Mask;
 
+
     private static StateNormal stateNormal = new StateNormal();
     private static StateJump stateJump = new StateJump();
     private static StateFall stateFall = new StateFall();
@@ -25,6 +27,7 @@ public partial class PlayerManager : MonoBehaviour
     private Vector3 camRight;
     private Vector3 upPosition = new Vector3(0,1,0);
     private RaycastHit hit;
+    private UIManager uiManager;
     
     private Transform playerTransform;  
     private GameManager gameManager;
@@ -37,6 +40,7 @@ public partial class PlayerManager : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         playerTransform = playerModel.transform;
         gameManager = GameManager.Instance;
+        uiManager = UIManager.Instance; 
 
         //初期ステート設定
         currentState = stateNormal;
@@ -167,10 +171,54 @@ public partial class PlayerManager : MonoBehaviour
             gameManager.Damage();
             Destroy(collision.gameObject);
         }
+        //ステージ名表示
+        else if (collision.gameObject.CompareTag("GateName1"))
+        {
+            uiManager.OnStageName(gameManager.stageNum[0].stageName, gameManager.stageNum[0].stageNo, gameManager.stageNum[0].stageClearConditions);
+        }
+        //ステージ名表示
+        else if (collision.gameObject.CompareTag("GateName2"))
+        {
+            uiManager.OnStageName(gameManager.stageNum[1].stageName, gameManager.stageNum[1].stageNo, gameManager.stageNum[1].stageClearConditions);
+        }
+        //ステージ名表示
+        else if (collision.gameObject.CompareTag("GateName3"))
+        {
+            uiManager.OnStageName(gameManager.stageNum[2].stageName, gameManager.stageNum[2].stageNo, gameManager.stageNum[2].stageClearConditions);
+        }
         //ステージ切り替え
         else if (collision.gameObject.CompareTag("Gate1"))
         {
             gameManager.StageChange(2);
+        }
+        //ステージ切り替え
+        else if (collision.gameObject.CompareTag("Gate2"))
+        {
+            gameManager.StageChange(3);
+        }
+        //ステージ切り替え
+        else if (collision.gameObject.CompareTag("Gate3"))
+        {
+            gameManager.StageChange(4);
+        }
+    }
+
+    private void OnTriggerExit(Collider collision)
+    {
+        //ステージ名非表示
+        if (collision.gameObject.CompareTag("GateName1"))
+        {
+            uiManager.ExitStageName();
+        }
+        //ステージ名非表示
+        else if (collision.gameObject.CompareTag("GateName2"))
+        {
+            uiManager.ExitStageName();
+        }
+        //ステージ名非表示
+        else if (collision.gameObject.CompareTag("GateName3"))
+        {
+            uiManager.ExitStageName();
         }
     }
 }

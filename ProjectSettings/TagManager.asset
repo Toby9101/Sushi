@@ -7,6 +7,13 @@ TagManager:
   - Ground
   - Sushi
   - Wasabi
+  - TitleSushi
+  - Gate1
+  - Gate2
+  - Gate3
+  - GateName1
+  - GateName2
+  - GateName3
   layers:
   - Default
   - TransparentFX
