@@ -226,6 +226,13 @@ MonoBehaviour:
   itmes: []
   defaultItem: {fileID: 0}
   exitPanel: {fileID: 0}
+  stageNamePanel: {fileID: 0}
+  stageNameText: {fileID: 0}
+  stageNoText: {fileID: 0}
+  stageClearText: {fileID: 0}
+  pauseQuitButton: {fileID: 0}
+  stageSelectBackButton: {fileID: 0}
+  titleBackButton: {fileID: 0}
   voiceText: {fileID: 7538582491114059093}
 --- !u!1 &145170599972440680
 GameObject:

@@ -2,7 +2,6 @@ using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -133,7 +132,24 @@ public class UIManager : MonoBehaviour
 
     public void Select()
     {
-        selctButton = true;
+        switch (gameManager.gameState)
+        {
+            case GameState.Title:
+                    if (selectTitleButtonNo == 0) { StartOnClick(); }
+                    else { QuitOnClick(); }
+                break;
+
+            case GameState.ItemSelect:
+                break;
+
+            case GameState.Pause:
+                break;
+        }
+    }
+
+    public void UIUpdate()
+    {
+
     }
 
     #region titlePanel用関数
@@ -147,7 +163,8 @@ public class UIManager : MonoBehaviour
         audioManager.PlaySE(SE.CountDown2);
 
         await Task.Delay(800);
-        Debug.Log("GO");
+        
+        gameManager.SelectStageActive();
     }
 
     public void QuitOnClick()
@@ -171,11 +188,6 @@ public class UIManager : MonoBehaviour
             {
                 if (gameManager.move.y != 0) selectTitleButtonNo = 0;
             }
-
-            //if(){
-            if (selectTitleButtonNo == 0) { StartOnClick(); }
-            else { QuitOnClick(); }
-            //}
         }
     }
     #endregion
@@ -202,7 +214,6 @@ public class UIManager : MonoBehaviour
         audioManager.PlaySE(SE.CountDown2);
         gameStartPanel.SetActive(false);
         GamePlayUIStart();
-        isGameStart = true;
     }
 
     private void GamePlayUIStart()
@@ -248,14 +259,15 @@ public class UIManager : MonoBehaviour
         susiCount = $"{hubSusi.ToString()}貫/{gameManager.maxSushiCount.ToString()}";  //クリアのための必要数が受け取れていない
         susiCountText.text = susiCount;                              //寿司のカウント表示
 
-        if(gameManager.maxSushiCount <= gameManager.sushiCount)
+        timeScore.text = $"Time:{gameManager.time.ToString("00.00")}";           //現在進行形のタイムスコア
+        if (gameManager.maxSushiCount <= gameManager.sushiCount)
         {
             audioManager.PlaySE(SE.Goal);
             audioManager.PlayVoice(VOICE.Clear1);
             gameManager.SetGameStateWait();
+            gameManager.gariCount += gameManager.stageGariCount;
             GameClearUI();
         }
-        timeScore.text = $"Time:{gameManager.time.ToString("00.00")}";           //現在進行形のタイムスコア
     }
 
     private async void GameOverUI()
@@ -263,9 +275,11 @@ public class UIManager : MonoBehaviour
         playPanel.SetActive(false);
         audioManager.PlaySE(SE.Explosion);
 
-        await Task.Delay(1000);
+        await UniTask.Delay(1000);
         audioManager.PlaySE(SE.Dead);
         audioManager.PlayVoice(VOICE.Dead);
+        await UniTask.Delay(3000);
+        gameManager.StageReLoad();
     }
 
     private async void GameClearUI()
@@ -282,19 +296,23 @@ public class UIManager : MonoBehaviour
         }
 */
         clearTime.text = $"Time:{gameManager.time.ToString("00.00")}";
-        //gariCount.text = $"+{gameManager..ToString()}";   //ステージで獲得したガリを表示
+        gariCount.text = $"+{gameManager.stageGariCount.ToString()}";   //ステージで獲得したガリを表示
 
         gameClearPanel.SetActive(true);
 
-        await Task.Delay(500);
-        //gariCount.text = $"{gameManager..ToString()}";    //所持しているガリで上書き
-        await Task.Delay(500);
-        //susiSoulText.text = gameManager..ToString();      //今まで持っていた寿司ソウルを表示
+        await UniTask.Delay(500);
+        gariCount.text = $"{gameManager.gariCount.ToString()}";         //所持しているガリで上書き
+        await UniTask.Delay(500);
+        susiSoulText.text = gameManager.susiSoulCount.ToString();       //今まで持っていた寿司ソウルを表示
         susiSoulPanel.SetActive(true);
-        await Task.Delay(500);
+        await UniTask.Delay(300);
+        gameManager.susiSoulCount++;
         audioManager.PlaySE(SE.SusiSoul);
         audioManager.PlayVoice(VOICE.Clear2);
-        //susiSoulText.text = gameManager..ToString();      //寿司ソウルを獲得した数値で上書き
+        susiSoulText.text = gameManager.susiSoulCount.ToString();      //寿司ソウルを獲得した数値で上書き
+        await UniTask.Delay(1000);
+
+        gameManager.SelectStageActive();
     }
 
     #endregion
@@ -354,14 +372,14 @@ public class UIManager : MonoBehaviour
 
     public void PausePanelUIUpdate()
     {
-        //if(gameManager.gameState == GameState.)   //ゲームステートがステージセレクト画面なら
-        //{
+        if(gameManager.isStageSelect == true)   //ゲームステートがステージセレクト画面なら
+        {
                 //stageSelectBackButton.
-        //}
-        //else
-        //{
+        }
+        else
+        {
 
-        //}
+        }
     }
 
     #endregion
