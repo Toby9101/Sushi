@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-[ExecuteInEditMode]
 public class UIManager : MonoBehaviour
 {
     #region 共有
@@ -26,15 +25,13 @@ public class UIManager : MonoBehaviour
     private Color selectOff = new Color(0, 0, 0, 255 / 255);
     private bool gamePadStickLock_X = false;
     private bool gamePadStickLock_Y = false;
-
-    private bool selctButton;
     #endregion
 
     #region titlePanel
     [Header("タイトルシーン設定")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button quitButton;
-    [SerializeField] private TitleManager titleManager;
+    Rigidbody rb;
 
     private int selectTitleButtonNo = 1;
     #endregion
@@ -45,12 +42,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject gameStartPanel;
     [SerializeField] private GameObject playPanel;
     [SerializeField] private GameObject gameClearPanel;
-    [SerializeField] private GameObject gameOverPanel;
 
 
     [Header("スタート")]
     [SerializeField] private TextMeshProUGUI startCountText;    //スタート時のカウントダウン用テキスト
-    private bool isGameStart = false;
 
 
     [Header("プレイ中")]
@@ -155,7 +150,8 @@ public class UIManager : MonoBehaviour
     #region titlePanel用関数
     public async void StartOnClick()
     {
-        titleManager.GameStart();
+        rb = GameObject.FindGameObjectWithTag("").GetComponent<Rigidbody>();
+        rb.useGravity = true;
         audioManager.PlaySE(SE.SusiSoul);
 
         await Task.Delay(800);
@@ -180,13 +176,15 @@ public class UIManager : MonoBehaviour
     {
         if (isPad)
         {
-            if (selectTitleButtonNo == 0)
+            if ((gameManager.uiMove.y >= 0.3f || gameManager.uiMove.y <= -0.3f) & !gamePadStickLock_Y)
             {
-                if(gameManager.move.y != 0) selectTitleButtonNo = 1;
+                if (selectTitleButtonNo == 0) selectTitleButtonNo = 1;
+                else selectTitleButtonNo = 0;
+                gamePadStickLock_Y = true;
             }
             else
             {
-                if (gameManager.move.y != 0) selectTitleButtonNo = 0;
+                gamePadStickLock_Y = false;
             }
         }
     }
