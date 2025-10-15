@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class TitleManager : MonoBehaviour
 {
+    private Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        rb = GetComponent<Rigidbody>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GameStart()
     {
-        
+        rb.useGravity = true;
     }
 }

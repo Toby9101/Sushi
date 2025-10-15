@@ -31,6 +31,7 @@ public enum VOICE
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
+    private UIManager uiManager;
 
     private void Awake()
     {
@@ -42,6 +43,11 @@ public class AudioManager : MonoBehaviour
         {
             Instance = this;
         }
+    }
+
+    public void AudioManagerSetUp()
+    {
+        uiManager = UIManager.Instance;
     }
 
     [SerializeField] private AudioSource audioSourceBGM;   //BGM—p
@@ -161,6 +167,7 @@ public class AudioManager : MonoBehaviour
     private int voiceIndex;
     private int nowPlayingIndex = 0;
     private AudioClip clip;
+    private int voiceNo;
 
     public void PlayVoice(VOICE voice)
     {
@@ -170,8 +177,18 @@ public class AudioManager : MonoBehaviour
         {
             nowPlayingIndex = voiceIndex;
 
-            if(nowPlayingIndex == 5) clip = voiceList[Random.Range(5,voiceList.Length-1)];
-            else clip = voiceList[nowPlayingIndex];
+            if (nowPlayingIndex == 5)
+            {
+                voiceNo = Random.Range(5, voiceList.Length);
+                clip = voiceList[voiceNo];
+            }
+            else
+            {
+                voiceNo = nowPlayingIndex;
+                clip = voiceList[voiceNo];
+            }
+
+            uiManager.SetVoiceText(voiceString[voiceNo]);
 
             audioSourceVoice.clip = clip;
             audioSourceVoice.Play();
