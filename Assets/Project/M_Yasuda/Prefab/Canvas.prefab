@@ -204,8 +204,8 @@ MonoBehaviour:
   stageSelectPanel: {fileID: 7272587072277947336}
   pausePanel: {fileID: 4809841884536759418}
   textPanel: {fileID: 7738624110380052433}
-  startButton: {fileID: 0}
-  quitButton: {fileID: 0}
+  startButton: {fileID: 8210126756416036950}
+  quitButton: {fileID: 828142021593859497}
   titleManager: {fileID: 0}
   gameStartPanel: {fileID: 6212583767667539299}
   playPanel: {fileID: 7222820083173508140}
@@ -226,13 +226,13 @@ MonoBehaviour:
   itmes: []
   defaultItem: {fileID: 0}
   exitPanel: {fileID: 0}
-  stageNamePanel: {fileID: 0}
-  stageNameText: {fileID: 0}
-  stageNoText: {fileID: 0}
-  stageClearText: {fileID: 0}
-  pauseQuitButton: {fileID: 0}
-  stageSelectBackButton: {fileID: 0}
-  titleBackButton: {fileID: 0}
+  stageNamePanel: {fileID: 8266803796860580326}
+  stageNameText: {fileID: 4747780481739614716}
+  stageNoText: {fileID: 6962095658001364998}
+  stageClearText: {fileID: 1274950093195234934}
+  pauseQuitButton: {fileID: 5169140658283852922}
+  stageSelectBackButton: {fileID: 4508200797097364802}
+  titleBackButton: {fileID: 8228708973301602562}
   voiceText: {fileID: 7538582491114059093}
 --- !u!1 &145170599972440680
 GameObject:
@@ -640,7 +640,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7812374979721765565}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5657929731049184876}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TaitleBackOnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &426866350226018243
 GameObject:
   m_ObjectHideFlags: 0
@@ -1441,7 +1453,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6929208568753264745}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5657929731049184876}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: StartOnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1150902282577219868
 GameObject:
   m_ObjectHideFlags: 0
@@ -3160,7 +3184,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7501281550503812477}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5657929731049184876}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: PauseQuitOnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3009080220123919673
 GameObject:
   m_ObjectHideFlags: 0
@@ -4036,7 +4072,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1271349801637658482}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5657929731049184876}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: QuitOnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3980743112796654354
 GameObject:
   m_ObjectHideFlags: 0
@@ -5248,7 +5296,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 188423296215718333}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5657929731049184876}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: StageSelectBackOnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5601577005462511534
 GameObject:
   m_ObjectHideFlags: 0
