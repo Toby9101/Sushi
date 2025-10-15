@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,7 @@ public class UIManager : MonoBehaviour
     #region 共有
     public static UIManager Instance { get; private set; }
     private GameManager gameManager;
+    private AudioManager audioManager;
 
     [Header("パネル一覧")]
     [SerializeField] private GameObject titlePanel;
@@ -18,12 +20,24 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private GameObject stageSelectPanel;
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject textPanel;
 
-    private Color selectOn = new Color(0, 0, 0, 100 / 255);
+    private bool isPad = false;
+    private Color selectOn = new Color(50 / 255, 50 / 255, 50 / 255, 255 / 255);
     private Color selectOff = new Color(0, 0, 0, 255 / 255);
+    private bool gamePadStickLock_X = false;
+    private bool gamePadStickLock_Y = false;
+
+    private bool selctButton;
     #endregion
 
     #region titlePanel
+    [Header("タイトルシーン設定")]
+    [SerializeField] private Button startButton;
+    [SerializeField] private Button quitButton;
+    [SerializeField] private TitleManager titleManager;
+
+    private int selectTitleButtonNo = 1;
     #endregion
 
     #region gamePlayPanel
@@ -78,16 +92,25 @@ public class UIManager : MonoBehaviour
     #endregion
 
     #region stageSelectPanel
+    [Header("StageSelectPanel")]
+    [SerializeField] private GameObject stageNamePanel;
+    [SerializeField] private TextMeshProUGUI stageNameText;
+    [SerializeField] private TextMeshProUGUI stageNoText;
+    [SerializeField] private TextMeshProUGUI stageClearText;
+
     #endregion
 
     #region pausePanel
+    [Header("PausePanel")]
+    [SerializeField] private Button pauseQuitButton;
+    [SerializeField] private Button stageSelectBackButton;
+    [SerializeField] private Button titleBackButton;
     #endregion
 
-
-    #region デバック用
-    //private int hp;         //ライフゲージ用
-    //private int hpMax;      //ライフの最大値
-    //private float time;     //クリアタイム
+    #region textPanel
+    [Header("TextPanel")]
+    [SerializeField] private TextMeshProUGUI voiceText;
+    private string voiceString;
     #endregion
 
     private void Awake()
@@ -102,23 +125,59 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    #region デバック用関数
-    public void UIManagerUpdate()
+    public void UIManagerSetUp()
     {
-        switch (gameManager.gameState)
-        {
-            case GameState.Play:
-                break;
-
-            case GameState.ItemSelect:
-                ItemSelectActtion();
-                break;
-        }
+        gameManager = GameManager.Instance;
+        audioManager = AudioManager.Instance;
     }
-    #endregion
+
+    public void Select()
+    {
+        selctButton = true;
+    }
 
     #region titlePanel用関数
+    public async void StartOnClick()
+    {
+        titleManager.GameStart();
+        audioManager.PlaySE(SE.SusiSoul);
 
+        await Task.Delay(800);
+
+        audioManager.PlaySE(SE.CountDown2);
+
+        await Task.Delay(800);
+        Debug.Log("GO");
+    }
+
+    public void QuitOnClick()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    public void TitleUIUpdate()
+    {
+        if (isPad)
+        {
+            if (selectTitleButtonNo == 0)
+            {
+                if(gameManager.move.y != 0) selectTitleButtonNo = 1;
+            }
+            else
+            {
+                if (gameManager.move.y != 0) selectTitleButtonNo = 0;
+            }
+
+            //if(){
+            if (selectTitleButtonNo == 0) { StartOnClick(); }
+            else { QuitOnClick(); }
+            //}
+        }
+    }
     #endregion
 
     #region playPanel用関数
@@ -126,19 +185,21 @@ public class UIManager : MonoBehaviour
     //ゲームスタート時のカウントダウン
     public async UniTask StartCountDown()
     {
-        gameManager = GameManager.Instance;         //ゲームマネージャーのインスタンス取得
-
         gameStartPanel.SetActive(true);
         startCountText.text = "3";
+        audioManager.PlaySE(SE.CountDown1);
         await UniTask.Delay(500);
 
         startCountText.text = "2";
+        audioManager.PlaySE(SE.CountDown1);
         await UniTask.Delay(500);
 
         startCountText.text = "1";
+        audioManager.PlaySE(SE.CountDown1);
         await UniTask.Delay(500);
 
         startCountText.text = "GO";
+        audioManager.PlaySE(SE.CountDown2);
         gameStartPanel.SetActive(false);
         GamePlayUIStart();
         isGameStart = true;
@@ -147,8 +208,6 @@ public class UIManager : MonoBehaviour
     private void GamePlayUIStart()
     {
         /*
-        maxSusi = gameManager.                              //寿司の必要数を代入
-
         if(gameManager. != null)                            //ハイスコアが記録されているなら
         {                                                   //ハイスコアを代入して表示
             highScorePanel.SetActive(true);                 //されていないなら非表示
@@ -182,19 +241,31 @@ public class UIManager : MonoBehaviour
         }
         else if(playerHp <= 0)              //HPが0になったら
         {
-
+            GameOverUI();
         }
 
-            hubSusi = gameManager.sushiCount;                            //
+        hubSusi = gameManager.sushiCount;                            //
         susiCount = $"{hubSusi.ToString()}貫/{gameManager.maxSushiCount.ToString()}";  //クリアのための必要数が受け取れていない
         susiCountText.text = susiCount;                              //寿司のカウント表示
 
         if(gameManager.maxSushiCount <= gameManager.sushiCount)
         {
+            audioManager.PlaySE(SE.Goal);
+            audioManager.PlayVoice(VOICE.Clear1);
             gameManager.SetGameStateWait();
             GameClearUI();
         }
         timeScore.text = $"Time:{gameManager.time.ToString("00.00")}";           //現在進行形のタイムスコア
+    }
+
+    private async void GameOverUI()
+    {
+        playPanel.SetActive(false);
+        audioManager.PlaySE(SE.Explosion);
+
+        await Task.Delay(1000);
+        audioManager.PlaySE(SE.Dead);
+        audioManager.PlayVoice(VOICE.Dead);
     }
 
     private async void GameClearUI()
@@ -210,7 +281,7 @@ public class UIManager : MonoBehaviour
             highScore.SetActive(false);
         }
 */
-            clearTime.text = $"Time:{gameManager.time.ToString("00.00")}";
+        clearTime.text = $"Time:{gameManager.time.ToString("00.00")}";
         //gariCount.text = $"+{gameManager..ToString()}";   //ステージで獲得したガリを表示
 
         gameClearPanel.SetActive(true);
@@ -221,6 +292,8 @@ public class UIManager : MonoBehaviour
         //susiSoulText.text = gameManager..ToString();      //今まで持っていた寿司ソウルを表示
         susiSoulPanel.SetActive(true);
         await Task.Delay(500);
+        audioManager.PlaySE(SE.SusiSoul);
+        audioManager.PlayVoice(VOICE.Clear2);
         //susiSoulText.text = gameManager..ToString();      //寿司ソウルを獲得した数値で上書き
     }
 
@@ -241,6 +314,70 @@ public class UIManager : MonoBehaviour
             case 2:
                 break;
         }
+    }
+
+    #endregion
+
+    #region stageSelectPanel
+
+    public void OnStageName(string stage,string no,string clear)
+    {
+        stageNameText.text = stage;
+        stageNoText.text = no;
+        stageClearText.text = clear;
+        stageNamePanel.SetActive(true);
+    }
+
+    public void ExitStageName()
+    {
+        stageNamePanel.SetActive(false);
+    }
+
+    #endregion
+
+    #region pausePanel
+
+    public void PauseQuitOnClick()
+    {
+        pausePanel.SetActive(false);
+    }
+
+    public void StageSelectBackOnClick()
+    {
+
+    }
+
+    public void TaitleBackOnClick()
+    {
+
+    }
+
+    public void PausePanelUIUpdate()
+    {
+        //if(gameManager.gameState == GameState.)   //ゲームステートがステージセレクト画面なら
+        //{
+                //stageSelectBackButton.
+        //}
+        //else
+        //{
+
+        //}
+    }
+
+    #endregion
+
+    #region textPanel用関数
+
+    public void SetVoiceText(string text)
+    {
+        voiceString = text;
+        voiceText.text = voiceString;
+    }
+
+    public void OutVoiceText()
+    {
+        voiceString = null;
+        voiceText.text = voiceString;
     }
 
     #endregion

@@ -101,6 +101,7 @@ public class GameManager : MonoBehaviour
 
     public async void OnEastButton(InputAction.CallbackContext context)
     {
+        uiManager.Select();
         if(context.started && gameState != GameState.Wait)
         {
             await playerManager.Jump();
