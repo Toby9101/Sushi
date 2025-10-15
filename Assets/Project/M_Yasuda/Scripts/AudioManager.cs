@@ -20,7 +20,6 @@ public enum SE
 
 public enum VOICE
 {
-    Start,
     Dead,
     Clear1,
     Clear2,
@@ -177,7 +176,7 @@ public class AudioManager : MonoBehaviour
         {
             nowPlayingIndex = voiceIndex;
 
-            if (nowPlayingIndex == 5)
+            if (nowPlayingIndex == 4)
             {
                 voiceNo = Random.Range(5, voiceList.Length);
                 clip = voiceList[voiceNo];
