@@ -1491,9 +1491,8 @@ GameObject:
   - component: {fileID: 1579855792}
   - component: {fileID: 1579855791}
   - component: {fileID: 1579855790}
-  - component: {fileID: 1579855793}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Susi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1563,18 +1562,6 @@ Transform:
   - {fileID: 1624260930}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1579855793
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1579855789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e98c67e89deaf041aa4bdb8668a307c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1624260930 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6456624778835927711, guid: 4e4ef37a74104ad46886de1a914d32ed, type: 3}
@@ -1719,7 +1706,7 @@ PrefabInstance:
     - target: {fileID: 5657929731049184876, guid: 8b8ffc70e7d4c5e4ba6330606c414c52, type: 3}
       propertyPath: titleManager
       value: 
-      objectReference: {fileID: 1579855793}
+      objectReference: {fileID: 0}
     - target: {fileID: 8210126756416036950, guid: 8b8ffc70e7d4c5e4ba6330606c414c52, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
