@@ -11,7 +11,6 @@ public enum GameState
     Play,
     ItemSelect,
     StageSelect,
-    Pause
 }
 
 [System.Serializable]
@@ -34,7 +33,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerManager playerManager;
     [Header("ゲーム内の各種設定")]
     [SerializeField] private float setMaxHp = 10.0f;
-    [SerializeField] private float healValue = 1.0f;
+    [SerializeField] private float healValue = 5.0f;
     [SerializeField] private float damageValue = 1.0f;
     [SerializeField] private float damageSpeed = 2.0f;
     [SerializeField] private GameObject startTimeLine;
@@ -55,11 +54,12 @@ public class GameManager : MonoBehaviour
     public int sushiCount { get; private set; }
     public int maxSushiCount { get; private set; }
     public bool isDead { get; private set; }
+    public bool isPause {  get; private set; }
 
-    public int stageGariCount;                          //★安田追加
-    public int gariCount;                               //★
-    public int susiSoulCount;                           //★
-    public bool isStageSelect { get; private set; }     //★
+    public int stageGariCount;                          
+    public int gariCount;                               
+    public int susiSoulCount;
+    public bool isGamePad {  get; private set; }
 
     private Vector3 moveInput = Vector3.zero;
     private Vector3 cameraAngleInput = Vector3.zero;
@@ -79,17 +79,24 @@ public class GameManager : MonoBehaviour
         }
         playerManager = FindFirstObjectByType<PlayerManager>();
         StageChange(1);
-        
+        isPause = false;
 
         uiManager = UIManager.Instance;
         uiManager.UIManagerSetUp();
 
         audioManager = AudioManager.Instance;
         audioManager.AudioManagerSetUp();
+        uiManager.OpenStartPanel();
+    }
+
+    public void SetGameStateTitle()
+    {
+        gameState = GameState.Title;
     }
 
     private async void GameStageStart(int sushiNum)
     {
+        audioManager.StopBGM();
         sushiNum -= 2;
         isDead = false;
         gameState = GameState.Wait;
@@ -110,7 +117,7 @@ public class GameManager : MonoBehaviour
         await StartTimeLine();
         await uiManager.StartCountDown();
         gameState = GameState.Play;
-
+        audioManager.PlayBGM(BGM.Stage);
     }
 
     private async UniTask StartTimeLine()
@@ -123,8 +130,20 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
+        if(Gamepad.current == null) isGamePad = false;
+        else isGamePad = true;
+
         deltaTime = Time.deltaTime;
-        if (gameState == GameState.Play)
+
+        if (gameState == GameState.Title)
+        {
+            uiManager.TitleUIUpdate();
+        }
+        else if (isPause)
+        {
+            uiManager.PausePanelUIUpdate();
+        }
+        else if (gameState == GameState.Play)
         {
             hp -= deltaTime * damageSpeed;
             time += deltaTime;
@@ -135,9 +154,9 @@ public class GameManager : MonoBehaviour
                 isDead = true;
                 gameState = GameState.Wait;
                 move = Vector3.zero;
-            }        
+            }
         }
-        else if(gameState == GameState.StageSelect)
+        else if (gameState == GameState.StageSelect)
         {
 
         }
@@ -153,8 +172,13 @@ public class GameManager : MonoBehaviour
 
     public async void OnEastButton(InputAction.CallbackContext context)
     {
-        uiManager.Select();
-        if(context.started && gameState != GameState.Wait)
+
+        if(context.started && gameState != GameState.Wait &&
+        (gameState == GameState.Title || gameState == GameState.ItemSelect|| isPause))
+        {
+            uiManager.Select();
+        }
+        else if (context.started && gameState != GameState.Wait)
         {
             await playerManager.Jump();
         }
@@ -162,7 +186,27 @@ public class GameManager : MonoBehaviour
 
     public void OnPauseButton(InputAction.CallbackContext context)
     {
-        gameState = GameState.Pause;
+        if (context.performed && gameState != GameState.Title && gameState != GameState.Wait)
+        {
+            isPause = !isPause;
+
+            if (isPause)
+            {
+                Time.timeScale = 0;
+                uiManager.OpenPausePanel();
+            }
+            else
+            {
+                uiManager.PauseQuitOnClick();
+            }
+        }
+    }
+
+    public void ExitPause()
+    {
+        uiManager.ClosePausePanel();
+        isPause = false;
+        Time.timeScale = 1;
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -174,7 +218,7 @@ public class GameManager : MonoBehaviour
             moveInput.z = context.ReadValue<Vector2>().y;
 
             //プレイ中の処理
-            if (gameState == GameState.Play || gameState == GameState.StageSelect)
+            if ((gameState == GameState.Play || gameState == GameState.StageSelect) && !isPause)
             {
                 move = moveInput;
             }
@@ -187,8 +231,8 @@ public class GameManager : MonoBehaviour
         else if (context.canceled)
         {
             move = Vector3.zero;
+            uiMove = Vector3.zero;
         }
-        
     }
     
     public void OnCameraMove(InputAction.CallbackContext context)
@@ -224,22 +268,23 @@ public class GameManager : MonoBehaviour
         if (hp < 0) hp = 0;
     }
 
+
+    #region ===SceneManager===
     public void StageChange(int sceneNo)
     {
         selctStageObj.SetActive(false);
 
-        nowStageNo = sceneNo;
-        SceneManager.LoadScene(nowStageNo, LoadSceneMode.Additive);
+        SceneManager.LoadScene(sceneNo, LoadSceneMode.Additive);
 
-        if(nowStageNo >= 2)
+        if(sceneNo >= 2)
         {
-
-            //uiManager.GamePlayUIStart();
-            GameStageStart(sceneNo);          
+            GameStageStart(sceneNo);
+            nowStageNo = sceneNo;
         }
         else
         {
-            isStageSelect = false;            
+            if(nowStageNo != 0) SceneManager.UnloadSceneAsync(nowStageNo);
+            nowStageNo = sceneNo;
             playerObj.SetActive(false);
             mainCameraObj.SetActive(false);
         }
@@ -252,13 +297,14 @@ public class GameManager : MonoBehaviour
         playerObj.transform.position = SelectDefPos;
         playerModel.transform.rotation = Quaternion.Euler(0, 0, 0);
 
-        isStageSelect = true;
         selctStageObj.SetActive(true);
         playerObj.SetActive(true);
         mainCameraObj.SetActive(true);
-        uiManager.Title_StageSelect_Change();
+        uiManager.OpenStageSelectPanel();
+        audioManager.PlayBGM(BGM.StageSelect);
 
         SceneManager.UnloadSceneAsync(nowStageNo);
+        nowStageNo = 0;
         gameState = GameState.StageSelect;
     }
 
@@ -268,4 +314,5 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(nowStageNo, LoadSceneMode.Additive);
         GameStageStart(nowStageNo);
     }
+    #endregion
 }

@@ -20,9 +20,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject textPanel;
 
-    private bool isPad = false;
-    private Color selectOn = new Color(50 / 255, 50 / 255, 50 / 255, 255 / 255);
+    private Color selectOn = new Color(100f / 255f, 100f / 255f, 100f / 255f, 255 / 255);
     private Color selectOff = new Color(0, 0, 0, 255 / 255);
+
     private bool gamePadStickLock_X = false;
     private bool gamePadStickLock_Y = false;
     #endregion
@@ -31,6 +31,8 @@ public class UIManager : MonoBehaviour
     [Header("タイトルシーン設定")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button quitButton;
+    private ColorBlock buttonColors_On;
+    private ColorBlock buttonColors_Off;
     Rigidbody rb;
 
     private int selectTitleButtonNo = 1;
@@ -91,6 +93,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI stageNameText;
     [SerializeField] private TextMeshProUGUI stageNoText;
     [SerializeField] private TextMeshProUGUI stageClearText;
+    [SerializeField] private TextMeshProUGUI stageSelectSusiSoul;
 
     #endregion
 
@@ -99,6 +102,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Button pauseQuitButton;
     [SerializeField] private Button stageSelectBackButton;
     [SerializeField] private Button titleBackButton;
+    [SerializeField] private TextMeshProUGUI pauseSusiSoulCount;
+    [SerializeField] private TextMeshProUGUI pauseGariCount;
+    private Image stageSelectBackImage;
+    private Color a_On = new Color(1, 1, 1, 1);
+    private Color a_Off = new Color(1, 1, 1, 0);
+    private int selectPauseNo = 1;
     #endregion
 
     #region textPanel
@@ -123,31 +132,77 @@ public class UIManager : MonoBehaviour
     {
         gameManager = GameManager.Instance;
         audioManager = AudioManager.Instance;
+
+        buttonColors_On.normalColor = selectOn;
+        buttonColors_Off.normalColor = selectOff;
+
+
+        buttonColors_On.highlightedColor = selectOn;
+        buttonColors_On.colorMultiplier  = 1;
+        buttonColors_On.fadeDuration     = 0.1f;
+        buttonColors_On.pressedColor     = selectOn;
+        buttonColors_On.selectedColor    = selectOn;
+        buttonColors_On.disabledColor    = selectOn;
+
+        buttonColors_Off.highlightedColor = selectOn;
+        buttonColors_Off.colorMultiplier = 1;
+        buttonColors_Off.fadeDuration = 0.1f;
+        buttonColors_Off.pressedColor = selectOn;
+        buttonColors_Off.selectedColor = selectOn;
+        buttonColors_Off.disabledColor = selectOn;
+
+        stageSelectBackImage = stageSelectBackButton.gameObject.GetComponent<Image>();
     }
 
     public void Select()
     {
+        if (gameManager.isPause)
+        {
+            if (selectPauseNo == 1)
+            {
+                PauseQuitOnClick();
+            }
+            else if (selectPauseNo == 2)
+            {
+                StageSelectBackOnClick();
+            }
+            else 
+            { 
+                TitleBackOnClick();
+            }
+            return;
+        }
+
         switch (gameManager.gameState)
         {
             case GameState.Title:
-                    if (selectTitleButtonNo == 0) { StartOnClick(); }
-                    else { QuitOnClick(); }
-                break;
+                if (selectTitleButtonNo == 1) 
+                {
+                    gameManager.SetGameStateWait();
+                    StartOnClick(); 
+                }
+                else
+                {
+                    gameManager.SetGameStateWait();
+                    QuitOnClick(); 
+                }
+            break;
 
             case GameState.ItemSelect:
-                break;
-
-            case GameState.Pause:
-                break;
+            break;
         }
     }
 
-    public void UIUpdate()
-    {
+    #region titlePanel用関数
 
+    public void OpenStartPanel()
+    {
+        selectTitleButtonNo = 1;
+        gameManager.SetGameStateTitle();
+        titlePanel.SetActive(true);
+        audioManager.PlayBGM(BGM.Title, 0.5f);
     }
 
-    #region titlePanel用関数
     public async void StartOnClick()
     {
         rb = GameObject.FindGameObjectWithTag("TitleSushi").GetComponent<Rigidbody>();
@@ -161,6 +216,7 @@ public class UIManager : MonoBehaviour
         await Task.Delay(800);
         
         gameManager.SelectStageActive();
+        audioManager.PlayBGM(BGM.StageSelect);
     }
 
     public void QuitOnClick()
@@ -174,18 +230,36 @@ public class UIManager : MonoBehaviour
 
     public void TitleUIUpdate()
     {
-        if (isPad)
+        if (gameManager.isGamePad)
         {
-            if ((gameManager.uiMove.y >= 0.3f || gameManager.uiMove.y <= -0.3f) & !gamePadStickLock_Y)
+            if (selectTitleButtonNo == 1)
             {
-                if (selectTitleButtonNo == 0) selectTitleButtonNo = 1;
-                else selectTitleButtonNo = 0;
+                startButton.colors = buttonColors_On;
+                quitButton.colors = buttonColors_Off;
+            }
+            else
+            {
+                startButton.colors = buttonColors_Off;
+                quitButton.colors = buttonColors_On;
+            }
+
+            if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f) && gamePadStickLock_Y==false)
+            {
+                if (selectTitleButtonNo == 1) selectTitleButtonNo = 2;
+                else selectTitleButtonNo = 1;
+
                 gamePadStickLock_Y = true;
             }
+            else if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f)){}
             else
             {
                 gamePadStickLock_Y = false;
             }
+        }
+        else
+        {
+            startButton.colors = buttonColors_Off;
+            quitButton.colors = buttonColors_Off;
         }
     }
     #endregion
@@ -195,6 +269,7 @@ public class UIManager : MonoBehaviour
     //ゲームスタート時のカウントダウン
     public async UniTask StartCountDown()
     {
+        gamePlayPanel.SetActive(true);
         gameStartPanel.SetActive(true);
         startCountText.text = "3";
         audioManager.PlaySE(SE.CountDown1);
@@ -228,8 +303,18 @@ public class UIManager : MonoBehaviour
             highScorePanelSetActive(false);
         }
         */
+    }
 
+    public void OpenGamePlayPanel()
+    {
+        playPanel.SetActive(true);
+        gamePlayPanel.SetActive(true);
+    }
 
+    public void CloseGamePlayPanel()
+    {
+        gamePlayPanel.SetActive(false);
+        playPanel.SetActive(false);
     }
 
     //ステージで発生するUI
@@ -240,6 +325,7 @@ public class UIManager : MonoBehaviour
 
         if (playerHp <= 0 && !gameManager.isDead)              //HPが0になったら
         {
+            audioManager.StopBGM(0.5f);
             GameOverUI();
         }
         else if (playerHp > 0.5f)
@@ -285,16 +371,21 @@ public class UIManager : MonoBehaviour
     private async void GameClearUI()
     {
         playPanel.SetActive(false);
-/*
-        if(gameManager. == null || gameManager. > gameManager.)     //ハイスコアがないもしくは
-        {                                                           //ハイスコアより今回のクリアタイムの方が速いなら
-            highScore.SetActive(true);                              //ハイスコアテキストを表示、でなければ非表示
-        }
-        else
-        {
-            highScore.SetActive(false);
-        }
-*/
+
+        /*
+                if(gameManager. == null || gameManager. > gameManager.)     //ハイスコアがないもしくは
+                {                                                           //ハイスコアより今回のクリアタイムの方が速いなら
+                    highScore.SetActive(true);                              //ハイスコアテキストを表示、でなければ非表示
+                }
+                else
+                {
+                    highScore.SetActive(false);
+                }
+        */
+
+
+        audioManager.PlayBGM(BGM.Goal);
+
         clearTime.text = $"Time:{gameManager.time.ToString("00.00")}";
         gariCount.text = $"+{gameManager.stageGariCount.ToString()}";   //ステージで獲得したガリを表示
 
@@ -310,7 +401,8 @@ public class UIManager : MonoBehaviour
         audioManager.PlaySE(SE.SusiSoul);
         audioManager.PlayVoice(VOICE.Clear2);
         susiSoulText.text = gameManager.susiSoulCount.ToString();      //寿司ソウルを獲得した数値で上書き
-        await UniTask.Delay(1000);
+        await UniTask.Delay(1500);
+        audioManager.StopBGM(0.5f);
 
         //UIのリセット
         ExitStageName();
@@ -344,11 +436,19 @@ public class UIManager : MonoBehaviour
 
     #region stageSelectPanel
 
-    public void Title_StageSelect_Change()
+    public void OpenStageSelectPanel()
     {
         titlePanel.SetActive(false);
         stageSelectPanel.SetActive(true);
+        stageSelectSusiSoul.text = gameManager.susiSoulCount.ToString();
     }
+
+    public void CloseStageSelectPanel()
+    {
+        stageSelectPanel.SetActive(false);
+        stageNamePanel.SetActive(false);
+    }
+
     public void OnStageName(string stage,string no,string clear)
     {
         stageNameText.text = stage;
@@ -366,31 +466,111 @@ public class UIManager : MonoBehaviour
 
     #region pausePanel
 
-    public void PauseQuitOnClick()
+    public void OpenPausePanel()
+    {
+        selectPauseNo = 1;
+        CloseGamePlayPanel();
+        CloseStageSelectPanel();
+        pausePanel.SetActive(true);
+    }
+
+    public void ClosePausePanel()
     {
         pausePanel.SetActive(false);
     }
 
-    public void StageSelectBackOnClick()
+    public void PauseQuitOnClick()
     {
-
+        gameManager.ExitPause();
+        if(gameManager.gameState == GameState.StageSelect) OpenStageSelectPanel();
+        if(gameManager.gameState == GameState.Play) OpenGamePlayPanel();
     }
 
-    public void TaitleBackOnClick()
+    public void StageSelectBackOnClick()
     {
+        if (gameManager.gameState != GameState.StageSelect)
+        {
+            gameManager.SetGameStateWait();
+            gameManager.SelectStageActive();
+            gameManager.ExitPause();
+        }
+    }
 
+    public void TitleBackOnClick()
+    {
+        gameManager.SetGameStateWait();
+        gameManager.StageChange(1);
+        gameManager.ExitPause();
+        OpenStartPanel();
+        print("on");
     }
 
     public void PausePanelUIUpdate()
     {
-        if(gameManager.isStageSelect == true)   //ゲームステートがステージセレクト画面なら
+        if (gameManager.isGamePad)
         {
-                //stageSelectBackButton.
+            if (selectPauseNo == 1)
+            {
+                pauseQuitButton.colors = buttonColors_On;
+                stageSelectBackButton.colors = buttonColors_Off;
+                titleBackButton.colors = buttonColors_Off;
+            }
+            else if(selectPauseNo == 2)
+            {
+                pauseQuitButton.colors = buttonColors_Off;
+                stageSelectBackButton.colors = buttonColors_On;
+                titleBackButton.colors = buttonColors_Off;
+            }
+            else
+            {
+                pauseQuitButton.colors = buttonColors_Off;
+                stageSelectBackButton.colors = buttonColors_Off;
+                titleBackButton.colors = buttonColors_On;
+            }
+
+            if (gameManager.uiMove.z >= 0.3f && gamePadStickLock_Y == false)
+            {
+                selectPauseNo--;
+                if(gameManager.gameState == GameState.StageSelect) selectPauseNo--;
+
+                if (selectPauseNo <= 0) selectPauseNo = 3;
+
+                gamePadStickLock_Y = true;
+            }
+            else if(gameManager.uiMove.z <= -0.3f && gamePadStickLock_Y == false)
+            {
+                selectPauseNo++;
+                if (gameManager.gameState == GameState.StageSelect) selectPauseNo++;
+
+                if (selectPauseNo >= 4) selectPauseNo = 1;
+
+                gamePadStickLock_Y = true;
+            }
+            else if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f)) { }
+            else
+            {
+                gamePadStickLock_Y = false;
+            }
         }
         else
         {
-
+            pauseQuitButton.colors = buttonColors_Off;
+            stageSelectBackButton.colors = buttonColors_Off;
+            titleBackButton.colors = buttonColors_Off;
         }
+    
+
+        if(gameManager.gameState == GameState.StageSelect)   //ゲームステートがステージセレクト画面なら
+        {
+            stageSelectBackImage.color = a_Off;
+        }
+        else
+        {
+            stageSelectBackImage.color= a_On;
+        }
+
+        pauseSusiSoulCount.text = gameManager.susiSoulCount.ToString();
+        pauseGariCount.text = gameManager.gariCount.ToString();
     }
 
     #endregion
