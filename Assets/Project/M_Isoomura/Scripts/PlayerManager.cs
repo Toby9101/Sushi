@@ -32,6 +32,7 @@ public partial class PlayerManager : MonoBehaviour
     private Transform playerTransform;  
     private GameManager gameManager;
     private bool isGround = true;
+    private int stageNo = 0;
     
     private void Start()
     {
@@ -174,32 +175,25 @@ public partial class PlayerManager : MonoBehaviour
         //ステージ名表示
         else if (collision.gameObject.CompareTag("GateName1"))
         {
-            uiManager.OnStageName(gameManager.stageNum[0].stageName, gameManager.stageNum[0].stageNo, gameManager.stageNum[0].stageClearConditions);
+            stageNo = 0;
+            uiManager.OnStageName(gameManager.stageNum[stageNo].stageName, gameManager.stageNum[stageNo].stageNo, gameManager.stageNum[stageNo].stageClearConditions);
         }
         //ステージ名表示
         else if (collision.gameObject.CompareTag("GateName2"))
         {
-            uiManager.OnStageName(gameManager.stageNum[1].stageName, gameManager.stageNum[1].stageNo, gameManager.stageNum[1].stageClearConditions);
+            stageNo = 1;
+            uiManager.OnStageName(gameManager.stageNum[stageNo].stageName, gameManager.stageNum[stageNo].stageNo, gameManager.stageNum[stageNo].stageClearConditions);
         }
         //ステージ名表示
         else if (collision.gameObject.CompareTag("GateName3"))
         {
-            uiManager.OnStageName(gameManager.stageNum[2].stageName, gameManager.stageNum[2].stageNo, gameManager.stageNum[2].stageClearConditions);
+            stageNo = 2;
+            uiManager.OnStageName(gameManager.stageNum[stageNo].stageName, gameManager.stageNum[stageNo].stageNo, gameManager.stageNum[stageNo].stageClearConditions);
         }
         //ステージ切り替え
         else if (collision.gameObject.CompareTag("Gate1"))
         {
-            gameManager.StageChange(2);
-        }
-        //ステージ切り替え
-        else if (collision.gameObject.CompareTag("Gate2"))
-        {
-            gameManager.StageChange(3);
-        }
-        //ステージ切り替え
-        else if (collision.gameObject.CompareTag("Gate3"))
-        {
-            gameManager.StageChange(4);
+            gameManager.StageChange(stageNo+2);
         }
     }
 

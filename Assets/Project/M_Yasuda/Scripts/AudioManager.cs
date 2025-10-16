@@ -3,7 +3,10 @@ using UnityEngine;
 
 public enum BGM
 {
-    MainGame,
+    Title,
+    StageSelect,
+    Stage,
+    Goal,
 }
 
 public enum SE
