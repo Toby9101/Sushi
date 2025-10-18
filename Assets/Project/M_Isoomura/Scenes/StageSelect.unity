@@ -2708,7 +2708,7 @@ PrefabInstance:
     - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: 'cameraObj.Array.data[1]'
       value: 
-      objectReference: {fileID: 218183574}
+      objectReference: {fileID: 0}
     - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: 'cameraObj.Array.data[2]'
       value: 
@@ -3223,9 +3223,6 @@ PrefabInstance:
     - {fileID: 4624186052806077142, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
     - {fileID: 2145440666268115787, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6338208691797810779, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 218183575}
     - targetCorrespondingSourceObject: {fileID: 6338208691797810779, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1118076427}
