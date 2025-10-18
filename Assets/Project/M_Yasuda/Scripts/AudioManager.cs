@@ -67,7 +67,7 @@ public class AudioManager : MonoBehaviour
 
     private int bgmIndex;
     private float startVolume;
-    private float targetVolume;
+    [SerializeField] private float targetVolume;
     private float t;
 
     public void PlayBGM(BGM bgm, float fadeTime = 1f)
@@ -125,7 +125,7 @@ public class AudioManager : MonoBehaviour
     private async UniTask FadeInBGM(float fadeTime)
     {
         t = 0f;
-        targetVolume = 1f;
+        //targetVolume = 1f;
         audioSourceBGM.volume = 0f;
 
         while (t < fadeTime)

@@ -176,19 +176,19 @@ public partial class PlayerManager : MonoBehaviour
         else if (collision.gameObject.CompareTag("GateName1"))
         {
             stageNo = 0;
-            uiManager.OnStageName(gameManager.stageNum[stageNo].stageName, gameManager.stageNum[stageNo].stageNo, gameManager.stageNum[stageNo].stageClearConditions);
+            uiManager.OnStageName(gameManager.stageNum[stageNo]);
         }
         //ステージ名表示
         else if (collision.gameObject.CompareTag("GateName2"))
         {
             stageNo = 1;
-            uiManager.OnStageName(gameManager.stageNum[stageNo].stageName, gameManager.stageNum[stageNo].stageNo, gameManager.stageNum[stageNo].stageClearConditions);
+            uiManager.OnStageName(gameManager.stageNum[stageNo]);
         }
         //ステージ名表示
         else if (collision.gameObject.CompareTag("GateName3"))
         {
             stageNo = 2;
-            uiManager.OnStageName(gameManager.stageNum[stageNo].stageName, gameManager.stageNum[stageNo].stageNo, gameManager.stageNum[stageNo].stageClearConditions);
+            uiManager.OnStageName(gameManager.stageNum[stageNo]);
         }
         //ステージ切り替え
         else if (collision.gameObject.CompareTag("Gate1"))

@@ -211,7 +211,7 @@
                 {
                     "name": "",
                     "id": "325810f7-e9f3-4e3e-a66c-b034a7d93469",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
