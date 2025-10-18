@@ -41,6 +41,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject selctStageObj;
     [SerializeField] private GameObject playerObj;
     [SerializeField] private GameObject playerModel;
+
+    [Header("0:main 1:clear 2:over")]
+    [SerializeField] private GameObject[] cameraObj;
     public StageNum[] stageNum;
     //データの受け渡し用（カプセル化）
     public GameState gameState {  get; private set; }
@@ -135,14 +138,17 @@ public class GameManager : MonoBehaviour
 
         deltaTime = Time.deltaTime;
 
+        //タイトルでのUIの挙動
         if (gameState == GameState.Title)
         {
             uiManager.TitleUIUpdate();
         }
+        //ポーズ画面でのUIの挙動
         else if (isPause)
         {
             uiManager.PausePanelUIUpdate();
         }
+        //ゲーム開始後のUI、プレイヤーの挙動
         else if (gameState == GameState.Play)
         {
             hp -= deltaTime * damageSpeed;
@@ -151,11 +157,10 @@ public class GameManager : MonoBehaviour
             //死亡
             if (hp <= 0)
             {
-                isDead = true;
-                gameState = GameState.Wait;
-                move = Vector3.zero;
+                GameOver();
             }
         }
+        //ショップでの挙動
         else if (gameState == GameState.StageSelect)
         {
 
@@ -168,6 +173,8 @@ public class GameManager : MonoBehaviour
 
         //以前の入力値を初期化
         move = Vector3.zero;
+        cameraAngle = Vector3.zero;
+        cameraAngleInput = Vector3.zero;
     }
 
     public async void OnEastButton(InputAction.CallbackContext context)
@@ -260,7 +267,12 @@ public class GameManager : MonoBehaviour
         sushiCount++;
         stageGariCount += 5;
         hp += healValue;
-        if(hp > setMaxHp) hp = setMaxHp;
+
+        //ゲームクリア時の判定
+        if (maxSushiCount <= sushiCount) GameClear();
+
+        //hpの回復
+        if (hp > setMaxHp) hp = setMaxHp;
     }
 
     public void Damage()
@@ -271,6 +283,30 @@ public class GameManager : MonoBehaviour
         if (hp < 0) hp = 0;
     }
 
+    private void GameOver()
+    {
+        isDead = true;
+        gameState = GameState.Wait;
+        move = Vector3.zero;
+
+        //メインのカメラからゲームオーバー後のカメラにアングル変更
+        cameraObj[0].SetActive(false);
+        cameraObj[2].SetActive(true);
+    }
+
+    private void GameClear()
+    {
+        audioManager.PlaySE(SE.Goal);
+        audioManager.PlayVoice(VOICE.Clear1);
+        SetGameStateWait();
+        gariCount += stageGariCount;
+
+        //メインのカメラからゲームクリア後のカメラにアングル変更
+        cameraObj[0].SetActive(false);
+        cameraObj[1].SetActive(true);
+
+        uiManager.GameClearUI();
+    }
 
     #region ===SceneManager===
     public void StageChange(int sceneNo)
@@ -295,6 +331,11 @@ public class GameManager : MonoBehaviour
 
     public void SelectStageActive()
     {
+        //カメラをメインに戻す
+        cameraObj[0].SetActive(true);
+        cameraObj[1].SetActive(false);
+        cameraObj[2].SetActive(false);
+        
         //カーソルの非表示
         Cursor.visible = false;
         playerObj.transform.position = SelectDefPos;
@@ -316,6 +357,11 @@ public class GameManager : MonoBehaviour
         SceneManager.UnloadSceneAsync(nowStageNo);
         SceneManager.LoadScene(nowStageNo, LoadSceneMode.Additive);
         GameStageStart(nowStageNo);
+
+        //カメラをメインに戻す
+        cameraObj[0].SetActive(true);
+        cameraObj[1].SetActive(false);
+        cameraObj[2].SetActive(false);
     }
     #endregion
 }
