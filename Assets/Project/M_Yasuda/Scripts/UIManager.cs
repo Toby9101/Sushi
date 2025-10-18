@@ -347,14 +347,8 @@ public class UIManager : MonoBehaviour
         susiCountText.text = susiCount;                              //寿司のカウント表示
 
         timeScore.text = $"Time:{gameManager.time.ToString("00.00")}";           //現在進行形のタイムスコア
-        if (gameManager.maxSushiCount <= gameManager.sushiCount)
-        {
-            audioManager.PlaySE(SE.Goal);
-            audioManager.PlayVoice(VOICE.Clear1);
-            gameManager.SetGameStateWait();
-            gameManager.gariCount += gameManager.stageGariCount;
-            GameClearUI();
-        }
+
+        
     }
 
     private async void GameOverUI()
@@ -369,7 +363,7 @@ public class UIManager : MonoBehaviour
         gameManager.StageReLoad();
     }
 
-    private async void GameClearUI()
+    public async void GameClearUI()
     {
         playPanel.SetActive(false);
 
