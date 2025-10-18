@@ -237,16 +237,19 @@ public class GameManager : MonoBehaviour
     
     public void OnCameraMove(InputAction.CallbackContext context)
     {
-        cameraAngleInput.x = context.ReadValue<Vector2>().x;
-        cameraAngleInput.y = context.ReadValue<Vector2>().y;
-        cameraAngle = cameraAngleInput;
-        if (context.performed)
+        if (gameState != GameState.Wait)
         {
-            isCameraMove = true;
-        }
-        else
-        {
-            isCameraMove = false;
+            cameraAngleInput.x = context.ReadValue<Vector2>().x;
+            cameraAngleInput.y = context.ReadValue<Vector2>().y;
+            cameraAngle = cameraAngleInput;
+            if (context.performed)
+            {
+                isCameraMove = true;
+            }
+            else
+            {
+                isCameraMove = false;
+            }
         }
     }
 

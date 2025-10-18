@@ -325,6 +325,7 @@ public class UIManager : MonoBehaviour
 
         if (playerHp <= 0 && !gameManager.isDead)              //HP‚ª0‚É‚È‚Á‚½‚ç
         {
+            gameManager.SetGameStateWait();
             audioManager.StopBGM(0.5f);
             GameOverUI();
         }
@@ -449,11 +450,11 @@ public class UIManager : MonoBehaviour
         stageNamePanel.SetActive(false);
     }
 
-    public void OnStageName(string stage,string no,string clear)
+    public void OnStageName(StageNum stageNum)
     {
-        stageNameText.text = stage;
-        stageNoText.text = no;
-        stageClearText.text = clear;
+        stageNameText.text = stageNum.stageName;
+        stageNoText.text = stageNum.stageNo;
+        stageClearText.text = stageNum.stageClearConditions;
         stageNamePanel.SetActive(true);
     }
 
