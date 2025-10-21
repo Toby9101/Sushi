@@ -389,13 +389,13 @@ public class UIManager : MonoBehaviour
         await UniTask.Delay(500);
         gariCount.text = $"{gameManager.gariCount.ToString()}";         //所持しているガリで上書き
         await UniTask.Delay(500);
-        susiSoulText.text = gameManager.susiSoulCount.ToString();       //今まで持っていた寿司ソウルを表示
+        susiSoulText.text = gameManager.sushiSoulCount.ToString();       //今まで持っていた寿司ソウルを表示
         susiSoulPanel.SetActive(true);
         await UniTask.Delay(300);
-        gameManager.susiSoulCount++;
+        gameManager.sushiSoulCount++;
         audioManager.PlaySE(SE.SusiSoul);
         audioManager.PlayVoice(VOICE.Clear2);
-        susiSoulText.text = gameManager.susiSoulCount.ToString();      //寿司ソウルを獲得した数値で上書き
+        susiSoulText.text = gameManager.sushiSoulCount.ToString();      //寿司ソウルを獲得した数値で上書き
         await UniTask.Delay(1500);
         audioManager.StopBGM(0.5f);
 
@@ -435,7 +435,7 @@ public class UIManager : MonoBehaviour
     {
         titlePanel.SetActive(false);
         stageSelectPanel.SetActive(true);
-        stageSelectSusiSoul.text = gameManager.susiSoulCount.ToString();
+        stageSelectSusiSoul.text = gameManager.sushiSoulCount.ToString();
     }
 
     public void CloseStageSelectPanel()
@@ -564,7 +564,7 @@ public class UIManager : MonoBehaviour
             stageSelectBackImage.color= a_On;
         }
 
-        pauseSusiSoulCount.text = gameManager.susiSoulCount.ToString();
+        pauseSusiSoulCount.text = gameManager.sushiSoulCount.ToString();
         pauseGariCount.text = gameManager.gariCount.ToString();
     }
 

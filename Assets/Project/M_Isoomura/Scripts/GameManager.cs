@@ -1,8 +1,10 @@
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.IO;
 
 public enum GameState 
 {
@@ -20,7 +22,22 @@ public class StageNum
     public string stageNo;
     public string stageClearConditions;
     public int setMaxSushiCount = 20;
+}
 
+public class SaveData
+{
+    public int sushiSoulCount;
+    public int gariCount;
+    public int selectItemNum = -1;
+    public List<bool> isUnlockedItems = new List<bool>();
+}
+
+public class OptionData
+{
+    public float BGMVolume = 0;
+    public float SEVolume = 0;
+    public float cameraSensitivity = 150;
+    public float difficultyNum = 0;
 }
 
 public class GameManager : MonoBehaviour
@@ -56,12 +73,13 @@ public class GameManager : MonoBehaviour
     public float time { get; private set; }
     public int sushiCount { get; private set; }
     public int maxSushiCount { get; private set; }
+    public int selectItemNum { get; private set; }
     public bool isDead { get; private set; }
     public bool isPause {  get; private set; }
 
     public int stageGariCount;                          
     public int gariCount;                               
-    public int susiSoulCount;
+    public int sushiSoulCount;
     public bool isGamePad {  get; private set; }
 
     private Vector3 moveInput = Vector3.zero;
@@ -69,6 +87,11 @@ public class GameManager : MonoBehaviour
     private Vector3 SelectDefPos = new Vector3(0, 0, -15);
     private float deltaTime;
     private int nowStageNo;
+    private string savePath => Application.persistentDataPath + "/gameData.json";
+    private string optionSavePath => Application.persistentDataPath + "optionData.json";
+    private string json;
+    private SaveData data;
+    private OptionData optionData;
 
     private void Awake()
     {
@@ -80,6 +103,12 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
         }
+
+        //データのロード
+        Load();
+        OptionLoad();
+        Debug.Log(savePath);
+        Debug.Log(optionSavePath);
         playerManager = FindFirstObjectByType<PlayerManager>();
         StageChange(1);
         isPause = false;
@@ -362,6 +391,79 @@ public class GameManager : MonoBehaviour
         cameraObj[0].SetActive(true);
         cameraObj[1].SetActive(false);
         cameraObj[2].SetActive(false);
+    }
+    #endregion
+
+    #region セーブやロードなど
+    //セーブ
+    public void Save()
+    {
+        json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(savePath, json);
+#if デバッグ
+        Debug.Log("セーブ完了: " + savePath);
+#endif
+    }
+
+    public void OptionSave(OptionData optionData)
+    {
+        json = JsonUtility.ToJson(optionData, true);
+        File.WriteAllText(optionSavePath, json);
+    }
+
+    //ゲームデータをリセットする
+    public void DataReset()
+    {
+        data = new SaveData();
+        data.sushiSoulCount = 0;
+        data.sushiSoulCount = 0;
+        data.selectItemNum = -1;
+        for (int i = 0; i < 4; i++)
+        {
+            data.isUnlockedItems.Add(false);
+        }
+        Save();
+    }
+
+    public void Load()
+    {
+        if (File.Exists(savePath))
+        {
+            json = File.ReadAllText(savePath);
+            data = JsonUtility.FromJson<SaveData>(json);
+            sushiCount = data.sushiSoulCount;
+            sushiSoulCount = data.sushiSoulCount;
+            selectItemNum = data.selectItemNum;
+            
+#if デバッグ
+            Debug.Log("ロード成功: コイン=" + data.coinCount);
+#endif
+        }
+        else
+        {
+#if デバッグ
+            Debug.Log("セーブデータが見つかりません");
+#endif
+            DataReset();
+        }
+    }
+
+    public void OptionLoad()
+    {
+        if (File.Exists(optionSavePath))
+        {
+            json = File.ReadAllText(optionSavePath);
+            optionData = JsonUtility.FromJson<OptionData>(json);
+        }
+        else
+        {
+            optionData = new OptionData();
+            optionData.BGMVolume = 0;
+            optionData.SEVolume = 0;
+            optionData.cameraSensitivity = 150;
+            optionData.difficultyNum = 0;
+            OptionSave(optionData);
+        }
     }
     #endregion
 }
