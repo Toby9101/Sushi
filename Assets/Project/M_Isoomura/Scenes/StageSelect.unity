@@ -3461,6 +3461,10 @@ PrefabInstance:
       value: ItemPanel
       objectReference: {fileID: 0}
     - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: damageValue
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: selctStageObj
       value: 
       objectReference: {fileID: 1025979114}
@@ -3479,6 +3483,7 @@ PrefabInstance:
     - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: stageNum.Array.data[2].setMaxSushiCount
       value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 1812278491055346583, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: itemSelect
       value: 
@@ -3555,6 +3560,14 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: dashSpeed
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: diveSpeed
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 3577759075515363244, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -3574,6 +3587,10 @@ PrefabInstance:
     - target: {fileID: 4084969184480439688, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4458826675651804187, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4536264530416261776, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_LocalPosition.x

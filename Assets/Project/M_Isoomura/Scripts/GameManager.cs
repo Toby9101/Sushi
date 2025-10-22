@@ -30,6 +30,7 @@ public class SaveData
     public int gariCount;
     public int selectItemNum = 0;
     public List<bool> isUnlockedItems = new List<bool>();
+    public bool isUnlockedHelp = false;
 }
 
 public class OptionData
@@ -74,6 +75,7 @@ public class GameManager : MonoBehaviour
     public int sushiCount { get; private set; }
     public int maxSushiCount { get; private set; }
     public int selectItemNum { get; private set; }
+    public bool isUnlockedHelp { get; private set; }
     public bool isDead { get; private set; }
     public bool isPause {  get; private set; }
     public SaveData data { get; private set; }
@@ -209,16 +211,22 @@ public class GameManager : MonoBehaviour
 
     public async void OnEastButton(InputAction.CallbackContext context)
     {
-
-        if(context.started && gameState != GameState.Wait &&
-        (gameState == GameState.Title || gameState == GameState.ItemSelect|| isPause))
+        if (context.started)
         {
-            uiManager.Select();
+            if (gameState != GameState.Wait && (gameState == GameState.Title || gameState == GameState.ItemSelect || isPause))
+            {
+                uiManager.Select();
+            }
+            else if(gameState == GameState.ItemSelect)
+            {
+                //ここにショップでの選択処理
+            }
+            else if (gameState != GameState.Wait)
+            {
+                await playerManager.Jump();
+            }
         }
-        else if (context.started && gameState != GameState.Wait)
-        {
-            await playerManager.Jump();
-        }
+        
     }
 
     public void OnPauseButton(InputAction.CallbackContext context)
@@ -434,6 +442,7 @@ public class GameManager : MonoBehaviour
         {
             data.isUnlockedItems.Add(false);
         }
+        isUnlockedHelp = false;
         Save();
     }
 
@@ -446,6 +455,7 @@ public class GameManager : MonoBehaviour
             sushiCount = data.sushiSoulCount;
             sushiSoulCount = data.sushiSoulCount;
             selectItemNum = data.selectItemNum;
+            isUnlockedHelp = data.isUnlockedHelp;
             
 #if デバッグ
             Debug.Log("ロード成功: コイン=" + data.coinCount);
