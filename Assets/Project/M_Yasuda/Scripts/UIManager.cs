@@ -453,11 +453,20 @@ public class UIManager : MonoBehaviour
 
     public void OpenShopPanel()
     {
-        //if(gameManager.) item1GariPanel.SetActive(true);
-        //else item1GariPanel.SetActive(false);
+        if (gameManager.data.isUnlockedItems[0]) item1GariPanel.SetActive(false);
+        else item1GariPanel.SetActive(true);
 
-        //if(gameManager.) item2GariPanel.SetActive(true);
-        //else item2GariPanel.SetActive(false);
+        if (gameManager.data.isUnlockedItems[1]) item2GariPanel.SetActive(false);
+        else item2GariPanel.SetActive(true);
+
+        if(gameManager.data.selectItemNum == 0) itemsCheckMark.rectTransform.localPosition = new Vector3(150, -30, 0);
+        else if (gameManager.data.selectItemNum == 1) itemsCheckMark.rectTransform.localPosition = new Vector3(450, -30, 0);
+        else itemsCheckMark.rectTransform.localPosition = new Vector3(750, -30, 0);
+
+        //if(gameManager.data.) itemCheckMark.enabled = false;
+        //else itemCheckMark.enabled = true;
+
+        shopGariText.text = gameManager.gariCount.ToString();
 
         shopPanel.SetActive(true);
     }
@@ -469,22 +478,41 @@ public class UIManager : MonoBehaviour
 
     public void Items0OnClick()
     {
-
+        gameManager.SelectItem(selectItemNo);
+        itemsCheckMark.rectTransform.localPosition = new Vector3(150, -30, 0);
     }
 
     public void Items1OnClick() 
     {
-    
+        if (!gameManager.data.isUnlockedItems[0])
+        {
+            gameManager.ItemBuy(selectItemNo, 150);
+            item1GariPanel.SetActive(false);
+            shopGariText.text = gameManager.gariCount.ToString();
+        }
+        gameManager.SelectItem(selectItemNo);
+        itemsCheckMark.rectTransform.localPosition = new Vector3(450, -30, 0);
     }
 
     public void Items2OnClick()
     {
-
+        if (!gameManager.data.isUnlockedItems[1])
+        {
+            gameManager.ItemBuy(selectItemNo, 300);
+            item2GariPanel.SetActive(false);
+            shopGariText.text = gameManager.gariCount.ToString();
+        }
+        gameManager.SelectItem(selectItemNo);
+        itemsCheckMark.rectTransform.localPosition = new Vector3(750, -30, 0);
     }
 
     public void ItemDefoOnClick()
     {
-
+        //if(gameManager.data.)
+        //{
+            //gameManager.ItemBuy();
+            //itemCheckMark.enabled = true;
+        //}
     }
 
     public void ExitShopOnClick()
@@ -495,20 +523,6 @@ public class UIManager : MonoBehaviour
 
     void ItemSelectActtion()
     {
-        shopGariText.text = gameManager.gariCount.ToString();
-        //if(gameManager.)
-        itemsCheckMark.rectTransform.localPosition = new Vector3(150, -30, 0);
-        itemsCheckMark.rectTransform.localPosition = new Vector3(450, -30, 0);
-        itemsCheckMark.rectTransform.localPosition = new Vector3(750, -30, 0);
-
-        //if(gameManager.)
-        //{
-        itemCheckMark.enabled = false;
-        //}
-        //else{
-        itemCheckMark.enabled = true;
-        //}
-
         if (gameManager.isGamePad)
         {
             if (selectHierarchyNo == 1)
@@ -597,8 +611,6 @@ public class UIManager : MonoBehaviour
             itemSelect.enabled = false;
             itemsSelect.enabled = false;
         }
-
-
     }
 
     #endregion
@@ -744,7 +756,7 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region textPanelópä÷êî
+    #region textPanel
 
     public void SetVoiceText(string text)
     {
@@ -756,6 +768,15 @@ public class UIManager : MonoBehaviour
     {
         voiceString = null;
         voiceText.text = voiceString;
+    }
+
+    #endregion
+
+    #region loadPanel
+
+    public void FadeOut()
+    {
+
     }
 
     #endregion
