@@ -51,6 +51,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   jumpPower: 10
+  diveSpeed: 10
+  dashSpeed: 20
   playerModel: {fileID: 140404199154236186}
   cameraTransform: {fileID: 0}
   runtimeAnimatorController:
@@ -64,6 +66,7 @@ MonoBehaviour:
   Mask:
     serializedVersion: 2
     m_Bits: 0
+  effects: []
 --- !u!54 &7384341378840462862
 Rigidbody:
   m_ObjectHideFlags: 0

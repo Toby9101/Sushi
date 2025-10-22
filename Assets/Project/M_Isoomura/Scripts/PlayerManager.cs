@@ -6,6 +6,7 @@ using UnityEngine;
 
 public partial class PlayerManager : MonoBehaviour
 {
+    [Header("プレイヤーの設定")]
     [SerializeField] private float moveSpeed = 5.0f;
     [SerializeField] private float jumpPower = 10.0f;
     [SerializeField] private float diveSpeed = 10.0f;
@@ -17,6 +18,9 @@ public partial class PlayerManager : MonoBehaviour
     [SerializeField] private CameraController cameraController;
     [SerializeField] private float downLength = 1.0f;
     [SerializeField] private LayerMask Mask;
+
+    [Header("1:寿司取得 0:ワサビ取得")]
+    [SerializeField] private GameObject[] effects;
 
 
     private static StateNormal stateNormal = new StateNormal();
@@ -81,6 +85,8 @@ public partial class PlayerManager : MonoBehaviour
     {
         if(isGround)
         {
+            //跳ねるの防止
+            rb.linearVelocity = Vector3.zero;
             ChangeState(stateNormal);
         }
     }
@@ -193,19 +199,29 @@ public partial class PlayerManager : MonoBehaviour
         ChangeState(stateFall);
     }
 
-    private void OnTriggerEnter(Collider collision)
+    private async void OnTriggerEnter(Collider collision)
     {
         //寿司ゲット
         if (collision.gameObject.CompareTag("Sushi"))
         {
             gameManager.SushiCountUp();
             Destroy(collision.gameObject);
+            effects[0].transform.position = playerTransform.position;
+            effects[0].SetActive(true);
+            await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
+            effects[0].SetActive(false);
         }
         //ダメージを受ける
         else if (collision.gameObject.CompareTag("Wasabi"))
         {
             gameManager.Damage();
             Destroy(collision.gameObject);
+
+            //爆破エフェクト再生
+            effects[1].transform.position = playerTransform.position;
+            effects[1].SetActive(true);
+            await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
+            effects[1].SetActive(false);
         }
         //ステージ名表示
         else if (collision.gameObject.CompareTag("GateName1"))
