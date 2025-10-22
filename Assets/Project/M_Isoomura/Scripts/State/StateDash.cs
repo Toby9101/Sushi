@@ -1,10 +1,10 @@
 public partial class PlayerManager
 {
-    public class StateJump :PlayerStateBase
+    public class StateDash :PlayerStateBase
     {
         public override void OnUpDate(PlayerManager owner)
         {
-            owner.Jump();
+            owner.Dash();
         }
     }
 }

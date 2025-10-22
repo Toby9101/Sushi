@@ -1,5 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
+using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 
 
@@ -7,6 +8,8 @@ public partial class PlayerManager : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5.0f;
     [SerializeField] private float jumpPower = 10.0f;
+    [SerializeField] private float diveSpeed = 10.0f;
+    [SerializeField] private float dashSpeed = 20.0f;
     [SerializeField] private GameObject playerModel;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private RuntimeAnimatorController[] runtimeAnimatorController;
@@ -17,8 +20,9 @@ public partial class PlayerManager : MonoBehaviour
 
 
     private static StateNormal stateNormal = new StateNormal();
-    private static StateJump stateJump = new StateJump();
     private static StateFall stateFall = new StateFall();
+    private static StateDash stateDash = new StateDash();
+    private static StateDive stateDive = new StateDive(); 
     private PlayerStateBase currentState;
     private Ray playerRay;
     private Rigidbody rb;
@@ -32,6 +36,7 @@ public partial class PlayerManager : MonoBehaviour
     private Transform playerTransform;  
     private GameManager gameManager;
     private bool isGround = true;
+    private bool isItemUse = false;
     private int stageNo = 0;
     
     private void Start()
@@ -64,6 +69,7 @@ public partial class PlayerManager : MonoBehaviour
 
     private void Normal()
     {
+        isItemUse = false;
         //もし地面についていないんだったら
         if (!isGround)
         {
@@ -145,9 +151,24 @@ public partial class PlayerManager : MonoBehaviour
 
     public async UniTask Jump()
     {
-        if (currentState == stateJump) return;
-        ChangeState(stateJump);
-        if(isGround)
+        //空中で押された場合
+        if (!isGround && !isItemUse)
+        {
+            isItemUse = true;
+            switch(gameManager.data.selectItemNum)
+            {
+                case 0:
+                    break;
+                case 1:
+                    ChangeState(stateDive);
+                    break;
+                case 2:
+                    ChangeState(stateDash);
+                    break;
+            }
+        }
+        //もし地面についていたら
+        else if(isGround)
         {
             //瞬間的に上に力を与えてジャンプ
             rb.AddForce(playerTransform.up * jumpPower, ForceMode.Impulse);
@@ -156,6 +177,20 @@ public partial class PlayerManager : MonoBehaviour
             ChangeState(stateFall);
         }
             
+    }
+
+    private void Dash()
+    {
+        //瞬間的に前に力を与えてダッシュ
+        rb.AddForce(playerTransform.forward * dashSpeed, ForceMode.Impulse);
+        //ChangeState(stateFall);
+    }
+
+    private void Dive()
+    {
+        //瞬間的に下に力を与えてダイブ
+        rb.AddForce(-playerTransform.up * diveSpeed, ForceMode.Impulse);
+        ChangeState(stateFall);
     }
 
     private void OnTriggerEnter(Collider collision)
