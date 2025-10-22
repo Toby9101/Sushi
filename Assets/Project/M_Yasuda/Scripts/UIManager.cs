@@ -92,6 +92,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject item2GariPanel;
     private int selectItemNo;               //選択しているスキルの番号
     private int selectHierarchyNo;          //上記番号で選択覧変更
+    private bool canBuy = false;            //アイテムを買えたかどうか
     
 
     #endregion
@@ -431,7 +432,7 @@ public class UIManager : MonoBehaviour
         susiSoulText.text = gameManager.sushiSoulCount.ToString();       //今まで持っていた寿司ソウルを表示
         susiSoulPanel.SetActive(true);
         await UniTask.Delay(300);
-        gameManager.sushiSoulCount++;
+        gameManager.SushiSoulUp();
         audioManager.PlaySE(SE.SusiSoul);
         audioManager.PlayVoice(VOICE.Clear2);
         susiSoulText.text = gameManager.sushiSoulCount.ToString();      //寿司ソウルを獲得した数値で上書き
@@ -465,10 +466,10 @@ public class UIManager : MonoBehaviour
         else if (gameManager.data.selectItemNum == 1) itemsCheckMark.rectTransform.anchoredPosition = new Vector3(450, -30, 0);
         else itemsCheckMark.rectTransform.anchoredPosition = new Vector3(750, -30, 0);
 
-        //if(gameManager.data.) itemCheckMark.enabled = false;
-        //else itemCheckMark.enabled = true;
+        if (gameManager.data.isUnlockedHelp) itemCheckMark.enabled = true;
+        else itemCheckMark.enabled = false;
 
-        shopGariText.text = gameManager.gariCount.ToString();
+        shopGariText.text = gameManager.data.gariCount.ToString();
 
         shopPanel.SetActive(true);
     }
@@ -488,33 +489,43 @@ public class UIManager : MonoBehaviour
     {
         if (!gameManager.data.isUnlockedItems[0])
         {
-            gameManager.ItemBuy(selectItemNo, 150);
-            item1GariPanel.SetActive(false);
-            shopGariText.text = gameManager.gariCount.ToString();
+            canBuy = gameManager.ItemBuy(selectItemNo, 150);
         }
-        gameManager.SelectItem(selectItemNo);
-        itemsCheckMark.rectTransform.anchoredPosition = new Vector3(450, -30, 0);
+
+        if (gameManager.data.isUnlockedItems[0])
+        {
+            shopGariText.text = gameManager.gariCount.ToString();
+            item1GariPanel.SetActive(false);
+            gameManager.SelectItem(selectItemNo);
+            itemsCheckMark.rectTransform.anchoredPosition = new Vector3(450, -30, 0);
+        }       
+        
     }
 
     public void Items2OnClick()
     {
         if (!gameManager.data.isUnlockedItems[1])
         {
-            gameManager.ItemBuy(selectItemNo, 300);
-            item2GariPanel.SetActive(false);
-            shopGariText.text = gameManager.gariCount.ToString();
+            canBuy = gameManager.ItemBuy(selectItemNo, 300);
         }
-        gameManager.SelectItem(selectItemNo);
-        itemsCheckMark.rectTransform.anchoredPosition = new Vector3(750, -30, 0);
+
+        if (gameManager.data.isUnlockedItems[1])
+        {
+            shopGariText.text = gameManager.gariCount.ToString();
+            item2GariPanel.SetActive(false);
+            gameManager.SelectItem(selectItemNo);
+            itemsCheckMark.rectTransform.anchoredPosition = new Vector3(750, -30, 0);
+        }
+        
     }
 
     public void ItemDefoOnClick()
     {
-        //if(gameManager.data.)
-        //{
-            //gameManager.ItemBuy();
-            //itemCheckMark.enabled = true;
-        //}
+        if (gameManager.data.isUnlockedHelp)
+        {
+            gameManager.ItemBuy(100);
+            itemCheckMark.enabled = true;
+        }
     }
 
     public void ExitShopOnClick()
@@ -753,8 +764,8 @@ public class UIManager : MonoBehaviour
             stageSelectBackImage.color= a_On;
         }
 
-        pauseSusiSoulCount.text = gameManager.sushiSoulCount.ToString();
-        pauseGariCount.text = gameManager.gariCount.ToString();
+        pauseSusiSoulCount.text = gameManager.data.sushiSoulCount.ToString();
+        pauseGariCount.text = gameManager.data.gariCount.ToString();
     }
 
     #endregion

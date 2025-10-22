@@ -79,10 +79,9 @@ public class GameManager : MonoBehaviour
     public bool isDead { get; private set; }
     public bool isPause {  get; private set; }
     public SaveData data { get; private set; }
-
-    public int stageGariCount;                          
-    public int gariCount;                               
-    public int sushiSoulCount;
+    public int sushiSoulCount { get; private set; }
+    public int stageGariCount { get; private set; }                          
+    public int gariCount { get; private set; }                                
     public bool isGamePad {  get; private set; }
 
     private Vector3 moveInput = Vector3.zero;
@@ -202,7 +201,11 @@ public class GameManager : MonoBehaviour
     public void SetGameStateWait()
     {
         gameState = GameState.Wait;
+        InputReset();
+    }
 
+    private void InputReset()
+    {
         //以前の入力値を初期化
         move = Vector3.zero;
         cameraAngle = Vector3.zero;
@@ -259,6 +262,7 @@ public class GameManager : MonoBehaviour
         uiManager.CloseStageSelectPanel();
         uiManager.OpenShopPanel();
         gameState = GameState.ItemSelect;
+        InputReset();
     }
 
     public void ExitShop()
@@ -351,6 +355,8 @@ public class GameManager : MonoBehaviour
         audioManager.PlayVoice(VOICE.Clear1);
         SetGameStateWait();
         gariCount += stageGariCount;
+        data.gariCount = gariCount;
+        Save();
 
         //メインのカメラからゲームクリア後のカメラにアングル変更
         cameraObj[0].SetActive(false);
@@ -359,15 +365,47 @@ public class GameManager : MonoBehaviour
         uiManager.GameClearUI();
     }
 
+    public void SushiSoulUp()
+    {
+        sushiSoulCount++;
+        data.sushiSoulCount = sushiSoulCount;
+        Save();
+    }
+
     public void SelectItem(int selectItemNum)
     {
         data.selectItemNum = selectItemNum;
+        Save();
     }
 
-    public void ItemBuy(int selectItemNum,int selectItemGari)
+    public bool ItemBuy(int selectItemNum,int selectItemGari)
     {
-        data.gariCount -= selectItemGari;
-        data.isUnlockedItems[selectItemNum - 1] = true;
+        if(selectItemGari <= data.gariCount)
+        {
+            data.gariCount -= selectItemGari;
+            data.isUnlockedItems[selectItemNum - 1] = true;
+            Save();
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public bool ItemBuy(int selectItemGari)
+    {
+        if(selectItemGari <= data.gariCount)
+        {
+            data.gariCount -= selectItemGari;
+            data.isUnlockedHelp = true;
+            Save(); 
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     #region ===SceneManager===
