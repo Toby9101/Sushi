@@ -28,7 +28,7 @@ public class SaveData
 {
     public int sushiSoulCount;
     public int gariCount;
-    public int selectItemNum = -1;
+    public int selectItemNum = 0;
     public List<bool> isUnlockedItems = new List<bool>();
 }
 
@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float damageSpeed = 2.0f;
     [SerializeField] private GameObject startTimeLine;
     [SerializeField] private GameObject mainCameraObj;
-    [SerializeField] private GameObject selctStageObj;
+    [SerializeField] private GameObject selectStageObj;
     [SerializeField] private GameObject playerObj;
     [SerializeField] private GameObject playerModel;
 
@@ -190,7 +190,7 @@ public class GameManager : MonoBehaviour
             }
         }
         //ƒVƒ‡ƒbƒv‚Å‚Ì‹““®
-        else if (gameState == GameState.StageSelect)
+        else if (gameState == GameState.ItemSelect)
         {
 
         }
@@ -337,10 +337,21 @@ public class GameManager : MonoBehaviour
         uiManager.GameClearUI();
     }
 
+    public void SelectItem(int selectItemNum)
+    {
+        data.selectItemNum = selectItemNum;
+    }
+
+    public void ItemBuy(int selectItemNum,int selectItemGari)
+    {
+        data.gariCount -= selectItemGari;
+        data.isUnlockedItems[selectItemNum - 1] = true;
+    }
+
     #region ===SceneManager===
     public void StageChange(int sceneNo)
     {
-        selctStageObj.SetActive(false);
+        selectStageObj.SetActive(false);
 
         SceneManager.LoadScene(sceneNo, LoadSceneMode.Additive);
 
@@ -370,7 +381,7 @@ public class GameManager : MonoBehaviour
         playerObj.transform.position = SelectDefPos;
         playerModel.transform.rotation = Quaternion.Euler(0, 0, 0);
 
-        selctStageObj.SetActive(true);
+        selectStageObj.SetActive(true);
         playerObj.SetActive(true);
         mainCameraObj.SetActive(true);
         uiManager.OpenStageSelectPanel();
@@ -417,7 +428,7 @@ public class GameManager : MonoBehaviour
         data = new SaveData();
         data.sushiSoulCount = 0;
         data.sushiSoulCount = 0;
-        data.selectItemNum = -1;
+        data.selectItemNum  = 0;
         for (int i = 0; i < 4; i++)
         {
             data.isUnlockedItems.Add(false);
