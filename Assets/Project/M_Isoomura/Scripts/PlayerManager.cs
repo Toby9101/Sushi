@@ -230,6 +230,10 @@ public partial class PlayerManager : MonoBehaviour
         {
             gameManager.StageChange(stageNo+2);
         }
+        else if (collision.gameObject.CompareTag("Shop"))
+        {
+            gameManager.OpenShop();
+        }
     }
 
     private void OnTriggerExit(Collider collision)
