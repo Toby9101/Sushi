@@ -12,8 +12,7 @@ TagManager:
   - GateName1
   - GateName2
   - GateName3
-  - Gate3
-  - Gate2
+  - Shop
   layers:
   - Default
   - TransparentFX

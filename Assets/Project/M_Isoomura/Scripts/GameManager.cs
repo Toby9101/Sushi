@@ -195,7 +195,7 @@ public class GameManager : MonoBehaviour
         //ƒVƒ‡ƒbƒv‚Å‚Ì‹““®
         else if (gameState == GameState.ItemSelect)
         {
-
+            uiManager.ItemSelectActtion();
         }
     }
 
@@ -231,7 +231,7 @@ public class GameManager : MonoBehaviour
 
     public void OnPauseButton(InputAction.CallbackContext context)
     {
-        if (context.performed && gameState != GameState.Title && gameState != GameState.Wait)
+        if (context.performed && gameState != GameState.Title && gameState != GameState.Wait && gameState != GameState.ItemSelect)
         {
             isPause = !isPause;
 
@@ -252,6 +252,19 @@ public class GameManager : MonoBehaviour
         uiManager.ClosePausePanel();
         isPause = false;
         Time.timeScale = 1;
+    }
+
+    public void OpenShop()
+    {
+        uiManager.CloseStageSelectPanel();
+        uiManager.OpenShopPanel();
+        gameState = GameState.ItemSelect;
+    }
+
+    public void ExitShop()
+    {
+        gameState = GameState.StageSelect;
+        uiManager.OpenStageSelectPanel();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -282,7 +295,7 @@ public class GameManager : MonoBehaviour
     
     public void OnCameraMove(InputAction.CallbackContext context)
     {
-        if (gameState != GameState.Wait)
+        if (gameState != GameState.Wait && gameState != GameState.ItemSelect)
         {
             cameraAngleInput.x = context.ReadValue<Vector2>().x;
             cameraAngleInput.y = context.ReadValue<Vector2>().y;
