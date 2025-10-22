@@ -126,8 +126,8 @@ public class UIManager : MonoBehaviour
     #endregion
 
     #region loadPanel
-    [SerializeField] private Slider fadeSlider;
-    [SerializeField] float fadeTime;
+    [SerializeField] private GameObject fadeInPanel;
+    [SerializeField] private GameObject fadeOutPanel;
     #endregion
 
     #region ã§óLä÷êî
@@ -776,7 +776,23 @@ public class UIManager : MonoBehaviour
 
     public void FadeOut()
     {
+        fadeInPanel.SetActive(false);
+        fadeOutPanel.SetActive(true);
+        loadPanel.SetActive(true);
+    }
 
+    public void FadeIn()
+    {
+        fadeOutPanel.SetActive(false);
+        fadeInPanel.SetActive(true);
+        loadPanel.SetActive(true);
+    }
+
+    public void FadeEnd()
+    {
+        loadPanel.SetActive(false);
+        fadeOutPanel.SetActive(false);
+        fadeInPanel.SetActive(false);
     }
 
     #endregion
