@@ -76,6 +76,7 @@ public class GameManager : MonoBehaviour
     public int selectItemNum { get; private set; }
     public bool isDead { get; private set; }
     public bool isPause {  get; private set; }
+    public SaveData data { get; private set; }
 
     public int stageGariCount;                          
     public int gariCount;                               
@@ -90,7 +91,7 @@ public class GameManager : MonoBehaviour
     private string savePath => Application.persistentDataPath + "/gameData.json";
     private string optionSavePath => Application.persistentDataPath + "optionData.json";
     private string json;
-    private SaveData data;
+   
     private OptionData optionData;
 
     private void Awake()
