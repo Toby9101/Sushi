@@ -80,15 +80,19 @@ public class UIManager : MonoBehaviour
 
     #region shopPanel
     [Header("ShopPanel")]
-    [SerializeField] private List<GameObject> itmes = new List<GameObject>();      //スキル一覧               ：１
-    [SerializeField] private GameObject defaultItem;                               //お助けアイテム           ：２
+    [SerializeField] private TextMeshProUGUI shopGariText;
+    //[SerializeField] private List<GameObject> itmes = new List<GameObject>();    //スキル一覧               ：１
+    //[SerializeField] private GameObject defaultItem;                             //お助けアイテム           ：２
     [SerializeField] private Button shopExitButton;                                //アイテム選択終了パネル   ：３
-    [SerializeField] private GameObject itemsCheckMark;
-    [SerializeField] private GameObject defaultItemCheckMark;
-    private int itemCount;                  //スキル全体数
+    [SerializeField] private Image itemsCheckMark;
+    [SerializeField] private Image itemsSelect;
+    [SerializeField] private Image itemCheckMark;
+    [SerializeField] private Image itemSelect;
+    [SerializeField] private GameObject item1GariPanel;
+    [SerializeField] private GameObject item2GariPanel;
     private int selectItemNo;               //選択しているスキルの番号
     private int selectHierarchyNo;          //上記番号で選択覧変更
-    private bool isDefaultItem = false;     //アイテムを使用しているかどうか
+    
 
     #endregion
 
@@ -200,6 +204,29 @@ public class UIManager : MonoBehaviour
             break;
 
             case GameState.ItemSelect:
+                if(selectHierarchyNo == 1)
+                {
+                    if(selectItemNo == 0)
+                    {
+                        Items0OnClick();
+                    }
+                    else if(selectItemNo == 1)
+                    {
+                        Items1OnClick();
+                    }
+                    else
+                    {
+                        Items2OnClick();
+                    }
+                }
+                else if (selectHierarchyNo == 2)
+                {
+                    ItemDefoOnClick();
+                }
+                else
+                {
+                    ExitShopOnClick();
+                }
             break;
         }
     }
@@ -426,6 +453,12 @@ public class UIManager : MonoBehaviour
 
     public void OpenShopPanel()
     {
+        //if(gameManager.) item1GariPanel.SetActive(true);
+        //else item1GariPanel.SetActive(false);
+
+        //if(gameManager.) item2GariPanel.SetActive(true);
+        //else item2GariPanel.SetActive(false);
+
         shopPanel.SetActive(true);
     }
 
@@ -434,38 +467,80 @@ public class UIManager : MonoBehaviour
         shopPanel.SetActive(false);
     }
 
+    public void Items0OnClick()
+    {
+
+    }
+
+    public void Items1OnClick() 
+    {
+    
+    }
+
+    public void Items2OnClick()
+    {
+
+    }
+
+    public void ItemDefoOnClick()
+    {
+
+    }
+
+    public void ExitShopOnClick()
+    {
+        CloseShopPanel();
+        OpenStageSelectPanel();
+    }
+
     void ItemSelectActtion()
     {
+        shopGariText.text = gameManager.gariCount.ToString();
+        //if(gameManager.)
+        itemsCheckMark.rectTransform.localPosition = new Vector3(150, -30, 0);
+        itemsCheckMark.rectTransform.localPosition = new Vector3(450, -30, 0);
+        itemsCheckMark.rectTransform.localPosition = new Vector3(750, -30, 0);
+
+        //if(gameManager.)
+        //{
+        itemCheckMark.enabled = false;
+        //}
+        //else{
+        itemCheckMark.enabled = true;
+        //}
+
         if (gameManager.isGamePad)
         {
             if (selectHierarchyNo == 1)
             {
                 shopExitButton.colors = buttonColors_Off;
+                itemSelect.enabled = false;
+                itemsSelect.enabled = true;
 
                 if (selectItemNo == 0)
                 {
-
+                    itemsSelect.rectTransform.localPosition = new Vector3(75, 0, 0);
                 }
                 else if (selectItemNo == 1)
                 {
-
+                    itemsSelect.rectTransform.localPosition = new Vector3(375, 0, 0);
                 }
                 else if (selectItemNo == 2)
                 {
-
-                }
-                else if (selectItemNo == 3)
-                {
-
+                    itemsSelect.rectTransform.localPosition = new Vector3(675, 0, 0);
                 }
             }
             else if (selectHierarchyNo == 2)
             {
                 shopExitButton.colors = buttonColors_Off;
+                itemSelect.enabled = true;
+                itemsSelect.enabled = false;
             }
             else if (selectHierarchyNo == 3)
             {
                 shopExitButton.colors = buttonColors_On;
+                itemSelect.enabled = false;
+                itemsSelect.enabled = false;
             }
 
 
@@ -497,7 +572,7 @@ public class UIManager : MonoBehaviour
                 {
                     selectItemNo++;
 
-                    if (selectItemNo >= 4) selectItemNo = 1;
+                    if (selectItemNo >= 3) selectItemNo = 0;
 
                     gamePadStickLock_X = true;
                 }
@@ -505,7 +580,7 @@ public class UIManager : MonoBehaviour
                 {
                     selectItemNo--;
 
-                    if (selectItemNo <= 0) selectItemNo = 3;
+                    if (selectItemNo <= -1) selectItemNo = 2;
 
                     gamePadStickLock_X = true;
                 }
@@ -515,6 +590,12 @@ public class UIManager : MonoBehaviour
                     gamePadStickLock_X = false;
                 }
             }
+        }
+        else
+        {
+            shopExitButton.colors = buttonColors_Off;
+            itemSelect.enabled = false;
+            itemsSelect.enabled = false;
         }
 
 
