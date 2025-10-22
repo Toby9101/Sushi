@@ -19,9 +19,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject stageSelectPanel;
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject textPanel;
+    [SerializeField] private GameObject loadPanel;
 
     private Color selectOn = new Color(100f / 255f, 100f / 255f, 100f / 255f, 255 / 255);
     private Color selectOff = new Color(0, 0, 0, 255 / 255);
+    private ColorBlock buttonColors_On;
+    private ColorBlock buttonColors_Off;
 
     private bool gamePadStickLock_X = false;
     private bool gamePadStickLock_Y = false;
@@ -31,8 +34,7 @@ public class UIManager : MonoBehaviour
     [Header("タイトルシーン設定")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button quitButton;
-    private ColorBlock buttonColors_On;
-    private ColorBlock buttonColors_Off;
+
     Rigidbody rb;
 
     private int selectTitleButtonNo = 1;
@@ -78,12 +80,15 @@ public class UIManager : MonoBehaviour
 
     #region shopPanel
     [Header("ShopPanel")]
-    [SerializeField] private List<Image> itmes = new List<Image>();      //スキル一覧               ：１
-    [SerializeField] private Image defaultItem;                          //お助けアイテム           ：２
-    [SerializeField] private Image exitPanel;                            //アイテム選択終了パネル   ：３
-    private int itemCount;                              //スキル全体数
-    private int selectItemNo;                           //選択しているスキルの番号
-    private int selectHierarchyNo;                      //上記番号で選択覧変更
+    [SerializeField] private List<GameObject> itmes = new List<GameObject>();      //スキル一覧               ：１
+    [SerializeField] private GameObject defaultItem;                               //お助けアイテム           ：２
+    [SerializeField] private Button shopExitButton;                                //アイテム選択終了パネル   ：３
+    [SerializeField] private GameObject itemsCheckMark;
+    [SerializeField] private GameObject defaultItemCheckMark;
+    private int itemCount;                  //スキル全体数
+    private int selectItemNo;               //選択しているスキルの番号
+    private int selectHierarchyNo;          //上記番号で選択覧変更
+    private bool isDefaultItem = false;     //アイテムを使用しているかどうか
 
     #endregion
 
@@ -116,6 +121,12 @@ public class UIManager : MonoBehaviour
     private string voiceString;
     #endregion
 
+    #region loadPanel
+    [SerializeField] private Slider fadeSlider;
+    [SerializeField] float fadeTime;
+    #endregion
+
+    #region 共有関数
     private void Awake()
     {
         if (Instance != null)
@@ -192,6 +203,7 @@ public class UIManager : MonoBehaviour
             break;
         }
     }
+    #endregion
 
     #region titlePanel用関数
 
@@ -412,19 +424,100 @@ public class UIManager : MonoBehaviour
 
     #region shopPanel用関数
 
+    public void OpenShopPanel()
+    {
+        shopPanel.SetActive(true);
+    }
+
+    public void CloseShopPanel()
+    {
+        shopPanel.SetActive(false);
+    }
+
     void ItemSelectActtion()
     {
-        switch (selectHierarchyNo)
+        if (gameManager.isGamePad)
         {
-            case 0:
-                break;
+            if (selectHierarchyNo == 1)
+            {
+                shopExitButton.colors = buttonColors_Off;
 
-            case 1:
-                break;
+                if (selectItemNo == 0)
+                {
 
-            case 2:
-                break;
+                }
+                else if (selectItemNo == 1)
+                {
+
+                }
+                else if (selectItemNo == 2)
+                {
+
+                }
+                else if (selectItemNo == 3)
+                {
+
+                }
+            }
+            else if (selectHierarchyNo == 2)
+            {
+                shopExitButton.colors = buttonColors_Off;
+            }
+            else if (selectHierarchyNo == 3)
+            {
+                shopExitButton.colors = buttonColors_On;
+            }
+
+
+            if (gameManager.uiMove.z >= 0.3f && gamePadStickLock_Y == false)
+            {
+                selectHierarchyNo--;
+                
+                if (selectHierarchyNo <= 0) selectHierarchyNo = 3;
+
+                gamePadStickLock_Y = true;
+            }
+            else if (gameManager.uiMove.z <= -0.3f && gamePadStickLock_Y == false)
+            {
+                selectHierarchyNo++;
+
+                if (selectHierarchyNo >= 4) selectHierarchyNo = 1;
+
+                gamePadStickLock_Y = true;
+            }
+            else if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f)) { }
+            else
+            {
+                gamePadStickLock_Y = false;
+            }
+
+            if (selectHierarchyNo == 1) 
+            {
+                if (gameManager.uiMove.x >= 0.3f && gamePadStickLock_X == false)
+                {
+                    selectItemNo++;
+
+                    if (selectItemNo >= 4) selectItemNo = 1;
+
+                    gamePadStickLock_X = true;
+                }
+                else if (gameManager.uiMove.x <= -0.3f && gamePadStickLock_X == false)
+                {
+                    selectItemNo--;
+
+                    if (selectItemNo <= 0) selectItemNo = 3;
+
+                    gamePadStickLock_X = true;
+                }
+                else if ((gameManager.uiMove.x >= 0.3f || gameManager.uiMove.x <= -0.3f)) { }
+                else
+                {
+                    gamePadStickLock_X = false;
+                }
+            }
         }
+
+
     }
 
     #endregion
