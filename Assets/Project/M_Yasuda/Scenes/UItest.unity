@@ -697,6 +697,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 5
   jumpPower: 10
+  diveSpeed: 10
+  dashSpeed: 20
   playerModel: {fileID: 369663647}
   cameraTransform: {fileID: 1966178735}
   runtimeAnimatorController:
@@ -708,6 +710,7 @@ MonoBehaviour:
   Mask:
     serializedVersion: 2
     m_Bits: 0
+  effects: []
 --- !u!136 &1216786419
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1309,9 +1312,6 @@ MonoBehaviour:
   playerModel: {fileID: 0}
   cameraObj: []
   stageNum: []
-  stageGariCount: 0
-  gariCount: 0
-  sushiSoulCount: 0
 --- !u!114 &2066831686
 MonoBehaviour:
   m_ObjectHideFlags: 0
