@@ -109,8 +109,10 @@ public class GameManager : MonoBehaviour
         //データのロード
         Load();
         OptionLoad();
+#if デバッグ
         Debug.Log(savePath);
         Debug.Log(optionSavePath);
+#endif
         playerManager = FindFirstObjectByType<PlayerManager>();
         StageChange(1);
         isPause = false;
@@ -393,18 +395,13 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public bool ItemBuy(int selectItemGari)
+    public void ItemBuy(int selectItemGari)
     {
         if(selectItemGari <= data.gariCount)
         {
             data.gariCount -= selectItemGari;
             data.isUnlockedHelp = true;
-            Save(); 
-            return true;
-        }
-        else
-        {
-            return false;
+            Save();          
         }
     }
 
@@ -436,8 +433,6 @@ public class GameManager : MonoBehaviour
         cameraObj[1].SetActive(false);
         cameraObj[2].SetActive(false);
         
-        //カーソルの非表示
-        Cursor.visible = false;
         playerObj.transform.position = SelectDefPos;
         playerModel.transform.rotation = Quaternion.Euler(0, 0, 0);
 

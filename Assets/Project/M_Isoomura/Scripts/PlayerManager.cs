@@ -19,7 +19,7 @@ public partial class PlayerManager : MonoBehaviour
     [SerializeField] private float downLength = 1.0f;
     [SerializeField] private LayerMask Mask;
 
-    [Header("1:寿司取得 0:ワサビ取得")]
+    [Header("0:寿司取得 1:ワサビ取得 2:アビリティ")]
     [SerializeField] private GameObject[] effects;
 
 
@@ -61,7 +61,12 @@ public partial class PlayerManager : MonoBehaviour
     {
         currentState.OnUpDate(this);
         GroundCheck();
-        Move();        
+        Move();
+        if (gameManager.isDead)
+        {
+            //死亡アニメーション
+            animator.runtimeAnimatorController = runtimeAnimatorController[4];
+        }
     }
 
     private void ChangeState(PlayerStateBase nextState)
@@ -102,11 +107,12 @@ public partial class PlayerManager : MonoBehaviour
             //    animator.runtimeAnimatorController = runtimeAnimatorController[3];
             //    //アニメーションの再生が終わるまで待機
             //    await UniTask.Delay(TimeSpan.FromSeconds(0.15f));               
-                
             //}
             ChangeState(stateNormal);
             isGround = true;
+#if デバッグ
             Debug.DrawRay(playerTransform.position, playerRay.direction, Color.red, downLength);
+#endif
         }
         else
         {
@@ -185,18 +191,31 @@ public partial class PlayerManager : MonoBehaviour
             
     }
 
-    private void Dash()
+    private async void Dash()
     {
         //瞬間的に前に力を与えてダッシュ
         rb.AddForce(playerTransform.forward * dashSpeed, ForceMode.Impulse);
-        //ChangeState(stateFall);
+
+        //エフェクト再生
+        effects[2].SetActive(true);
+        effects[2].transform.position = playerTransform.position;
+        await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
+        effects[2].SetActive(false);
     }
 
-    private void Dive()
+    private async void Dive()
     {
         //瞬間的に下に力を与えてダイブ
         rb.AddForce(-playerTransform.up * diveSpeed, ForceMode.Impulse);
         ChangeState(stateFall);
+
+        //エフェクト再生
+        effects[2].SetActive(true);
+        effects[2].transform.position = playerTransform.position;
+        await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
+        effects[2].SetActive(false);
+
+     
     }
 
     private async void OnTriggerEnter(Collider collision)

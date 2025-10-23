@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
@@ -237,6 +238,11 @@ public class UIManager : MonoBehaviour
 
     public void OpenStartPanel()
     {
+        if (!gameManager.isGamePad)
+        {
+            //カーソルの表示
+            Cursor.visible = true;
+        }
         selectTitleButtonNo = 1;
         gameManager.SetGameStateTitle();
         titlePanel.SetActive(true);
@@ -245,6 +251,9 @@ public class UIManager : MonoBehaviour
 
     public async void StartOnClick()
     {
+        //カーソルの非表示
+        Cursor.visible = false;
+
         rb = GameObject.FindGameObjectWithTag("TitleSushi").GetComponent<Rigidbody>();
         rb.useGravity = true;
         audioManager.PlaySE(SE.SusiSoul);
@@ -454,6 +463,12 @@ public class UIManager : MonoBehaviour
 
     public void OpenShopPanel()
     {
+        if (!gameManager.isGamePad)
+        {
+            //カーソルの表示
+            Cursor.visible = true;
+        }
+
         selectHierarchyNo = 1;
         selectItemNo = 0;
         if (gameManager.data.isUnlockedItems[0]) item1GariPanel.SetActive(false);
@@ -494,7 +509,7 @@ public class UIManager : MonoBehaviour
 
         if (gameManager.data.isUnlockedItems[0])
         {
-            shopGariText.text = gameManager.gariCount.ToString();
+            shopGariText.text = gameManager.data.gariCount.ToString();
             item1GariPanel.SetActive(false);
             gameManager.SelectItem(selectItemNo);
             itemsCheckMark.rectTransform.anchoredPosition = new Vector3(450, -30, 0);
@@ -506,12 +521,12 @@ public class UIManager : MonoBehaviour
     {
         if (!gameManager.data.isUnlockedItems[1])
         {
-            canBuy = gameManager.ItemBuy(selectItemNo, 300);
+            canBuy = gameManager.ItemBuy(selectItemNo, 150);
         }
 
         if (gameManager.data.isUnlockedItems[1])
         {
-            shopGariText.text = gameManager.gariCount.ToString();
+            shopGariText.text = gameManager.data.gariCount.ToString();
             item2GariPanel.SetActive(false);
             gameManager.SelectItem(selectItemNo);
             itemsCheckMark.rectTransform.anchoredPosition = new Vector3(750, -30, 0);
@@ -530,6 +545,8 @@ public class UIManager : MonoBehaviour
 
     public void ExitShopOnClick()
     {
+        //カーソルの非表示
+        Cursor.visible = false;
         CloseShopPanel();
         OpenStageSelectPanel();
         gameManager.ExitShop();
@@ -663,20 +680,31 @@ public class UIManager : MonoBehaviour
 
     public void OpenPausePanel()
     {
+        if (!gameManager.isGamePad)
+        {
+            //カーソルの表示
+            Cursor.visible = true;
+        }
+
         selectPauseNo = 1;
         CloseGamePlayPanel();
         CloseStageSelectPanel();
         pausePanel.SetActive(true);
+        textPanel.SetActive(false);
     }
 
     public void ClosePausePanel()
     {
+        //カーソルの非表示
+        Cursor.visible = false;
+
         pausePanel.SetActive(false);
     }
 
     public void PauseQuitOnClick()
     {
         gameManager.ExitPause();
+        textPanel.SetActive(true);
         if(gameManager.gameState == GameState.StageSelect) OpenStageSelectPanel();
         if(gameManager.gameState == GameState.Play) OpenGamePlayPanel();
     }
@@ -772,16 +800,24 @@ public class UIManager : MonoBehaviour
 
     #region textPanel
 
-    public void SetVoiceText(string text)
+    public async void SetVoiceText(string text)
     {
+        textPanel.SetActive(true);
         voiceString = text;
         voiceText.text = voiceString;
+
+        await UniTask.Delay(3000);
+        if (!audioManager.audioSourceVoice.isPlaying)
+        {
+            OutVoiceText();
+        } 
     }
 
     public void OutVoiceText()
     {
         voiceString = null;
         voiceText.text = voiceString;
+        textPanel.SetActive(false);
     }
 
     #endregion
