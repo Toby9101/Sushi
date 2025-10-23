@@ -19,6 +19,10 @@ public enum SE
     Eat,
     SusiSoul,
     Goal,
+    Ability,
+    By1,
+    By2,
+    ItemSelect,
 }
 
 public enum VOICE
