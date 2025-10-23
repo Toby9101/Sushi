@@ -54,7 +54,7 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] private AudioSource audioSourceBGM;   //BGM用
     [SerializeField] private AudioSource[] audioSourcesSE; //同時に使用するSEの個数分AudioSourceをアタッチ
-    [SerializeField] private AudioSource audioSourceVoice; //キャラクターボイス用
+    public AudioSource audioSourceVoice; //キャラクターボイス用
 
     [SerializeField] private AudioClip[] bgmList;
 
