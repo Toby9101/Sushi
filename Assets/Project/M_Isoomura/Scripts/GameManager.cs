@@ -343,6 +343,7 @@ public class GameManager : MonoBehaviour
     private void GameOver()
     {
         isDead = true;
+        playerManager.Dead();
         gameState = GameState.Wait;
         move = Vector3.zero;
 
@@ -428,6 +429,8 @@ public class GameManager : MonoBehaviour
 
     public void SelectStageActive()
     {
+        isDead = false;
+
         //ƒJƒƒ‰‚ğƒƒCƒ“‚É–ß‚·
         cameraObj[0].SetActive(true);
         cameraObj[1].SetActive(false);

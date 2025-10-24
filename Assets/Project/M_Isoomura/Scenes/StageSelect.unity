@@ -4317,6 +4317,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ItemPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 1283012799273757514, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 73efa02e237d4034ca9cbaa32dcf0eae, type: 2}
     - target: {fileID: 1521228244567353729, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -4525,6 +4529,14 @@ PrefabInstance:
       propertyPath: 'effects.Array.data[2]'
       value: 
       objectReference: {fileID: 1270937643}
+    - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: runtimeAnimatorController.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: 'runtimeAnimatorController.Array.data[4]'
+      value: 
+      objectReference: {fileID: 9100000, guid: 161ce24af888927488ee4ad7d6e82872, type: 2}
     - target: {fileID: 3577759075515363244, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_IsActive
       value: 1
