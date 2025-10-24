@@ -61,12 +61,10 @@ public partial class PlayerManager : MonoBehaviour
     {
         currentState.OnUpDate(this);
         GroundCheck();
-        Move();
-        if (gameManager.isDead)
+        if (!gameManager.isDead)
         {
-            //死亡アニメーション
-            animator.runtimeAnimatorController = runtimeAnimatorController[4];
-        }
+            Move();
+        }       
     }
 
     private void ChangeState(PlayerStateBase nextState)
@@ -94,6 +92,14 @@ public partial class PlayerManager : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             ChangeState(stateNormal);
         }
+    }
+
+    public void Dead()
+    {
+        //死亡アニメーション
+        animator.runtimeAnimatorController = runtimeAnimatorController[4];
+
+        rb.linearVelocity = Vector3.zero;     
     }
 
     private void GroundCheck()
@@ -220,6 +226,7 @@ public partial class PlayerManager : MonoBehaviour
 
     private async void OnTriggerEnter(Collider collision)
     {
+        if (gameManager.isDead) return;
         //寿司ゲット
         if (collision.gameObject.CompareTag("Sushi"))
         {
