@@ -35,10 +35,15 @@ public class UIManager : MonoBehaviour
     [Header("タイトルシーン設定")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button quitButton;
+    [SerializeField] private Button openCreditButton;
+    [SerializeField] private GameObject creditPanel;
+    [SerializeField] private Button exitCreditButton;
 
     Rigidbody rb;
 
     private int selectTitleButtonNo = 1;
+    private bool selectCredit = false;
+    private bool openCreditPanel = false;
     #endregion
 
     #region gamePlayPanel
@@ -277,38 +282,80 @@ public class UIManager : MonoBehaviour
 #endif
     }
 
+    public void OpenCreditOnClick()
+    {
+        creditPanel.SetActive(true);
+        openCreditPanel = true;
+    }
+
+    public void CloseCreditOnClick()
+    {
+        creditPanel.SetActive(false);
+        openCreditPanel = false;
+    }
+
     public void TitleUIUpdate()
     {
         if (gameManager.isGamePad)
         {
+            if (openCreditPanel)
+            {
+                exitCreditButton.colors = buttonColors_On;
+            }
+            else if (selectCredit)
+            {
+                openCreditButton.colors = buttonColors_On;
+                startButton.colors = buttonColors_Off;
+                quitButton.colors = buttonColors_Off;
+            }
             if (selectTitleButtonNo == 1)
             {
+                openCreditButton.colors = buttonColors_Off;
                 startButton.colors = buttonColors_On;
                 quitButton.colors = buttonColors_Off;
             }
             else
             {
+                openCreditButton.colors = buttonColors_Off;
                 startButton.colors = buttonColors_Off;
                 quitButton.colors = buttonColors_On;
             }
 
-            if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f) && gamePadStickLock_Y==false)
+            if ((gameManager.uiMove.x >= 0.3f || gameManager.uiMove.x <= -0.3f) && gamePadStickLock_X == false)
             {
-                if (selectTitleButtonNo == 1) selectTitleButtonNo = 2;
-                else selectTitleButtonNo = 1;
+                if (selectCredit) selectCredit = false;
+                else selectCredit = true;
 
-                gamePadStickLock_Y = true;
+                gamePadStickLock_X = true;
             }
-            else if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f)){}
+            else if ((gameManager.uiMove.x >= 0.3f || gameManager.uiMove.x <= -0.3f)) { }
             else
             {
-                gamePadStickLock_Y = false;
+                gamePadStickLock_X = false;
+            }
+
+            if (!selectCredit)
+            {
+                if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f) && gamePadStickLock_Y == false)
+                {
+                    if (selectTitleButtonNo == 1) selectTitleButtonNo = 2;
+                    else selectTitleButtonNo = 1;
+
+                    gamePadStickLock_Y = true;
+                }
+                else if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f)) { }
+                else
+                {
+                    gamePadStickLock_Y = false;
+                }
             }
         }
         else
         {
             startButton.colors = buttonColors_Off;
             quitButton.colors = buttonColors_Off;
+            openCreditButton.colors = buttonColors_Off;
+            exitCreditButton.colors = buttonColors_Off;
         }
     }
     #endregion
@@ -496,7 +543,7 @@ public class UIManager : MonoBehaviour
 
     public void Items0OnClick()
     {
-        gameManager.SelectItem(selectItemNo);
+        gameManager.SelectItem(0);
         itemsCheckMark.rectTransform.anchoredPosition = new Vector3(150, -30, 0);
     }
 
@@ -504,14 +551,14 @@ public class UIManager : MonoBehaviour
     {
         if (!gameManager.data.isUnlockedItems[0])
         {
-            canBuy = gameManager.ItemBuy(selectItemNo, 150);
+            canBuy = gameManager.ItemBuy(1, 150);
         }
 
         if (gameManager.data.isUnlockedItems[0])
         {
             shopGariText.text = gameManager.data.gariCount.ToString();
             item1GariPanel.SetActive(false);
-            gameManager.SelectItem(selectItemNo);
+            gameManager.SelectItem(1);
             itemsCheckMark.rectTransform.anchoredPosition = new Vector3(450, -30, 0);
         }       
         
@@ -521,14 +568,14 @@ public class UIManager : MonoBehaviour
     {
         if (!gameManager.data.isUnlockedItems[1])
         {
-            canBuy = gameManager.ItemBuy(selectItemNo, 150);
+            canBuy = gameManager.ItemBuy(2, 150);
         }
 
         if (gameManager.data.isUnlockedItems[1])
         {
             shopGariText.text = gameManager.data.gariCount.ToString();
             item2GariPanel.SetActive(false);
-            gameManager.SelectItem(selectItemNo);
+            gameManager.SelectItem(2);
             itemsCheckMark.rectTransform.anchoredPosition = new Vector3(750, -30, 0);
         }
         
