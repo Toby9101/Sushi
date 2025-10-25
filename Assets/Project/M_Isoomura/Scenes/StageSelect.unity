@@ -4582,7 +4582,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: effects.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: 'effects.Array.data[0]'
@@ -4596,6 +4596,10 @@ PrefabInstance:
       propertyPath: 'effects.Array.data[2]'
       value: 
       objectReference: {fileID: 1270937643}
+    - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: 'effects.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2138662111}
     - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: runtimeAnimatorController.Array.size
       value: 5
@@ -4800,6 +4804,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &2138662111 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1000011797152326, guid: acf39d9f4addf294d93fa56fa373961b, type: 3}
+  m_PrefabInstance: {fileID: 704796261}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

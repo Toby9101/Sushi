@@ -1,6 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
-using UnityEditor.ShaderKeywordFilter;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -19,8 +19,9 @@ public partial class PlayerManager : MonoBehaviour
     [SerializeField] private float downLength = 1.0f;
     [SerializeField] private LayerMask Mask;
 
-    [Header("0:寿司取得 1:ワサビ取得 2:アビリティ")]
+    [Header("0:寿司取得 1:ワサビ取得 2:アビリティ 3:死亡")]
     [SerializeField] private GameObject[] effects;
+    private List<Transform> effectTransform = new List<Transform>();
 
 
     private static StateNormal stateNormal = new StateNormal();
@@ -51,6 +52,11 @@ public partial class PlayerManager : MonoBehaviour
         playerTransform = playerModel.transform;
         gameManager = GameManager.Instance;
         uiManager = UIManager.Instance; 
+
+        for(int i = 0;i < effects.Length;i++)
+        {
+            effectTransform.Add(effects[i].transform);
+        }
 
         //初期ステート設定
         currentState = stateNormal;
@@ -94,12 +100,18 @@ public partial class PlayerManager : MonoBehaviour
         }
     }
 
-    public void Dead()
+    public async void Dead()
     {
         //死亡アニメーション
         animator.runtimeAnimatorController = runtimeAnimatorController[4];
 
-        rb.linearVelocity = Vector3.zero;     
+        rb.linearVelocity = Vector3.zero;
+
+        //エフェクト再生
+        effectTransform[3].position = playerTransform.position;
+        effects[3].SetActive(true);
+        await UniTask.Delay(TimeSpan.FromSeconds(2.0f));
+        effects[3].SetActive(false);
     }
 
     private void GroundCheck()
@@ -204,7 +216,7 @@ public partial class PlayerManager : MonoBehaviour
 
         //エフェクト再生
         effects[2].SetActive(true);
-        effects[2].transform.position = playerTransform.position;
+        effectTransform[2].position = playerTransform.position;
         await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
         effects[2].SetActive(false);
     }
@@ -217,7 +229,7 @@ public partial class PlayerManager : MonoBehaviour
 
         //エフェクト再生
         effects[2].SetActive(true);
-        effects[2].transform.position = playerTransform.position;
+        effectTransform[2].position = playerTransform.position;
         await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
         effects[2].SetActive(false);
 
@@ -232,7 +244,7 @@ public partial class PlayerManager : MonoBehaviour
         {
             gameManager.SushiCountUp();
             Destroy(collision.gameObject);
-            effects[0].transform.position = playerTransform.position;
+            effectTransform[0].position = playerTransform.position;
             effects[0].SetActive(true);
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
             effects[0].SetActive(false);
@@ -245,7 +257,7 @@ public partial class PlayerManager : MonoBehaviour
 
             //爆破エフェクト再生
             if (gameManager.hp <= 0) return;
-            effects[1].transform.position = playerTransform.position;
+            effectTransform[1].position = playerTransform.position;
             effects[1].SetActive(true);
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
             effects[1].SetActive(false);
