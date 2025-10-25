@@ -198,15 +198,23 @@ public class UIManager : MonoBehaviour
         switch (gameManager.gameState)
         {
             case GameState.Title:
-                if (selectTitleButtonNo == 1) 
+                if (openCreditPanel)
+                {
+                    CloseCreditOnClick();
+                }
+                else if (selectCredit)
+                {
+                    OpenCreditOnClick();
+                }
+                else if (selectTitleButtonNo == 1)
                 {
                     gameManager.SetGameStateWait();
-                    StartOnClick(); 
+                    StartOnClick();
                 }
                 else
                 {
                     gameManager.SetGameStateWait();
-                    QuitOnClick(); 
+                    QuitOnClick();
                 }
             break;
 
@@ -300,7 +308,6 @@ public class UIManager : MonoBehaviour
         {
             if (openCreditPanel)
             {
-                exitCreditButton.colors = buttonColors_On;
             }
             else if (selectCredit)
             {
@@ -355,7 +362,6 @@ public class UIManager : MonoBehaviour
             startButton.colors = buttonColors_Off;
             quitButton.colors = buttonColors_Off;
             openCreditButton.colors = buttonColors_Off;
-            exitCreditButton.colors = buttonColors_Off;
         }
     }
     #endregion
@@ -878,11 +884,15 @@ public class UIManager : MonoBehaviour
         loadPanel.SetActive(true);
     }
 
-    public void FadeIn()
+    public async UniTask FadeIn()
     {
         fadeOutPanel.SetActive(false);
         fadeInPanel.SetActive(true);
         loadPanel.SetActive(true);
+
+        await UniTask.Delay(500);
+
+        FadeEnd();
     }
 
     public void FadeEnd()
