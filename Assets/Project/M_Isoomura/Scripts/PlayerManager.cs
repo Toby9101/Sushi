@@ -244,6 +244,7 @@ public partial class PlayerManager : MonoBehaviour
             Destroy(collision.gameObject);
 
             //爆破エフェクト再生
+            if (gameManager.hp <= 0) return;
             effects[1].transform.position = playerTransform.position;
             effects[1].SetActive(true);
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
