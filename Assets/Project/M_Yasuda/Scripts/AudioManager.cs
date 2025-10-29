@@ -23,6 +23,7 @@ public enum SE
     By1,
     By2,
     ItemSelect,
+    ReStart,
 }
 
 public enum VOICE
