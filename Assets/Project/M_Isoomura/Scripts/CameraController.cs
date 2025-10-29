@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// シーンを実行しなくてもカメラワークが反映されるよう、ExecuteInEditModeを付与
-[ExecuteInEditMode]
+
 public class CameraController : MonoBehaviour
 {
     #region 他クラスなど

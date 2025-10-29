@@ -124,6 +124,7 @@ public partial class PlayerManager : MonoBehaviour
 
     private void GroundCheck()
     {
+        if (gameManager.isDead) return;
         playerRay.origin = playerTransform.position + upPosition;
         //地面についているかどうか
         if (Physics.Raycast(playerRay, out hit,downLength, Mask))
