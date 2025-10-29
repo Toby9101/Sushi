@@ -276,7 +276,8 @@ public class UIManager : MonoBehaviour
         audioManager.PlaySE(SE.CountDown2);
 
         await Task.Delay(800);
-        
+
+        FadeOut();
         gameManager.SelectStageActive();
         audioManager.PlayBGM(BGM.StageSelect);
     }
@@ -462,6 +463,7 @@ public class UIManager : MonoBehaviour
         audioManager.PlaySE(SE.Dead);
         audioManager.PlayVoice(VOICE.Dead);
         await UniTask.Delay(3000);
+        FadeOut();
         gameManager.StageReLoad();
     }
 
@@ -507,6 +509,7 @@ public class UIManager : MonoBehaviour
         gamePlayPanel.SetActive(false);
         gameClearPanel.SetActive(false);
         susiSoulPanel.SetActive(false);
+        FadeOut();
         gameManager.SelectStageActive();
     }
 
@@ -549,6 +552,7 @@ public class UIManager : MonoBehaviour
 
     public void Items0OnClick()
     {
+        audioManager.PlaySE(SE.ItemSelect);
         gameManager.SelectItem(0);
         itemsCheckMark.rectTransform.anchoredPosition = new Vector3(150, -30, 0);
     }
@@ -558,10 +562,13 @@ public class UIManager : MonoBehaviour
         if (!gameManager.data.isUnlockedItems[0])
         {
             canBuy = gameManager.ItemBuy(1, 150);
+            if(canBuy) audioManager.PlaySE(SE.By1);
+            else audioManager.PlaySE(SE.By2);
         }
 
         if (gameManager.data.isUnlockedItems[0])
         {
+            audioManager.PlaySE(SE.ItemSelect);
             shopGariText.text = gameManager.data.gariCount.ToString();
             item1GariPanel.SetActive(false);
             gameManager.SelectItem(1);
@@ -575,10 +582,13 @@ public class UIManager : MonoBehaviour
         if (!gameManager.data.isUnlockedItems[1])
         {
             canBuy = gameManager.ItemBuy(2, 150);
+            if (canBuy) audioManager.PlaySE(SE.By1);
+            else audioManager.PlaySE(SE.By2);
         }
 
         if (gameManager.data.isUnlockedItems[1])
         {
+            audioManager.PlaySE(SE.ItemSelect);
             shopGariText.text = gameManager.data.gariCount.ToString();
             item2GariPanel.SetActive(false);
             gameManager.SelectItem(2);
@@ -591,6 +601,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.data.isUnlockedHelp)
         {
+            audioManager.PlaySE(SE.By1);
             gameManager.ItemBuy(100);
             itemCheckMark.enabled = true;
         }
@@ -766,6 +777,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.gameState != GameState.StageSelect)
         {
+            FadeOut();
             gameManager.SetGameStateWait();
             gameManager.SelectStageActive();
             gameManager.ExitPause();
@@ -774,6 +786,7 @@ public class UIManager : MonoBehaviour
 
     public void TitleBackOnClick()
     {
+        FadeOut();
         gameManager.SetGameStateWait();
         gameManager.StageChange(1);
         gameManager.ExitPause();
@@ -875,13 +888,14 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region loadPanel
+    #region fadePanel
 
     public void FadeOut()
     {
         fadeInPanel.SetActive(false);
         fadeOutPanel.SetActive(true);
         loadPanel.SetActive(true);
+
     }
 
     public async UniTask FadeIn()
@@ -890,7 +904,7 @@ public class UIManager : MonoBehaviour
         fadeInPanel.SetActive(true);
         loadPanel.SetActive(true);
 
-        await UniTask.Delay(500);
+        await UniTask.Delay(1000);
 
         FadeEnd();
     }

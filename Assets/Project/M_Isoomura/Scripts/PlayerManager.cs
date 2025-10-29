@@ -283,6 +283,7 @@ public partial class PlayerManager : MonoBehaviour
         //ステージ切り替え
         else if (collision.gameObject.CompareTag("Gate1"))
         {
+            uiManager.FadeOut();
             gameManager.StageChange(stageNo+2);
         }
         else if (collision.gameObject.CompareTag("Shop"))
