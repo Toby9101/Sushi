@@ -426,13 +426,7 @@ public class UIManager : MonoBehaviour
         playerHp = gameManager.hp/gameManager.maxHp;                
         hpSlider.value = playerHp;          //HP残量を表示
 
-        if (playerHp <= 0 && !gameManager.isDead)              //HPが0になったら
-        {
-            gameManager.SetGameStateWait();
-            audioManager.StopBGM(0.5f);
-            GameOverUI();
-        }
-        else if (playerHp > 0.5f)
+        if (playerHp > 0.5f)
         {
             hpColor.color = playerHp_G;     //HPが50％以上なら緑色
         }
@@ -454,7 +448,7 @@ public class UIManager : MonoBehaviour
         
     }
 
-    private async void GameOverUI()
+    public async void GameOverUI()
     {
         playPanel.SetActive(false);
         audioManager.PlaySE(SE.Explosion);
@@ -491,7 +485,7 @@ public class UIManager : MonoBehaviour
         gameClearPanel.SetActive(true);
 
         await UniTask.Delay(500);
-        gariCount.text = $"{gameManager.gariCount.ToString()}";         //所持しているガリで上書き
+        gariCount.text = $"{gameManager.data.gariCount.ToString()}";         //所持しているガリで上書き
         await UniTask.Delay(500);
         susiSoulText.text = gameManager.sushiSoulCount.ToString();       //今まで持っていた寿司ソウルを表示
         susiSoulPanel.SetActive(true);
@@ -599,11 +593,16 @@ public class UIManager : MonoBehaviour
 
     public void ItemDefoOnClick()
     {
-        if (gameManager.data.isUnlockedHelp)
+        if (!gameManager.data.isUnlockedHelp)
         {
-            audioManager.PlaySE(SE.By1);
-            gameManager.ItemBuy(100);
-            itemCheckMark.enabled = true;
+            canBuy = gameManager.ItemBuy(100);
+            if (canBuy)
+            {
+                shopGariText.text = gameManager.data.gariCount.ToString();
+                audioManager.PlaySE(SE.By1);
+                itemCheckMark.enabled = true;
+            }
+            else audioManager.PlaySE(SE.By2);
         }
     }
 

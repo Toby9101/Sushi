@@ -188,19 +188,32 @@ public class GameManager : MonoBehaviour
         //ゲーム開始後のUI、プレイヤーの挙動
         else if (gameState == GameState.Play)
         {
-            hp -= deltaTime * damageSpeed;
-            time += deltaTime;
-            uiManager.GamePlayUIUpdate();
-            //死亡
-            if (hp <= 0)
-            {
-                GameOver();
-            }
+            GamePlay();
         }
         //ショップでの挙動
         else if (gameState == GameState.ItemSelect)
         {
             uiManager.ItemSelectActtion();
+        }
+    }
+
+    private void GamePlay()
+    {
+        hp -= deltaTime * damageSpeed;
+        time += deltaTime;
+        uiManager.GamePlayUIUpdate();
+        //死亡
+        if (hp <= 0)
+        {
+            if (data.isUnlockedHelp)
+            {
+                data.isUnlockedHelp = false;
+                hp = setMaxHp;
+                Save();
+                return;
+            }
+
+            GameOver();
         }
     }
 
@@ -354,6 +367,9 @@ public class GameManager : MonoBehaviour
         //メインのカメラからゲームオーバー後のカメラにアングル変更
         cameraObj[0].SetActive(false);
         cameraObj[2].SetActive(true);
+        SetGameStateWait();
+        audioManager.StopBGM(0.5f);
+        uiManager.GameOverUI();
     }
 
     private void GameClear()
@@ -364,7 +380,7 @@ public class GameManager : MonoBehaviour
         gariCount += stageGariCount;
         data.gariCount = gariCount;
         Save();
-
+        gariCount = 0;
         //メインのカメラからゲームクリア後のカメラにアングル変更
         cameraObj[0].SetActive(false);
         cameraObj[1].SetActive(true);
@@ -400,18 +416,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void ItemBuy(int selectItemGari)
+    public bool ItemBuy(int selectItemGari)
     {
         if(selectItemGari <= data.gariCount)
         {
             data.gariCount -= selectItemGari;
             data.isUnlockedHelp = true;
-            Save();          
+            Save();
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 
     #region ===SceneManager===
-    public void StageChange(int sceneNo)
+    public async void StageChange(int sceneNo)
     {
         selectStageObj.SetActive(false);
 
@@ -421,19 +442,19 @@ public class GameManager : MonoBehaviour
         {
             GameStageStart(sceneNo);
             nowStageNo = sceneNo;
-            uiManager.FadeIn();
+            await uiManager.FadeIn();
         }
         else
         {
-            if(nowStageNo != 0) SceneManager.UnloadSceneAsync(nowStageNo);
+            if(nowStageNo != 0) await SceneManager.UnloadSceneAsync(nowStageNo);
             nowStageNo = sceneNo;
             playerObj.SetActive(false);
             mainCameraObj.SetActive(false);
-            uiManager.FadeIn();
+            await uiManager.FadeIn();
         }
     }
 
-    public void SelectStageActive()
+    public async void SelectStageActive()
     {
         isDead = false;
 
@@ -451,15 +472,15 @@ public class GameManager : MonoBehaviour
         uiManager.OpenStageSelectPanel();
         audioManager.PlayBGM(BGM.StageSelect);
 
-        SceneManager.UnloadSceneAsync(nowStageNo);
+        await SceneManager.UnloadSceneAsync(nowStageNo);
         nowStageNo = 0;
         gameState = GameState.StageSelect;
-        uiManager.FadeIn();
+        await uiManager.FadeIn();
     }
 
-    public void StageReLoad()
+    public async void StageReLoad()
     {
-        SceneManager.UnloadSceneAsync(nowStageNo);
+        await SceneManager.UnloadSceneAsync(nowStageNo);
         SceneManager.LoadScene(nowStageNo, LoadSceneMode.Additive);
         GameStageStart(nowStageNo);
 
@@ -467,7 +488,7 @@ public class GameManager : MonoBehaviour
         cameraObj[0].SetActive(true);
         cameraObj[1].SetActive(false);
         cameraObj[2].SetActive(false);
-        uiManager.FadeIn();
+        await uiManager.FadeIn();
     }
     #endregion
 
