@@ -109,19 +109,23 @@ public class GameManager : MonoBehaviour
         //データのロード
         Load();
         OptionLoad();
-#if デバッグ
-        Debug.Log(savePath);
-        Debug.Log(optionSavePath);
-#endif
-        playerManager = FindFirstObjectByType<PlayerManager>();
-        StageChange(1);
-        isPause = false;
 
         uiManager = UIManager.Instance;
         uiManager.UIManagerSetUp();
 
         audioManager = AudioManager.Instance;
         audioManager.AudioManagerSetUp();
+
+#if デバッグ
+        Debug.Log(savePath);
+        Debug.Log(optionSavePath);
+#endif
+        uiManager.FadeOut();
+        playerManager = FindFirstObjectByType<PlayerManager>();
+        StageChange(1);
+        isPause = false;
+
+
         uiManager.OpenStartPanel();
     }
 
@@ -417,6 +421,7 @@ public class GameManager : MonoBehaviour
         {
             GameStageStart(sceneNo);
             nowStageNo = sceneNo;
+            uiManager.FadeIn();
         }
         else
         {
@@ -424,6 +429,7 @@ public class GameManager : MonoBehaviour
             nowStageNo = sceneNo;
             playerObj.SetActive(false);
             mainCameraObj.SetActive(false);
+            uiManager.FadeIn();
         }
     }
 
@@ -448,6 +454,7 @@ public class GameManager : MonoBehaviour
         SceneManager.UnloadSceneAsync(nowStageNo);
         nowStageNo = 0;
         gameState = GameState.StageSelect;
+        uiManager.FadeIn();
     }
 
     public void StageReLoad()
@@ -460,6 +467,7 @@ public class GameManager : MonoBehaviour
         cameraObj[0].SetActive(true);
         cameraObj[1].SetActive(false);
         cameraObj[2].SetActive(false);
+        uiManager.FadeIn();
     }
     #endregion
 
