@@ -19,7 +19,7 @@ public partial class PlayerManager : MonoBehaviour
     [SerializeField] private float downLength = 1.0f;
     [SerializeField] private LayerMask Mask;
 
-    [Header("0:寿司取得 1:ワサビ取得 2:アビリティ 3:死亡")]
+    [Header("0:寿司取得 1:ワサビ取得 2:アビリティ 3:死亡 4:リスタート")]
     [SerializeField] private GameObject[] effects;
     private List<Transform> effectTransform = new List<Transform>();
 
@@ -112,6 +112,14 @@ public partial class PlayerManager : MonoBehaviour
         effects[3].SetActive(true);
         await UniTask.Delay(TimeSpan.FromSeconds(2.0f));
         effects[3].SetActive(false);
+    }
+
+    public async void ReStart()
+    {
+        effectTransform[4].position = playerTransform.position;
+        effects[4].SetActive(true);
+        await UniTask.Delay(TimeSpan.FromSeconds(2.0f));
+        effects[4].SetActive(false);
     }
 
     private void GroundCheck()

@@ -210,6 +210,8 @@ public class GameManager : MonoBehaviour
                 data.isUnlockedHelp = false;
                 hp = setMaxHp;
                 Save();
+                audioManager.PlaySE(SE.ReStart);
+                playerManager.ReStart();
                 return;
             }
 
