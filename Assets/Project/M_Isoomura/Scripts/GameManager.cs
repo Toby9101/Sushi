@@ -1,10 +1,11 @@
 using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
-using System.IO;
 
 public enum GameState 
 {
@@ -55,6 +56,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float damageValue = 1.0f;
     [SerializeField] private float damageSpeed = 2.0f;
     [SerializeField] private GameObject startTimeLine;
+    [SerializeField] private GameObject gameSet;
     [SerializeField] private GameObject mainCameraObj;
     [SerializeField] private GameObject selectStageObj;
     [SerializeField] private GameObject playerObj;
@@ -94,6 +96,8 @@ public class GameManager : MonoBehaviour
     private string json;
    
     private OptionData optionData;
+
+    [SerializeField] private Vector3 timelinePos;
 
     private void Awake()
     {
@@ -136,10 +140,11 @@ public class GameManager : MonoBehaviour
 
     private async void GameStageStart(int sushiNum)
     {
+        startTimeLine.transform.position = gameSet.transform.position + timelinePos;
         audioManager.StopBGM();
         sushiNum -= 2;
         isDead = false;
-        gameState = GameState.Wait;
+        SetGameStateWait();
         playerObj.transform.position = Vector3.zero;
         playerModel.transform.rotation = Quaternion.Euler(0,0,0);
         move = Vector3.zero;
@@ -154,6 +159,9 @@ public class GameManager : MonoBehaviour
 
         mainCameraObj.SetActive(false);
         uiManager.GamePlayUIStart();
+
+        await UniTask.Yield();
+
         await StartTimeLine();
         await uiManager.StartCountDown();
         gameState = GameState.Play;
