@@ -2668,6 +2668,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 548238714876589338, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: 'voiceString.Array.data[3]'
+      value: "\u3046\u308F\u3042\uFF01"
+      objectReference: {fileID: 0}
     - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: gameSet
       value: 
