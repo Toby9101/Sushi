@@ -42,8 +42,9 @@ public partial class PlayerManager : MonoBehaviour
     private GameManager gameManager;
     private bool isGround = true;
     private bool isItemUse = false;
-    private int stageNo = 0;
-    
+
+    public int stageNo { get; private set; }
+
     private void Start()
     {
         Mask = LayerMask.GetMask("Stage");
@@ -52,7 +53,7 @@ public partial class PlayerManager : MonoBehaviour
         playerTransform = playerModel.transform;
         gameManager = GameManager.Instance;
         uiManager = UIManager.Instance; 
-
+        stageNo = 0;
         for(int i = 0;i < effects.Length;i++)
         {
             effectTransform.Add(effects[i].transform);
@@ -292,7 +293,6 @@ public partial class PlayerManager : MonoBehaviour
         //ステージ切り替え
         else if (collision.gameObject.CompareTag("Gate1"))
         {
-            uiManager.FadeOut();
             gameManager.StageChange(stageNo+2);
         }
         else if (collision.gameObject.CompareTag("Shop"))

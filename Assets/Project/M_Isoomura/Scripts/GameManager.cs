@@ -23,6 +23,7 @@ public class StageNum
     public string stageNo;
     public string stageClearConditions;
     public int setMaxSushiCount = 20;
+    public int releaseSushiSoulCount = 0;
 }
 
 public class SaveData
@@ -31,6 +32,7 @@ public class SaveData
     public int gariCount;
     public int selectItemNum = 0;
     public List<bool> isUnlockedItems = new List<bool>();
+    public List<bool> isFirstSushiSoulGetStage = new List<bool>();
     public bool isUnlockedHelp = false;
 }
 
@@ -222,7 +224,6 @@ public class GameManager : MonoBehaviour
                 playerManager.ReStart();
                 return;
             }
-
             GameOver();
         }
     }
@@ -398,11 +399,17 @@ public class GameManager : MonoBehaviour
         uiManager.GameClearUI();
     }
 
+    //寿司ソウルゲット
     public void SushiSoulUp()
     {
-        sushiSoulCount++;
-        data.sushiSoulCount = sushiSoulCount;
-        Save();
+        if (data.isFirstSushiSoulGetStage[playerManager.stageNo]) //初めてのステージなら寿司ソウル獲得
+        {
+            sushiSoulCount++;
+            data.sushiSoulCount = sushiSoulCount;
+            data.isFirstSushiSoulGetStage[playerManager.stageNo] = false;      
+            audioManager.PlaySE(SE.SusiSoul);
+            Save();
+        }
     }
 
     public void SelectItem(int selectItemNum)
@@ -444,6 +451,8 @@ public class GameManager : MonoBehaviour
     #region ===SceneManager===
     public async void StageChange(int sceneNo)
     {
+        if (stageNum[playerManager.stageNo].releaseSushiSoulCount > data.sushiSoulCount) return;
+        uiManager.FadeOut();
         selectStageObj.SetActive(false);
 
         SceneManager.LoadScene(sceneNo, LoadSceneMode.Additive);
@@ -529,6 +538,10 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             data.isUnlockedItems.Add(false);
+        }
+        for(int i = 0;i < 3; i++)
+        {
+            data.isFirstSushiSoulGetStage.Add(true);
         }
         isUnlockedHelp = false;
         Save();

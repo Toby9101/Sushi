@@ -491,7 +491,6 @@ public class UIManager : MonoBehaviour
         susiSoulPanel.SetActive(true);
         await UniTask.Delay(300);
         gameManager.SushiSoulUp();
-        audioManager.PlaySE(SE.SusiSoul);
         audioManager.PlayVoice(VOICE.Clear2);
         susiSoulText.text = gameManager.sushiSoulCount.ToString();      //õiƒ\ƒEƒ‹‚ğŠl“¾‚µ‚½”’l‚Åã‘‚«
         await UniTask.Delay(1500);
