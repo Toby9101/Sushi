@@ -2696,6 +2696,14 @@ PrefabInstance:
       propertyPath: selectStageObj
       value: 
       objectReference: {fileID: 1025979114}
+    - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: stageNum.Array.data[1].releaseSushiSoulCount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1532818647990060243, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: stageNum.Array.data[2].releaseSushiSoulCount
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3457317748250254600, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: 'effects.Array.data[0]'
       value: 
@@ -2718,7 +2726,7 @@ PrefabInstance:
       objectReference: {fileID: 564210597}
     - target: {fileID: 4458826675651804187, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_Volume
-      value: 0.14305943
+      value: 0.103092365
       objectReference: {fileID: 0}
     - target: {fileID: 4458826675651804187, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_PlayOnAwake
