@@ -19,6 +19,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private GameObject stageSelectPanel;
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject optionPanel;
     [SerializeField] private GameObject textPanel;
     [SerializeField] private GameObject loadPanel;
 
@@ -29,6 +30,9 @@ public class UIManager : MonoBehaviour
 
     private bool gamePadStickLock_X = false;
     private bool gamePadStickLock_Y = false;
+
+    [SerializeField] private float unLockTime = 0.3f;
+    private float nowLockTime;
     #endregion
 
     #region titlePanel
@@ -110,12 +114,15 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI stageNoText;
     [SerializeField] private TextMeshProUGUI stageClearText;
     [SerializeField] private TextMeshProUGUI stageSelectSusiSoul;
+    [SerializeField] private GameObject padControl;
+    [SerializeField] private GameObject keyControl;
 
     #endregion
 
     #region pausePanel
     [Header("PausePanel")]
     [SerializeField] private Button pauseQuitButton;
+    [SerializeField] private Button optionButton;
     [SerializeField] private Button stageSelectBackButton;
     [SerializeField] private Button titleBackButton;
     [SerializeField] private TextMeshProUGUI pauseSusiSoulCount;
@@ -124,6 +131,42 @@ public class UIManager : MonoBehaviour
     private Color a_On = new Color(1, 1, 1, 1);
     private Color a_Off = new Color(1, 1, 1, 0);
     private int selectPauseNo = 1;
+    private bool isOption = false;
+    #endregion
+
+    #region optionPanel
+    [Header("OptionPanel")]
+    [SerializeField] private Slider bgmSlider;
+    [SerializeField] private Slider seSlider;
+    [SerializeField] private Slider voiceSlider;
+    [SerializeField] private Slider cameraXSlider;
+    [SerializeField] private Slider cameraYSlider;
+
+    [SerializeField] private TextMeshProUGUI bgmValText;
+    [SerializeField] private TextMeshProUGUI seValText;
+    [SerializeField] private TextMeshProUGUI voiceValText;
+    [SerializeField] private TextMeshProUGUI cameraXValText;
+    [SerializeField] private TextMeshProUGUI cameraYValText;
+
+    [SerializeField] private TextMeshProUGUI bgmImageText;
+    [SerializeField] private TextMeshProUGUI seImageText;
+    [SerializeField] private TextMeshProUGUI voiceImageText;
+    [SerializeField] private TextMeshProUGUI cameraXImageText;
+    [SerializeField] private TextMeshProUGUI cameraYImageText;
+
+    private Color selectText_ON = Color.yellow;
+    private Color selectText_OFF = Color.white;
+
+    [SerializeField] private Button pauseBackButton;
+
+    //注意：Valは大きさの取得用であり書き換えてもスライダーは変更されません
+    [HideInInspector] public float bgmVal = 10f;
+    [HideInInspector] public float seVal = 10f;
+    [HideInInspector] public float voiceVal = 10f;
+    [HideInInspector] public float cameraXVal = 10f;
+    [HideInInspector] public float cameraYVal = 10f;
+
+    private int selectOptionNo = 1;
     #endregion
 
     #region textPanel
@@ -180,11 +223,23 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.isPause)
         {
+            if (isOption)
+            {
+                if (selectOptionNo == 6)
+                {
+                    PauseBackOnClick();
+                }
+                return;
+            }
             if (selectPauseNo == 1)
             {
                 PauseQuitOnClick();
             }
             else if (selectPauseNo == 2)
+            {
+                OptionOnCkick();
+            }
+            else if (selectPauseNo == 3)
             {
                 StageSelectBackOnClick();
             }
@@ -536,6 +591,7 @@ public class UIManager : MonoBehaviour
         shopGariText.text = gameManager.data.gariCount.ToString();
 
         shopPanel.SetActive(true);
+        gamePadStickLock_Y = true;
     }
 
     public void CloseShopPanel()
@@ -708,13 +764,25 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region stageSelectPanel
+    #region stageSelectPanel用関数
 
     public void OpenStageSelectPanel()
     {
         titlePanel.SetActive(false);
         stageSelectPanel.SetActive(true);
         stageSelectSusiSoul.text = gameManager.sushiSoulCount.ToString();
+        
+        if (gameManager.isGamePad)
+        {
+            padControl.SetActive(true);
+            keyControl.SetActive(false);
+        }
+        else
+        {
+            padControl.SetActive(false);
+            keyControl.SetActive(true);
+        }
+        
     }
 
     public void CloseStageSelectPanel()
@@ -738,7 +806,7 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region pausePanel
+    #region pausePanel用関数
 
     public void OpenPausePanel()
     {
@@ -766,9 +834,15 @@ public class UIManager : MonoBehaviour
     public void PauseQuitOnClick()
     {
         gameManager.ExitPause();
-        textPanel.SetActive(true);
         if(gameManager.gameState == GameState.StageSelect) OpenStageSelectPanel();
         if(gameManager.gameState == GameState.Play) OpenGamePlayPanel();
+        CloseOptionPanel();
+    }
+
+    public void OptionOnCkick()
+    {
+        pausePanel.SetActive(false);
+        OpenOptionPanel();
     }
 
     public void StageSelectBackOnClick()
@@ -789,28 +863,43 @@ public class UIManager : MonoBehaviour
         gameManager.StageChange(1);
         gameManager.ExitPause();
         OpenStartPanel();
-        print("on");
     }
 
     public void PausePanelUIUpdate()
     {
+        if (isOption)
+        {
+            OptionPanelUIUpdate();
+            return;
+        }
+
         if (gameManager.isGamePad)
         {
             if (selectPauseNo == 1)
             {
                 pauseQuitButton.colors = buttonColors_On;
+                optionButton.colors = buttonColors_Off;
                 stageSelectBackButton.colors = buttonColors_Off;
                 titleBackButton.colors = buttonColors_Off;
             }
             else if(selectPauseNo == 2)
             {
                 pauseQuitButton.colors = buttonColors_Off;
+                optionButton.colors = buttonColors_On;
+                stageSelectBackButton.colors = buttonColors_Off;
+                titleBackButton.colors = buttonColors_Off;
+            }
+            else if(selectPauseNo == 3)
+            {
+                pauseQuitButton.colors = buttonColors_Off;
+                optionButton.colors = buttonColors_Off;
                 stageSelectBackButton.colors = buttonColors_On;
                 titleBackButton.colors = buttonColors_Off;
             }
             else
             {
                 pauseQuitButton.colors = buttonColors_Off;
+                optionButton.colors = buttonColors_Off;
                 stageSelectBackButton.colors = buttonColors_Off;
                 titleBackButton.colors = buttonColors_On;
             }
@@ -818,18 +907,20 @@ public class UIManager : MonoBehaviour
             if (gameManager.uiMove.z >= 0.3f && gamePadStickLock_Y == false)
             {
                 selectPauseNo--;
-                if(gameManager.gameState == GameState.StageSelect) selectPauseNo--;
+                if(gameManager.gameState == GameState.StageSelect
+                    && selectPauseNo == 3) selectPauseNo--;
 
-                if (selectPauseNo <= 0) selectPauseNo = 3;
+                if (selectPauseNo <= 0) selectPauseNo = 4;
 
                 gamePadStickLock_Y = true;
             }
             else if(gameManager.uiMove.z <= -0.3f && gamePadStickLock_Y == false)
             {
                 selectPauseNo++;
-                if (gameManager.gameState == GameState.StageSelect) selectPauseNo++;
+                if (gameManager.gameState == GameState.StageSelect
+                    && selectPauseNo == 3) selectPauseNo++;
 
-                if (selectPauseNo >= 4) selectPauseNo = 1;
+                if (selectPauseNo >= 5) selectPauseNo = 1;
 
                 gamePadStickLock_Y = true;
             }
@@ -862,7 +953,171 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region textPanel
+    #region optionPanel用関数
+
+    public void OpenOptionPanel()
+    {
+        selectOptionNo = 1;
+        isOption = true;
+        optionPanel.SetActive(true);
+    }
+
+    public void CloseOptionPanel()
+    {
+        isOption = false;
+        /*
+         ここに設定のセーブを実装
+        */
+        optionPanel.SetActive(false);
+    }
+
+    public void PauseBackOnClick()
+    {
+        CloseOptionPanel();
+        OpenPausePanel();
+    }
+
+    public void OptionPanelUIUpdate()
+    {
+        bgmVal = bgmSlider.value - (bgmSlider.value % 1);
+        seVal = seSlider.value - (seSlider.value % 1);
+        voiceVal = voiceSlider.value - (voiceSlider.value % 1);
+        cameraXVal = cameraXSlider.value - (cameraXSlider.value % 1);
+        cameraYVal = cameraYSlider.value - (cameraYSlider.value % 1);
+
+        bgmValText.text = bgmVal.ToString("N0");
+        seValText.text = seVal.ToString("N0");
+        voiceValText.text = voiceVal.ToString("N0");
+        cameraXValText.text = cameraXVal.ToString("N0");
+        cameraYValText.text = cameraYVal.ToString("N0");
+
+        audioManager.SetVolume();
+
+        if (gameManager.isGamePad)
+        {
+            if (selectOptionNo == 1)
+            {
+                bgmImageText.color = selectText_ON;
+                seImageText.color = selectText_OFF;
+                voiceImageText.color = selectText_OFF;
+                cameraXImageText.color = selectText_OFF;
+                cameraYImageText.color = selectText_OFF;
+                pauseBackButton.colors = buttonColors_Off;
+            }
+            else if (selectOptionNo == 2)
+            {
+                bgmImageText.color = selectText_OFF;
+                seImageText.color = selectText_ON;
+                voiceImageText.color = selectText_OFF;
+                cameraXImageText.color = selectText_OFF;
+                cameraYImageText.color = selectText_OFF;
+                pauseBackButton.colors = buttonColors_Off;
+            }
+            else if (selectOptionNo == 3)
+            {
+                bgmImageText.color = selectText_OFF;
+                seImageText.color = selectText_OFF;
+                voiceImageText.color = selectText_ON;
+                cameraXImageText.color = selectText_OFF;
+                cameraYImageText.color = selectText_OFF;
+                pauseBackButton.colors = buttonColors_Off;
+            }
+            else if (selectOptionNo == 4)
+            {
+                bgmImageText.color = selectText_OFF;
+                seImageText.color = selectText_OFF;
+                voiceImageText.color = selectText_OFF;
+                cameraXImageText.color = selectText_ON;
+                cameraYImageText.color = selectText_OFF;
+                pauseBackButton.colors = buttonColors_Off;
+            }
+            else if (selectOptionNo == 5)
+            {
+                bgmImageText.color = selectText_OFF;
+                seImageText.color = selectText_OFF;
+                voiceImageText.color = selectText_OFF;
+                cameraXImageText.color = selectText_OFF;
+                cameraYImageText.color = selectText_ON;
+                pauseBackButton.colors = buttonColors_Off;
+            }
+            else if (selectOptionNo == 6)
+            {
+                bgmImageText.color = selectText_OFF;
+                seImageText.color = selectText_OFF;
+                voiceImageText.color = selectText_OFF;
+                cameraXImageText.color = selectText_OFF;
+                cameraYImageText.color = selectText_OFF;
+                pauseBackButton.colors = buttonColors_On;
+            }
+
+            if (gameManager.uiMove.x >= 0.3f && gamePadStickLock_X == false)
+            {
+                if (selectOptionNo == 1 && bgmVal < 10) bgmSlider.value++;
+                if (selectOptionNo == 2 && seVal < 10) seSlider.value ++;
+                if (selectOptionNo == 3 && voiceVal < 10) voiceSlider.value ++;
+                if (selectOptionNo == 4 && cameraXVal < 10) cameraXSlider.value++;
+                if (selectOptionNo == 5 && cameraYVal < 10) cameraYSlider.value++;
+
+                gamePadStickLock_X = true;
+                nowLockTime = unLockTime;
+            }
+            else if (gameManager.uiMove.x <= -0.3f && gamePadStickLock_X == false)
+            {
+                if (selectOptionNo == 1 && bgmVal > 0) bgmSlider.value--;
+                if (selectOptionNo == 2 && seVal > 0) seSlider.value--;
+                if (selectOptionNo == 3 && voiceVal > 0) voiceSlider.value--;
+                if (selectOptionNo == 4 && cameraXVal > 0) cameraXSlider.value--;
+                if (selectOptionNo == 5 && cameraYVal > 0) cameraYSlider.value--;
+
+                gamePadStickLock_X = true;
+                nowLockTime = unLockTime;
+            }
+            else if ((gameManager.uiMove.x >= 0.3f || gameManager.uiMove.x <= -0.3f))
+            {
+                if (nowLockTime < 0)
+                {
+                    gamePadStickLock_X = false;
+                    nowLockTime = unLockTime;
+                }
+                else nowLockTime = nowLockTime - Time.unscaledDeltaTime;
+            }
+            else
+            {
+                gamePadStickLock_X = false;
+            }
+            
+
+            if (gameManager.uiMove.z >= 0.3f && gamePadStickLock_Y == false)
+            {
+                selectOptionNo--;
+
+                if (selectOptionNo <= 0) selectOptionNo = 6;
+
+                gamePadStickLock_Y = true;
+            }
+            else if (gameManager.uiMove.z <= -0.3f && gamePadStickLock_Y == false)
+            {
+                selectOptionNo++;
+
+                if (selectOptionNo >= 7) selectOptionNo = 1;
+
+                gamePadStickLock_Y = true;
+            }
+            else if ((gameManager.uiMove.z >= 0.3f || gameManager.uiMove.z <= -0.3f)) { }
+            else
+            {
+                gamePadStickLock_Y = false;
+            }
+        }
+        else
+        {
+            pauseBackButton.colors = buttonColors_Off;
+        }
+    }
+
+    #endregion
+
+    #region textPanel用関数
 
     public async void SetVoiceText(string text)
     {
@@ -886,7 +1141,7 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region fadePanel
+    #region fadePanel用関数
 
     public void FadeOut()
     {

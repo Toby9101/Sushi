@@ -68,11 +68,27 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip[] voiceList;
     [SerializeField] private string[] voiceString;
 
+
+    [SerializeField] private float bgmVolume;
+    [SerializeField] private float seVolume;
+    [SerializeField] private float voixceVolume;
+
+    public void SetVolume()
+    {
+        audioSourceBGM.volume = bgmVolume * uiManager.bgmVal * 0.1f;
+        targetVolume = bgmVolume * uiManager.bgmVal * 0.1f;
+        for(int i = 0; i < audioSourcesSE.Length; i++)
+        {
+            audioSourcesSE[i].volume = seVolume * uiManager.seVal * 0.1f;
+        }
+        audioSourceVoice.volume = voixceVolume * uiManager.voiceVal * 0.1f;
+    }
+
     #region ==BGM==
 
     private int bgmIndex;
     private float startVolume;
-    [SerializeField] private float targetVolume;
+    private float targetVolume;
     private float t;
 
     public void PlayBGM(BGM bgm, float fadeTime = 1f)
