@@ -195,4 +195,10 @@ public class CameraController : MonoBehaviour
             _parameter.angles.x -= gameManager.cameraAngle.y * _parameter.angleSpeedHeight * _deltaTime;
         }
     }
+
+    public void CameraSensitivity()
+    {
+        _parameter.angleSpeedWidth = gameManager.optionData.cameraSensitivityX;
+        _parameter.angleSpeedHeight = gameManager.optionData.cameraSensitivityY;
+    }
 }
