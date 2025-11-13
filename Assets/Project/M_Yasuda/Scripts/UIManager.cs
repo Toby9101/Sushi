@@ -216,6 +216,13 @@ public class UIManager : MonoBehaviour
         buttonColors_Off.selectedColor = selectOn;
         buttonColors_Off.disabledColor = selectOn;
 
+        //オプションデータの呼び出し
+        bgmSlider.value = gameManager.optionData.BGMVolume;
+        seSlider.value = gameManager.optionData.SEVolume;
+        voiceSlider.value = gameManager.optionData.voiceVolume;
+        cameraXSlider.value = gameManager.optionData.cameraSensitivityX;
+        cameraYSlider.value = gameManager.optionData.cameraSensitivityY;
+
         stageSelectBackImage = stageSelectBackButton.gameObject.GetComponent<Image>();
     }
 
@@ -968,6 +975,8 @@ public class UIManager : MonoBehaviour
         /*
          ここに設定のセーブを実装
         */
+        gameManager.AudioOptionSave();
+        gameManager.cameraOptionSave();
         optionPanel.SetActive(false);
     }
 
@@ -1148,7 +1157,6 @@ public class UIManager : MonoBehaviour
         fadeInPanel.SetActive(false);
         fadeOutPanel.SetActive(true);
         loadPanel.SetActive(true);
-
     }
 
     public async UniTask FadeIn()

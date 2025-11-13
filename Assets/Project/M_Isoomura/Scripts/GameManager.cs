@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
 public enum GameState 
@@ -38,10 +37,11 @@ public class SaveData
 
 public class OptionData
 {
-    public float BGMVolume = 0;
-    public float SEVolume = 0;
-    public float cameraSensitivity = 150;
-    public float difficultyNum = 0;
+    public float BGMVolume = 10;
+    public float SEVolume = 10;
+    public float voiceVolume = 10;
+    public float cameraSensitivityX = 10;
+    public float cameraSensitivityY = 10;
 }
 
 public class GameManager : MonoBehaviour
@@ -52,6 +52,7 @@ public class GameManager : MonoBehaviour
     private AudioManager audioManager;
 
     [SerializeField] private PlayerManager playerManager;
+    [SerializeField] private CameraController cameraController;
     [Header("ゲーム内の各種設定")]
     [SerializeField] private float setMaxHp = 10.0f;
     [SerializeField] private float healValue = 5.0f;
@@ -83,6 +84,7 @@ public class GameManager : MonoBehaviour
     public bool isDead { get; private set; }
     public bool isPause {  get; private set; }
     public SaveData data { get; private set; }
+    public OptionData optionData { get; private set; }
     public int sushiSoulCount { get; private set; }
     public int stageGariCount { get; private set; }                          
     public int gariCount { get; private set; }                                
@@ -92,12 +94,17 @@ public class GameManager : MonoBehaviour
     private Vector3 cameraAngleInput = Vector3.zero;
     private Vector3 SelectDefPos = new Vector3(0, 0, -15);
     private float deltaTime;
+    private float cameraMoveSensitivityX = 7;
+    private float cameraMoveSensitivityY = 3;
+    private float cameraMinSensitivityX = 70;
+    private float cameraMinSensitivityY = 30;
+
     private int nowStageNo;
     private string savePath => Application.persistentDataPath + "/gameData.json";
     private string optionSavePath => Application.persistentDataPath + "optionData.json";
     private string json;
    
-    private OptionData optionData;
+    
 
     [SerializeField] private Vector3 timelinePos;
 
@@ -111,7 +118,6 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
         }
-
         //データのロード
         Load();
         OptionLoad();
@@ -121,6 +127,7 @@ public class GameManager : MonoBehaviour
 
         audioManager = AudioManager.Instance;
         audioManager.AudioManagerSetUp();
+        audioManager.SetVolume();
 
 #if デバッグ
         Debug.Log(savePath);
@@ -448,15 +455,33 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void cameraOptionSave()
+    {
+        optionData.cameraSensitivityX = cameraMinSensitivityX + uiManager.cameraXVal * cameraMoveSensitivityX;
+        optionData.cameraSensitivityY = cameraMinSensitivityY + uiManager.cameraYVal * cameraMoveSensitivityY;
+        OptionSave();
+        cameraController.CameraSensitivity();
+    }
+
+    public void AudioOptionSave()
+    {
+        optionData.BGMVolume = uiManager.bgmVal;
+        optionData.SEVolume = uiManager.seVal;
+        optionData.voiceVolume = uiManager.voiceVal;
+        OptionSave();
+    }
+    
     #region ===SceneManager===
     public async void StageChange(int sceneNo)
     {
         if (stageNum[playerManager.stageNo].releaseSushiSoulCount > data.sushiSoulCount) return;
         uiManager.FadeOut();
+        gameState = GameState.Wait;
         selectStageObj.SetActive(false);
 
         SceneManager.LoadScene(sceneNo, LoadSceneMode.Additive);
 
+        //ゲームプレイステージ
         if(sceneNo >= 2)
         {
             GameStageStart(sceneNo);
@@ -493,8 +518,8 @@ public class GameManager : MonoBehaviour
 
         await SceneManager.UnloadSceneAsync(nowStageNo);
         nowStageNo = 0;
-        gameState = GameState.StageSelect;
         await uiManager.FadeIn();
+        gameState = GameState.StageSelect;
     }
 
     public async void StageReLoad()
@@ -522,7 +547,7 @@ public class GameManager : MonoBehaviour
 #endif
     }
 
-    public void OptionSave(OptionData optionData)
+    public void OptionSave()
     {
         json = JsonUtility.ToJson(optionData, true);
         File.WriteAllText(optionSavePath, json);
@@ -545,6 +570,17 @@ public class GameManager : MonoBehaviour
         }
         isUnlockedHelp = false;
         Save();
+    }
+
+    public void OptionDataReset()
+    {
+        optionData = new OptionData();
+        optionData.BGMVolume = 10;
+        optionData.SEVolume = 10;
+        optionData.voiceVolume = 10;
+        optionData.cameraSensitivityX = 10;
+        optionData.cameraSensitivityY = 10;
+        OptionSave();
     }
 
     public void Load()
@@ -580,12 +616,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            optionData = new OptionData();
-            optionData.BGMVolume = 0;
-            optionData.SEVolume = 0;
-            optionData.cameraSensitivity = 150;
-            optionData.difficultyNum = 0;
-            OptionSave(optionData);
+            OptionDataReset();  
         }
     }
     #endregion
