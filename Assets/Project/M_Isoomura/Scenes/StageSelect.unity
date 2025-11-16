@@ -7752,10 +7752,26 @@ PrefabInstance:
       propertyPath: 'voiceString.Array.data[3]'
       value: "\u3046\u308F\u3042\uFF01"
       objectReference: {fileID: 0}
+    - target: {fileID: 586576391222803929, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 586576391222803929, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1c8986a67f3fa7e4fa5574a28af84f32, type: 3}
     - target: {fileID: 970115878965169664, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_PlayOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1184026848855067038, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1184026848855067038, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 64ce1ab0131f5584ca7647029f915ea7, type: 3}
     - target: {fileID: 1521228244567353729, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -7880,6 +7896,14 @@ PrefabInstance:
       propertyPath: cameraYImageText
       value: 
       objectReference: {fileID: 1791783708}
+    - target: {fileID: 2469925759013785077, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469925759013785077, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 35
+      objectReference: {fileID: 0}
     - target: {fileID: 2673474559341509661, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -8003,6 +8027,18 @@ PrefabInstance:
     - target: {fileID: 8064494117460238527, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_Name
       value: GameSet
+      objectReference: {fileID: 0}
+    - target: {fileID: 8556291893178042809, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8556291893178042809, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a9f7444cea04beb43ae904ff1673f1b3, type: 3}
+    - target: {fileID: 8609912100616886989, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9102076419026002299, guid: ec042f47c0cc30f40b33ca38c8867334, type: 3}
       propertyPath: m_PlayOnAwake
