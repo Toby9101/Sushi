@@ -13,7 +13,16 @@ public partial class PlayerManager : MonoBehaviour
     [SerializeField] private float dashSpeed = 20.0f;
     [SerializeField] private GameObject playerModel;
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private RuntimeAnimatorController[] runtimeAnimatorController;
+    /// <summary>
+    /// [0] : Idle 
+    /// [1] : Run 
+    /// [2] : JumpStart 
+    /// [3] : Jumping 
+    /// [4] : JumpEnd 
+    /// [5] : Fall 
+    /// [6] : Die 
+    /// </summary>
+    [SerializeField] private String[] animatorLayerName;
     [SerializeField] private Animator animator;
     [SerializeField] private CameraController cameraController;
     [SerializeField] private float downLength = 1.0f;
@@ -31,19 +40,24 @@ public partial class PlayerManager : MonoBehaviour
     private PlayerStateBase currentState;
     private Ray playerRay;
     private Rigidbody rb;
-    private Vector3 moveDirection;
     private Vector3 camForward;
     private Vector3 camRight;
     private Vector3 upPosition = new Vector3(0,1,0);
     private RaycastHit hit;
     private UIManager uiManager;
+    private AnimatorStateInfo info;
+   
     
     private Transform playerTransform;  
     private GameManager gameManager;
     private bool isGround = true;
     private bool isItemUse = false;
+    private bool isJump = false;
+    private bool isLanding = false;
+    private bool isFall = false;
 
     public int stageNo { get; private set; }
+    public Vector3 moveDirection { get; private set; }
 
     private void Start()
     {
@@ -71,7 +85,33 @@ public partial class PlayerManager : MonoBehaviour
         if (!gameManager.isDead)
         {
             Move();
-        }       
+
+            //ジャンプアニメーションの終了を検知
+            if (isJump) AnimationEndChange(2, 3);
+
+            //着地アニメーションの終了を検知
+            if (isLanding) isLanding = AnimationEndChange(4, 0);
+
+            if (isFall) isFall = AnimationEndChange(5, 3);
+            
+        }
+    }
+
+    private bool AnimationEndChange(int beforeAnimNum , int nextAnimNum)
+    {
+        info = animator.GetCurrentAnimatorStateInfo(0);
+        if (info.IsName(animatorLayerName[beforeAnimNum]) && info.normalizedTime >= 1.0f)
+        {
+            PlayAnimation(nextAnimNum);
+            //再生が終了されたらfalseを返す
+            return false;
+        }
+        else
+        {
+            //まだ再生中ということ
+            return true;
+        }
+        
     }
 
     private void ChangeState(PlayerStateBase nextState)
@@ -104,14 +144,14 @@ public partial class PlayerManager : MonoBehaviour
     public async void Dead()
     {
         //死亡アニメーション
-        animator.runtimeAnimatorController = runtimeAnimatorController[4];
+        PlayAnimation(6);
 
         rb.linearVelocity = Vector3.zero;
 
         //エフェクト再生
         effectTransform[3].position = playerTransform.position;
         effects[3].SetActive(true);
-        await UniTask.Delay(TimeSpan.FromSeconds(2.0f));
+        await UniTask.Delay(TimeSpan.FromSeconds(4.0f));
         effects[3].SetActive(false);
     }
 
@@ -126,26 +166,36 @@ public partial class PlayerManager : MonoBehaviour
     private void GroundCheck()
     {
         if (gameManager.isDead) return;
+
         playerRay.origin = playerTransform.position + upPosition;
+
+        bool wasGround = isGround;
+
+        isGround = Physics.Raycast(playerRay, out hit, downLength, Mask);
         //地面についているかどうか
-        if (Physics.Raycast(playerRay, out hit,downLength, Mask))
+        if (!wasGround && isGround)
         {
-            //if (currentState == stateFall)
-            //{
-            //    animator.runtimeAnimatorController = runtimeAnimatorController[3];
-            //    //アニメーションの再生が終わるまで待機
-            //    await UniTask.Delay(TimeSpan.FromSeconds(0.15f));               
-            //}
+            Vector3 velocity = rb.linearVelocity;
+            velocity.y = 0;
+            rb.linearVelocity = velocity;
+            //着地したときは着地のアニメーションを流す
+            if(isJump)
+            {
+                PlayAnimation(4);
+                isJump = false;
+                isLanding = true;
+            }
+
             ChangeState(stateNormal);
-            isGround = true;
 #if デバッグ
             Debug.DrawRay(playerTransform.position, playerRay.direction, Color.red, downLength);
 #endif
         }
-        else
+
+        if(!isGround && !isJump)
         {
-            animator.runtimeAnimatorController = runtimeAnimatorController[2];
-            isGround = false;
+            PlayAnimation(5);
+            isFall = true;
         }
 
     }
@@ -160,20 +210,22 @@ public partial class PlayerManager : MonoBehaviour
         camForward.Normalize();
         camRight.Normalize();
 
-        //移動
-        moveDirection.Normalize();
+        //移動方向(カメラ基準)
         moveDirection = (camForward * gameManager.move.z + camRight * gameManager.move.x).normalized * moveSpeed;
+
+        //プレイヤーの移動に合わせてカメラの向きを変更
         rb.linearVelocity = new Vector3(moveDirection.x, rb.linearVelocity.y, moveDirection.z);
 
         //アニメーションによる位置ずれの修正
         playerTransform.position = rb.position;
 
-        if (gameManager.move.magnitude != 0)
+        if (gameManager.move.magnitude > 0.001f)
         {
-            if (currentState == stateNormal)
+            if (currentState == stateNormal && !isJump)
             {
                 //走ってる
-                animator.runtimeAnimatorController = runtimeAnimatorController[1];
+                PlayAnimation(1);
+                isLanding = false;
             }
 
             //向きの変更
@@ -181,10 +233,10 @@ public partial class PlayerManager : MonoBehaviour
         }
         else
         {
-            if (currentState == stateNormal)
+            if (currentState == stateNormal && !isJump && !isLanding)
             {
                 //アイドル状態
-                animator.runtimeAnimatorController = runtimeAnimatorController[0];
+                PlayAnimation(0);
             }
         }
     }
@@ -211,8 +263,10 @@ public partial class PlayerManager : MonoBehaviour
         else if(isGround)
         {
             //瞬間的に上に力を与えてジャンプ
+            isJump = true;
             rb.AddForce(playerTransform.up * jumpPower, ForceMode.Impulse);
-            animator.runtimeAnimatorController = runtimeAnimatorController[2];
+            PlayAnimation(2);
+
             await UniTask.Delay(TimeSpan.FromSeconds(1.0f));
             ChangeState(stateFall);
         }
@@ -242,8 +296,6 @@ public partial class PlayerManager : MonoBehaviour
         effectTransform[2].position = playerTransform.position;
         await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
         effects[2].SetActive(false);
-
-     
     }
 
     private async void OnTriggerEnter(Collider collision)
@@ -319,4 +371,15 @@ public partial class PlayerManager : MonoBehaviour
             uiManager.ExitStageName();
         }
     }
+    private void PlayAnimation(int index)
+    {
+        AnimatorStateInfo stateInfo =
+            animator.GetCurrentAnimatorStateInfo(0);
+
+        if (!stateInfo.IsName(animatorLayerName[index]))
+        {
+            animator.Play(animatorLayerName[index]);
+        }
+    }
+
 }

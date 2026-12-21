@@ -1,6 +1,4 @@
 using Cysharp.Threading.Tasks;
-using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
@@ -515,7 +513,7 @@ public class UIManager : MonoBehaviour
         playPanel.SetActive(false);
         audioManager.PlaySE(SE.Explosion);
 
-        await UniTask.Delay(1000);
+        await UniTask.Delay(3000);
         audioManager.PlaySE(SE.Dead);
         audioManager.PlayVoice(VOICE.Dead);
         await UniTask.Delay(3000);

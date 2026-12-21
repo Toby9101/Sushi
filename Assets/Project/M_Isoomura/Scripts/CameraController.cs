@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class CameraController : MonoBehaviour
 {
     #region 他クラスなど
@@ -70,6 +69,11 @@ public class CameraController : MonoBehaviour
     private bool isCameraMove;
     private CameraState cameraState = CameraState.CanMove;
     private GameManager gameManager;
+    private Vector3 _currentVelocity = Vector3.zero;
+    private float targetYaw;
+    private float defTargetYaw;
+    private float yawVelocity;
+    private bool isPushCameraMove;
     #endregion
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -78,6 +82,8 @@ public class CameraController : MonoBehaviour
         originDistance = defDistance;
         cameraTransform = _camera.transform;
         defOffsetPos = _parameter.offsetPosition;
+        targetYaw = _parameter.angles.y;
+        defTargetYaw = targetYaw;
         //player以外のレイヤーを取得
         Mask = LayerMask.GetMask("Stage");
         if (GameManager.Instance != null)
@@ -114,6 +120,18 @@ public class CameraController : MonoBehaviour
         }
 
         ParameterSet();
+
+        //オートで動くカメラ
+        isPushCameraMove = gameManager.isPushCameraMove;
+        if(isPushCameraMove == false)
+        {
+            _parameter.angles.y = Mathf.SmoothDampAngle(
+                _parameter.angles.y,
+                targetYaw,
+                ref yawVelocity,
+                0.5f);
+        }
+       
     }
 
     private void ObstacleCheck()
@@ -200,5 +218,15 @@ public class CameraController : MonoBehaviour
     {
         _parameter.angleSpeedWidth = gameManager.optionData.cameraSensitivityX;
         _parameter.angleSpeedHeight = gameManager.optionData.cameraSensitivityY;
+    }
+
+    public void AutoCamera(float moveDir)
+    {
+        targetYaw = _parameter.angles.y + moveDir * 45f;
+    }
+
+    public void RemoveCamera()
+    {
+        targetYaw = _parameter.trackTarget.eulerAngles.y;
     }
 }

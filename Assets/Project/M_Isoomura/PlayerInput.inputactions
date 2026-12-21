@@ -40,6 +40,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "RestartButton",
+                    "type": "Button",
+                    "id": "763c7939-6fb3-4cbf-951c-1e4c7bd911ee",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CameraResetButton",
+                    "type": "Button",
+                    "id": "06c84cdf-ba12-47a1-8134-03de44528053",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -199,17 +217,6 @@
                 },
                 {
                     "name": "",
-                    "id": "a8b53fa6-054a-4d53-b760-5dbbe8a414be",
-                    "path": "<Mouse>/delta",
-                    "interactions": "",
-                    "processors": "ScaleVector2(x=0.25,y=0.25)",
-                    "groups": "",
-                    "action": "RightStick",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "325810f7-e9f3-4e3e-a66c-b034a7d93469",
                     "path": "<Gamepad>/start",
                     "interactions": "",
@@ -227,6 +234,39 @@
                     "processors": "",
                     "groups": "",
                     "action": "PauseButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "42370bef-ed63-4944-a622-b76890cbc428",
+                    "path": "<Gamepad>/select",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RestartButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "72577618-1473-46b1-ba4e-5e615c774ea0",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RestartButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c4c7ace2-db5b-454f-b62a-03e46957913a",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraResetButton",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

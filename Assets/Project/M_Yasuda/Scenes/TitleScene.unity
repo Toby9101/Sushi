@@ -948,10 +948,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zundamon_2025A_VRC
       objectReference: {fileID: 0}
+    - target: {fileID: 5798290799916709775, guid: 946a54ec4eb6ad94190ba744a5a35d41, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798290799916709775, guid: 946a54ec4eb6ad94190ba744a5a35d41, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[6]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320285433238406934, guid: 946a54ec4eb6ad94190ba744a5a35d41, type: 3}
+      propertyPath: m_Name
+      value: Head.002
+      objectReference: {fileID: 0}
+    - target: {fileID: 8353940810874444954, guid: 946a54ec4eb6ad94190ba744a5a35d41, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 1e0fa7aa09710cf40ad8d9e330a23e37, type: 3}
     - target: {fileID: 8353940810874444954, guid: 946a54ec4eb6ad94190ba744a5a35d41, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 73efa02e237d4034ca9cbaa32dcf0eae, type: 2}
+      objectReference: {fileID: 9100000, guid: be54487ec895a914e98d2eda8d5868cd, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1066,7 +1082,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 15
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1093,7 +1109,7 @@ Transform:
   m_GameObject: {fileID: 961739749}
   serializedVersion: 2
   m_LocalRotation: {x: 0.08715578, y: 0, z: 0, w: 0.9961947}
-  m_LocalPosition: {x: 3, y: 1.5, z: -10}
+  m_LocalPosition: {x: 3.86, y: 2, z: -11.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

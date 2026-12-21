@@ -199,12 +199,19 @@ public class AudioManager : MonoBehaviour
         if (!audioSourceVoice.isPlaying || nowPlayingIndex > voiceIndex)
         {
             nowPlayingIndex = voiceIndex;
-
-            if (voiceIndex == 4)
+            //É_ÉÅÅ[ÉW
+            if(voiceIndex == 3)
             {
-                voiceNo = Random.Range(4, voiceList.Length - 1);
+                voiceNo = Random.Range(3, 5);
                 clip = voiceList[voiceNo];
             }
+            //éıéiéÊìæ
+            else if (voiceIndex == 4)
+            {
+                voiceNo = Random.Range(5, voiceList.Length);
+                clip = voiceList[voiceNo];
+            }
+            //ÇªÇÃëº
             else
             {
                 voiceNo = nowPlayingIndex;

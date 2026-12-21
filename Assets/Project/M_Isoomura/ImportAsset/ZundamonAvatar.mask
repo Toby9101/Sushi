@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ZundamonAvatar
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 1
+  - m_Path: Body
+    m_Weight: 1
+  - m_Path: Cloth
+    m_Weight: 1
+  - m_Path: Head.002
+    m_Weight: 1
+  - m_Path: HipsBone
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/button1.l
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/button1.r
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/button2.l
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/button2.r
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Ear.root
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Ear.root/Ear.L.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Ear.root/Ear.L.001/Ear.L.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Ear.root/Ear.R.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Ear.root/Ear.R.001/Ear.R.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Eye.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Eye.L/EyeBone.l
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Eye.R
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Eye.R/EyeBone.r
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.l.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.l.000/Ahoge.l.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.l.000/Ahoge.l.001/Ahoge.l.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.l.000/Ahoge.l.001/Ahoge.l.002/Ahoge.l.003
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.r.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.r.000/Ahoge.r.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.r.000/Ahoge.r.001/Ahoge.r.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Hair.root/Ahoge.r.000/Ahoge.r.001/Ahoge.r.002/Ahoge.r.003
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001/Sippo.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001/Sippo.002/Sippo.003
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001/Sippo.002/Sippo.003/Sippo.004
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001/Sippo.002/Sippo.003/Sippo.004/Sippo.005
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001/Sippo.002/Sippo.003/Sippo.004/Sippo.005/Sippo.006
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Neck/Head/Sippo.root/Sippo.000/Sippo.001/Sippo.002/Sippo.003/Sippo.004/Sippo.005/Sippo.006/Sippo.007
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/necklace.root
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/necklace.root/necklaceRibbon.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/necklace.root/necklaceRibbon.R
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/IndexBone.l.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/IndexBone.l.000/IndexBone.l.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/IndexBone.l.000/IndexBone.l.001/IndexBone.l.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/LittleBone.l.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/LittleBone.l.000/LittleBone.l.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/LittleBone.l.000/LittleBone.l.001/LittleBone.l.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/MiddleBone.l.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/MiddleBone.l.000/MiddleBone.l.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/MiddleBone.l.000/MiddleBone.l.001/MiddleBone.l.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/RingBone.l.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/RingBone.l.000/RingBone.l.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/RingBone.l.000/RingBone.l.001/RingBone.l.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/ThumblBone.l.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/ThumblBone.l.000/ThumblBone.l.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L/ThumblBone.l.000/ThumblBone.l.001/ThumblBone.l.003
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.L/UpperArm.L/LowerArm.L/LowerArmTwist.L
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/IndexBone.r.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/IndexBone.r.000/IndexBone.r.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/IndexBone.r.000/IndexBone.r.001/IndexBone.r.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/LittleBone.r.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/LittleBone.r.000/LittleBone.r.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/LittleBone.r.000/LittleBone.r.001/LittleBone.r.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/MiddleBone.r.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/MiddleBone.r.000/MiddleBone.r.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/MiddleBone.r.000/MiddleBone.r.001/MiddleBone.r.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/RingBone.r.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/RingBone.r.000/RingBone.r.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/RingBone.r.000/RingBone.r.001/RingBone.r.002
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/ThumblBone.r.000
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/ThumblBone.r.000/ThumblBone.r.001
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R/ThumblBone.r.000/ThumblBone.r.001/ThumblBone.r.003
+    m_Weight: 1
+  - m_Path: HipsBone/Spine1/Spine2/Shoulder.R/UpperArm.R/LowerArm.R/LowerArmTwist.R
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.L
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.L/LowerLeg.L
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.L/LowerLeg.L/Foot.L
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.L/LowerLeg.L/Foot.L/Toe.L
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.L/LowerLeg.L/LowerLegTwist.L
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.R
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.R/LowerLeg.R
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.R/LowerLeg.R/Foot.R
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.R/LowerLeg.R/Foot.R/Toe.R
+    m_Weight: 1
+  - m_Path: HipsBone/UpperLeg.R/LowerLeg.R/LowerLegTwist.R
+    m_Weight: 1

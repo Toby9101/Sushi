@@ -74,6 +74,7 @@ public class GameManager : MonoBehaviour
     public Vector3 cameraAngle { get; private set; }
     public Vector3 uiMove { get; private set; }
     public bool isCameraMove { get; private set; }
+    public bool isPushCameraMove { get; private set; }
     public float hp {  get; private set; }
     public float maxHp { get; private set; }
     public float time { get; private set; }
@@ -89,6 +90,7 @@ public class GameManager : MonoBehaviour
     public int stageGariCount { get; private set; }                          
     public int gariCount { get; private set; }                                
     public bool isGamePad {  get; private set; }
+    
 
     private Vector3 moveInput = Vector3.zero;
     private Vector3 cameraAngleInput = Vector3.zero;
@@ -98,6 +100,7 @@ public class GameManager : MonoBehaviour
     private float cameraMoveSensitivityY = 3;
     private float cameraMinSensitivityX = 70;
     private float cameraMinSensitivityY = 30;
+    private bool isMove = false;
 
     private int nowStageNo;
     private string savePath => Application.persistentDataPath + "/gameData.json";
@@ -137,6 +140,8 @@ public class GameManager : MonoBehaviour
         playerManager = FindFirstObjectByType<PlayerManager>();
         StageChange(1);
         isPause = false;
+
+        isPushCameraMove = false;
 
 
         uiManager.OpenStartPanel();
@@ -287,6 +292,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void OnRestartButton(InputAction.CallbackContext context)
+    {
+        if (context.performed && gameState != GameState.Title && gameState != GameState.Wait && gameState != GameState.ItemSelect)
+        {
+            uiManager.CloseGamePlayPanel();
+            playerObj.transform.position = Vector3.zero;
+            playerModel.transform.rotation = Quaternion.Euler(0, 0, 0);
+            move = Vector3.zero;
+
+            hp = setMaxHp; 
+            sushiCount = 0;
+            StageReLoad();
+        }
+    }
+
     public void ExitPause()
     {
         uiManager.ClosePausePanel();
@@ -311,7 +331,17 @@ public class GameManager : MonoBehaviour
     public void OnMove(InputAction.CallbackContext context)
     {
         if (gameState == GameState.Wait) return;
-        if(context.performed)
+        if(context.started)
+        {
+            isMove = true;
+        }
+        else if (context.canceled)
+        {
+            isMove = false;
+            move = Vector3.zero;
+            uiMove = Vector3.zero;
+        }
+        if(isMove)
         {
             moveInput.x = context.ReadValue<Vector2>().x;
             moveInput.z = context.ReadValue<Vector2>().y;
@@ -320,17 +350,13 @@ public class GameManager : MonoBehaviour
             if ((gameState == GameState.Play || gameState == GameState.StageSelect) && !isPause)
             {
                 move = moveInput;
+                if(!isCameraMove) cameraController.AutoCamera(move.x);
             }
             //アイテム選択中の処理
             else
             {
                 uiMove = moveInput;
             }
-        }
-        else if (context.canceled)
-        {
-            move = Vector3.zero;
-            uiMove = Vector3.zero;
         }
     }
     
@@ -344,11 +370,24 @@ public class GameManager : MonoBehaviour
             if (context.performed)
             {
                 isCameraMove = true;
+                isPushCameraMove = true;
             }
             else
             {
                 isCameraMove = false;
             }
+        }
+    }
+
+    public void OnCameraMoveReset(InputAction.CallbackContext context)
+    {
+        if (gameState != GameState.Wait && gameState != GameState.ItemSelect)
+        {
+            if(context.performed)
+            {
+                isPushCameraMove = false;
+                cameraController.RemoveCamera();
+            }   
         }
     }
 
