@@ -92,7 +92,8 @@ public partial class PlayerManager : MonoBehaviour
             //着地アニメーションの終了を検知
             if (isLanding) isLanding = AnimationEndChange(4, 0);
 
-            if (isFall) isFall = AnimationEndChange(5, 3);
+            //建物から落下した際のアニメーション終了を検知
+            if (isFall) AnimationEndChange(5, 3);
             
         }
     }
@@ -179,10 +180,11 @@ public partial class PlayerManager : MonoBehaviour
             velocity.y = 0;
             rb.linearVelocity = velocity;
             //着地したときは着地のアニメーションを流す
-            if(isJump)
+            if(isJump || isFall)
             {
                 PlayAnimation(4);
                 isJump = false;
+                isFall = false;
                 isLanding = true;
             }
 
@@ -192,7 +194,8 @@ public partial class PlayerManager : MonoBehaviour
 #endif
         }
 
-        if(!isGround && !isJump)
+        //落下開始アニメーション
+        if(!isGround && !isJump && !isFall)
         {
             PlayAnimation(5);
             isFall = true;
@@ -373,10 +376,9 @@ public partial class PlayerManager : MonoBehaviour
     }
     private void PlayAnimation(int index)
     {
-        AnimatorStateInfo stateInfo =
-            animator.GetCurrentAnimatorStateInfo(0);
+        info =　animator.GetCurrentAnimatorStateInfo(0);
 
-        if (!stateInfo.IsName(animatorLayerName[index]))
+        if (!info.IsName(animatorLayerName[index]))
         {
             animator.Play(animatorLayerName[index]);
         }
